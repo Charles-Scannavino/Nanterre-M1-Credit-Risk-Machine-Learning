@@ -88,3 +88,7 @@ No end-to-end rerun or dependency verification has been performed for this archi
 This repository is intended to preserve the authors' academic work. Course exercises, other students' presentations, textbook photocopies, unrelated `mtcars` examples, temporary R session files, duplicate ZIP archives and LaTeX build artifacts are excluded. Publication of jointly authored material and customer datasets requires the relevant permission and confirmation that no confidential or personal information is disclosed. Dataset rights are separate from rights in the authors' code and reports; no blanket open-source or data licence is asserted.
 
 The README is based on the directory inventory supplied for the academic archive. Model results, source provenance and the final contents of individual documents remain to be verified against the files themselves.
+
+## Architecture and portable reproduction
+
+See the [architecture and reproduction guide](docs/ARCHITECTURE.md), the [R dependency inventory](requirements.R) and the [working-copy preparation script](scripts/prepare_analysis.R). These additions preserve the original coursework and do not certify a successful rerun.
