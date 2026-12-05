@@ -1,0 +1,1001 @@
+﻿duration;savings_status;employment;other_parties;residence_since;property_magnitude;age;housing;job;class
+6.0;no known savings;>=7;none;4.0;real estate;67.0;own;skilled;good
+48.0;<100;1<=X<4;none;2.0;real estate;22.0;own;skilled;bad
+12.0;<100;4<=X<7;none;3.0;real estate;49.0;own;unskilled resident;good
+42.0;<100;4<=X<7;guarantor;4.0;life insurance;45.0;for free;skilled;good
+24.0;<100;1<=X<4;none;4.0;no known property;53.0;for free;skilled;bad
+36.0;no known savings;1<=X<4;none;4.0;no known property;35.0;for free;unskilled resident;good
+24.0;500<=X<1000;>=7;none;4.0;life insurance;53.0;own;skilled;good
+36.0;<100;1<=X<4;none;2.0;car;35.0;rent;high qualif/self emp/mgmt;good
+12.0;>=1000;4<=X<7;none;4.0;real estate;61.0;own;unskilled resident;good
+30.0;<100;unemployed;none;2.0;car;28.0;own;high qualif/self emp/mgmt;bad
+12.0;<100;<1;none;1.0;car;25.0;rent;skilled;bad
+48.0;<100;<1;none;4.0;life insurance;24.0;rent;skilled;bad
+12.0;<100;1<=X<4;none;1.0;car;22.0;own;skilled;good
+24.0;<100;>=7;none;4.0;car;60.0;own;unskilled resident;bad
+15.0;<100;1<=X<4;none;4.0;car;28.0;rent;skilled;good
+24.0;100<=X<500;1<=X<4;none;2.0;car;32.0;own;unskilled resident;bad
+24.0;no known savings;>=7;none;4.0;life insurance;53.0;own;skilled;good
+30.0;no known savings;<1;none;3.0;car;25.0;own;skilled;good
+24.0;<100;>=7;none;2.0;no known property;44.0;for free;high qualif/self emp/mgmt;bad
+24.0;500<=X<1000;>=7;none;2.0;car;31.0;own;skilled;good
+9.0;<100;1<=X<4;none;4.0;car;48.0;own;skilled;good
+6.0;500<=X<1000;1<=X<4;none;3.0;real estate;44.0;rent;skilled;good
+10.0;<100;<1;none;3.0;real estate;48.0;rent;unskilled resident;good
+12.0;100<=X<500;<1;none;4.0;life insurance;44.0;own;skilled;good
+10.0;no known savings;1<=X<4;none;1.0;car;26.0;own;skilled;good
+6.0;<100;1<=X<4;none;2.0;real estate;36.0;own;unskilled resident;good
+6.0;<100;>=7;none;4.0;car;39.0;own;unskilled resident;good
+12.0;>=1000;1<=X<4;none;3.0;real estate;42.0;rent;skilled;good
+7.0;<100;1<=X<4;guarantor;2.0;real estate;34.0;own;skilled;good
+60.0;<100;>=7;none;4.0;no known property;63.0;own;skilled;bad
+18.0;>=1000;<1;none;3.0;real estate;36.0;own;skilled;good
+24.0;<100;1<=X<4;none;2.0;car;27.0;own;skilled;good
+18.0;100<=X<500;1<=X<4;none;2.0;car;30.0;own;skilled;good
+12.0;no known savings;>=7;none;4.0;no known property;57.0;rent;unskilled resident;good
+12.0;<100;<1;none;1.0;life insurance;33.0;own;high qualif/self emp/mgmt;good
+45.0;<100;<1;none;2.0;life insurance;25.0;own;unskilled resident;bad
+48.0;<100;1<=X<4;none;3.0;no known property;31.0;for free;skilled;good
+18.0;<100;1<=X<4;co applicant;2.0;real estate;37.0;own;skilled;bad
+10.0;<100;1<=X<4;none;2.0;car;37.0;own;skilled;good
+9.0;<100;1<=X<4;none;3.0;real estate;24.0;own;skilled;good
+30.0;500<=X<1000;>=7;none;2.0;car;30.0;own;high qualif/self emp/mgmt;good
+12.0;500<=X<1000;1<=X<4;none;1.0;car;26.0;own;skilled;good
+18.0;<100;1<=X<4;none;4.0;real estate;44.0;own;unskilled resident;good
+30.0;100<=X<500;4<=X<7;none;4.0;car;24.0;rent;skilled;good
+48.0;<100;>=7;none;4.0;no known property;58.0;for free;unskilled resident;bad
+11.0;<100;<1;none;4.0;car;35.0;own;high qualif/self emp/mgmt;good
+36.0;500<=X<1000;>=7;none;4.0;car;39.0;own;skilled;good
+6.0;500<=X<1000;unemployed;none;2.0;life insurance;23.0;rent;unemp/unskilled non res;good
+11.0;<100;1<=X<4;none;4.0;life insurance;39.0;own;unskilled resident;good
+12.0;100<=X<500;1<=X<4;co applicant;2.0;real estate;28.0;own;skilled;good
+24.0;no known savings;<1;none;2.0;life insurance;29.0;own;unskilled resident;good
+27.0;<100;>=7;none;2.0;car;30.0;own;high qualif/self emp/mgmt;good
+12.0;<100;1<=X<4;none;2.0;car;25.0;own;skilled;good
+18.0;no known savings;1<=X<4;none;1.0;life insurance;31.0;own;skilled;good
+36.0;<100;>=7;none;4.0;no known property;57.0;for free;skilled;bad
+6.0;no known savings;1<=X<4;guarantor;2.0;real estate;26.0;own;unskilled resident;good
+12.0;no known savings;unemployed;none;1.0;no known property;52.0;own;high qualif/self emp/mgmt;bad
+36.0;<100;1<=X<4;none;2.0;car;31.0;own;skilled;good
+18.0;<100;>=7;none;2.0;car;23.0;own;high qualif/self emp/mgmt;good
+36.0;<100;<1;co applicant;4.0;no known property;23.0;rent;unskilled resident;bad
+9.0;<100;1<=X<4;none;1.0;real estate;27.0;own;skilled;good
+15.0;no known savings;>=7;guarantor;4.0;real estate;50.0;own;skilled;good
+36.0;<100;>=7;none;4.0;no known property;61.0;for free;high qualif/self emp/mgmt;bad
+48.0;<100;1<=X<4;none;2.0;car;25.0;own;skilled;bad
+24.0;<100;<1;none;4.0;life insurance;26.0;own;skilled;good
+27.0;no known savings;>=7;none;4.0;life insurance;48.0;own;skilled;good
+12.0;<100;<1;none;2.0;car;29.0;own;skilled;good
+12.0;>=1000;1<=X<4;none;1.0;real estate;22.0;own;skilled;good
+36.0;<100;1<=X<4;none;4.0;no known property;37.0;for free;skilled;bad
+36.0;no known savings;1<=X<4;none;4.0;car;25.0;own;skilled;good
+36.0;<100;1<=X<4;none;2.0;life insurance;30.0;own;skilled;good
+7.0;no known savings;>=7;none;2.0;life insurance;46.0;rent;unskilled resident;good
+8.0;<100;>=7;none;4.0;no known property;51.0;for free;high qualif/self emp/mgmt;good
+42.0;<100;4<=X<7;none;1.0;real estate;41.0;own;unskilled resident;good
+36.0;no known savings;>=7;none;4.0;no known property;40.0;own;high qualif/self emp/mgmt;bad
+12.0;<100;>=7;none;4.0;no known property;66.0;for free;high qualif/self emp/mgmt;good
+42.0;<100;<1;none;3.0;car;34.0;own;skilled;bad
+11.0;<100;4<=X<7;none;4.0;life insurance;51.0;own;skilled;good
+54.0;no known savings;1<=X<4;none;2.0;life insurance;39.0;own;unskilled resident;good
+30.0;<100;<1;none;1.0;life insurance;22.0;own;skilled;good
+24.0;no known savings;<1;none;1.0;car;44.0;own;skilled;bad
+15.0;500<=X<1000;>=7;none;3.0;life insurance;47.0;own;skilled;good
+18.0;100<=X<500;1<=X<4;none;4.0;life insurance;24.0;rent;unskilled resident;good
+24.0;<100;>=7;guarantor;4.0;real estate;58.0;own;unskilled resident;good
+10.0;<100;>=7;none;4.0;real estate;52.0;own;unskilled resident;good
+12.0;<100;1<=X<4;guarantor;2.0;real estate;29.0;own;high qualif/self emp/mgmt;good
+18.0;<100;<1;none;1.0;life insurance;27.0;own;skilled;good
+36.0;100<=X<500;1<=X<4;none;4.0;no known property;47.0;for free;skilled;bad
+18.0;100<=X<500;4<=X<7;none;3.0;car;30.0;own;high qualif/self emp/mgmt;good
+12.0;<100;4<=X<7;none;3.0;real estate;28.0;own;skilled;bad
+12.0;<100;>=7;none;4.0;real estate;56.0;own;skilled;good
+12.0;<100;>=7;none;3.0;real estate;54.0;own;skilled;good
+12.0;no known savings;>=7;none;3.0;life insurance;33.0;own;unskilled resident;bad
+24.0;no known savings;>=7;co applicant;4.0;no known property;20.0;rent;skilled;good
+12.0;>=1000;>=7;none;4.0;real estate;54.0;own;skilled;good
+54.0;<100;<1;none;4.0;no known property;58.0;rent;skilled;bad
+12.0;no known savings;4<=X<7;none;2.0;car;61.0;own;skilled;good
+18.0;100<=X<500;1<=X<4;none;4.0;car;34.0;own;skilled;good
+36.0;<100;>=7;none;4.0;real estate;36.0;own;skilled;good
+20.0;no known savings;4<=X<7;none;4.0;life insurance;36.0;rent;high qualif/self emp/mgmt;good
+24.0;100<=X<500;>=7;none;4.0;real estate;41.0;rent;unskilled resident;good
+36.0;<100;4<=X<7;none;4.0;car;24.0;rent;skilled;good
+6.0;<100;1<=X<4;none;2.0;real estate;24.0;own;skilled;good
+9.0;<100;4<=X<7;none;3.0;car;35.0;rent;skilled;good
+12.0;no known savings;<1;none;4.0;car;26.0;rent;skilled;good
+24.0;<100;1<=X<4;co applicant;3.0;car;39.0;own;high qualif/self emp/mgmt;bad
+18.0;<100;>=7;none;4.0;no known property;39.0;own;high qualif/self emp/mgmt;bad
+12.0;<100;4<=X<7;none;2.0;car;32.0;own;skilled;good
+24.0;no known savings;<1;none;2.0;life insurance;30.0;own;skilled;good
+14.0;500<=X<1000;>=7;none;2.0;real estate;35.0;own;skilled;good
+6.0;100<=X<500;>=7;none;2.0;car;31.0;own;skilled;good
+15.0;<100;<1;none;4.0;life insurance;23.0;rent;skilled;good
+18.0;<100;4<=X<7;none;3.0;real estate;28.0;rent;unskilled resident;good
+36.0;<100;1<=X<4;none;2.0;real estate;25.0;own;skilled;bad
+12.0;500<=X<1000;>=7;none;1.0;real estate;35.0;own;skilled;good
+48.0;no known savings;>=7;none;1.0;real estate;47.0;own;skilled;good
+42.0;no known savings;4<=X<7;none;3.0;car;30.0;own;high qualif/self emp/mgmt;bad
+10.0;no known savings;<1;co applicant;3.0;real estate;27.0;rent;skilled;good
+33.0;500<=X<1000;1<=X<4;none;4.0;car;23.0;own;skilled;bad
+12.0;500<=X<1000;4<=X<7;none;3.0;car;36.0;own;high qualif/self emp/mgmt;good
+21.0;<100;1<=X<4;none;2.0;real estate;25.0;own;skilled;bad
+24.0;<100;>=7;none;2.0;car;41.0;rent;high qualif/self emp/mgmt;good
+12.0;<100;1<=X<4;none;2.0;real estate;24.0;rent;unskilled resident;good
+10.0;<100;>=7;none;4.0;no known property;63.0;for free;skilled;good
+18.0;no known savings;<1;none;3.0;real estate;27.0;rent;skilled;bad
+12.0;<100;1<=X<4;none;2.0;life insurance;30.0;own;skilled;good
+12.0;<100;1<=X<4;none;2.0;real estate;40.0;own;unskilled resident;good
+12.0;<100;1<=X<4;none;2.0;car;30.0;own;skilled;bad
+12.0;<100;unemployed;none;2.0;car;34.0;own;high qualif/self emp/mgmt;good
+12.0;<100;1<=X<4;co applicant;2.0;real estate;29.0;own;skilled;bad
+48.0;no known savings;4<=X<7;none;2.0;car;24.0;own;skilled;good
+36.0;<100;1<=X<4;none;3.0;life insurance;29.0;own;skilled;bad
+15.0;<100;<1;none;3.0;life insurance;27.0;own;unskilled resident;good
+18.0;<100;1<=X<4;none;4.0;no known property;47.0;for free;skilled;good
+60.0;100<=X<500;4<=X<7;none;4.0;real estate;21.0;own;skilled;good
+12.0;no known savings;>=7;none;2.0;real estate;38.0;own;skilled;good
+27.0;>=1000;1<=X<4;none;2.0;car;27.0;own;skilled;good
+12.0;500<=X<1000;1<=X<4;none;3.0;real estate;66.0;own;unskilled resident;bad
+15.0;no known savings;4<=X<7;guarantor;2.0;real estate;35.0;own;skilled;good
+12.0;<100;1<=X<4;none;2.0;car;44.0;rent;unskilled resident;good
+6.0;>=1000;<1;none;2.0;real estate;27.0;own;unemp/unskilled non res;good
+36.0;<100;<1;none;1.0;no known property;30.0;own;high qualif/self emp/mgmt;good
+27.0;<100;1<=X<4;none;2.0;car;27.0;own;high qualif/self emp/mgmt;good
+18.0;<100;1<=X<4;none;2.0;car;22.0;own;skilled;bad
+21.0;<100;<1;none;4.0;life insurance;23.0;own;skilled;good
+48.0;100<=X<500;4<=X<7;none;2.0;car;30.0;own;skilled;good
+6.0;<100;>=7;none;4.0;no known property;39.0;own;skilled;good
+12.0;100<=X<500;4<=X<7;none;3.0;car;51.0;own;skilled;good
+36.0;<100;1<=X<4;guarantor;2.0;life insurance;28.0;own;skilled;good
+18.0;>=1000;>=7;none;4.0;car;46.0;own;skilled;good
+6.0;100<=X<500;>=7;none;4.0;no known property;42.0;for free;skilled;good
+10.0;<100;1<=X<4;none;4.0;life insurance;38.0;own;skilled;good
+36.0;<100;1<=X<4;none;1.0;car;24.0;own;skilled;good
+24.0;>=1000;>=7;none;4.0;no known property;29.0;rent;skilled;good
+24.0;100<=X<500;4<=X<7;none;4.0;car;36.0;rent;high qualif/self emp/mgmt;good
+12.0;<100;1<=X<4;none;4.0;car;20.0;rent;skilled;bad
+9.0;100<=X<500;>=7;guarantor;4.0;real estate;48.0;own;skilled;good
+12.0;<100;>=7;none;1.0;car;45.0;own;unskilled resident;good
+24.0;100<=X<500;4<=X<7;none;3.0;car;38.0;own;skilled;good
+6.0;no known savings;1<=X<4;none;2.0;real estate;34.0;own;unskilled resident;good
+24.0;100<=X<500;>=7;none;4.0;real estate;36.0;own;skilled;good
+18.0;<100;<1;none;1.0;life insurance;30.0;own;skilled;good
+15.0;500<=X<1000;4<=X<7;none;3.0;life insurance;36.0;own;skilled;good
+10.0;<100;unemployed;none;4.0;no known property;70.0;for free;high qualif/self emp/mgmt;good
+36.0;500<=X<1000;>=7;none;4.0;life insurance;36.0;own;skilled;good
+6.0;500<=X<1000;1<=X<4;none;2.0;car;32.0;own;skilled;good
+18.0;<100;unemployed;none;2.0;car;33.0;own;skilled;bad
+11.0;>=1000;<1;none;1.0;real estate;20.0;own;skilled;good
+24.0;<100;4<=X<7;none;4.0;life insurance;25.0;rent;skilled;good
+24.0;<100;>=7;none;4.0;real estate;31.0;own;skilled;bad
+15.0;<100;>=7;none;3.0;car;33.0;rent;skilled;bad
+12.0;<100;1<=X<4;none;1.0;real estate;26.0;own;skilled;good
+24.0;<100;unemployed;none;2.0;life insurance;34.0;own;high qualif/self emp/mgmt;bad
+8.0;<100;1<=X<4;guarantor;2.0;real estate;33.0;own;skilled;good
+21.0;<100;<1;none;1.0;life insurance;26.0;own;skilled;bad
+30.0;no known savings;unemployed;none;1.0;real estate;53.0;own;high qualif/self emp/mgmt;bad
+12.0;<100;1<=X<4;none;1.0;car;42.0;own;skilled;good
+6.0;500<=X<1000;>=7;none;4.0;car;52.0;own;skilled;good
+12.0;<100;4<=X<7;none;2.0;car;31.0;rent;high qualif/self emp/mgmt;good
+21.0;<100;>=7;none;4.0;real estate;65.0;own;skilled;good
+36.0;<100;<1;none;1.0;car;28.0;own;skilled;bad
+36.0;<100;1<=X<4;none;2.0;real estate;30.0;own;high qualif/self emp/mgmt;bad
+21.0;no known savings;1<=X<4;none;2.0;life insurance;40.0;own;unskilled resident;bad
+24.0;>=1000;1<=X<4;none;4.0;real estate;50.0;own;skilled;good
+18.0;<100;>=7;none;4.0;car;36.0;own;skilled;bad
+15.0;<100;1<=X<4;none;2.0;life insurance;31.0;own;skilled;good
+9.0;<100;>=7;none;4.0;no known property;74.0;for free;high qualif/self emp/mgmt;bad
+16.0;<100;unemployed;none;3.0;car;68.0;for free;unemp/unskilled non res;good
+12.0;100<=X<500;4<=X<7;none;1.0;life insurance;20.0;own;skilled;bad
+18.0;<100;1<=X<4;none;4.0;car;33.0;own;skilled;good
+24.0;>=1000;1<=X<4;none;3.0;life insurance;54.0;own;high qualif/self emp/mgmt;bad
+48.0;100<=X<500;4<=X<7;none;4.0;no known property;34.0;for free;unskilled resident;bad
+27.0;<100;1<=X<4;none;2.0;car;36.0;own;skilled;bad
+6.0;<100;4<=X<7;none;2.0;real estate;29.0;rent;skilled;good
+45.0;100<=X<500;1<=X<4;guarantor;4.0;life insurance;21.0;rent;skilled;bad
+9.0;<100;>=7;none;3.0;car;34.0;own;high qualif/self emp/mgmt;bad
+6.0;<100;1<=X<4;none;1.0;car;28.0;own;skilled;good
+12.0;100<=X<500;<1;none;4.0;car;27.0;rent;skilled;bad
+24.0;no known savings;>=7;none;4.0;no known property;36.0;for free;skilled;good
+18.0;<100;>=7;none;3.0;no known property;40.0;own;high qualif/self emp/mgmt;bad
+9.0;500<=X<1000;>=7;none;2.0;car;52.0;own;skilled;good
+12.0;<100;1<=X<4;none;3.0;real estate;27.0;own;unskilled resident;good
+27.0;<100;4<=X<7;none;4.0;car;26.0;own;skilled;good
+12.0;<100;4<=X<7;none;4.0;life insurance;21.0;rent;skilled;bad
+12.0;<100;>=7;none;1.0;real estate;38.0;own;unskilled resident;good
+30.0;<100;>=7;none;4.0;no known property;38.0;for free;high qualif/self emp/mgmt;good
+12.0;<100;>=7;none;4.0;real estate;43.0;own;skilled;good
+12.0;<100;4<=X<7;none;3.0;life insurance;26.0;own;skilled;good
+24.0;<100;1<=X<4;none;2.0;car;21.0;own;unskilled resident;good
+12.0;>=1000;4<=X<7;none;2.0;life insurance;55.0;own;skilled;good
+9.0;no known savings;1<=X<4;none;2.0;real estate;33.0;own;skilled;good
+36.0;no known savings;>=7;none;4.0;real estate;45.0;own;unskilled resident;good
+27.0;<100;unemployed;none;4.0;life insurance;50.0;own;skilled;bad
+30.0;<100;>=7;none;4.0;real estate;66.0;own;high qualif/self emp/mgmt;bad
+36.0;no known savings;>=7;none;2.0;car;51.0;own;skilled;good
+6.0;no known savings;4<=X<7;none;3.0;life insurance;39.0;own;unskilled resident;good
+18.0;<100;4<=X<7;none;1.0;life insurance;31.0;own;skilled;good
+36.0;<100;1<=X<4;none;2.0;real estate;23.0;own;skilled;good
+24.0;<100;1<=X<4;none;2.0;real estate;24.0;rent;unskilled resident;good
+10.0;<100;1<=X<4;none;4.0;car;64.0;own;skilled;good
+12.0;<100;<1;guarantor;1.0;real estate;26.0;own;unskilled resident;good
+12.0;no known savings;1<=X<4;none;4.0;life insurance;23.0;rent;skilled;good
+12.0;<100;1<=X<4;none;2.0;real estate;30.0;own;skilled;good
+24.0;no known savings;1<=X<4;none;4.0;real estate;32.0;own;skilled;good
+15.0;<100;1<=X<4;none;2.0;car;30.0;own;skilled;good
+36.0;<100;1<=X<4;none;2.0;car;27.0;own;skilled;good
+48.0;>=1000;4<=X<7;co applicant;2.0;no known property;27.0;own;skilled;bad
+12.0;<100;>=7;none;4.0;no known property;53.0;for free;high qualif/self emp/mgmt;bad
+9.0;<100;4<=X<7;none;2.0;car;22.0;own;skilled;bad
+24.0;<100;<1;none;1.0;no known property;22.0;for free;skilled;good
+36.0;<100;1<=X<4;none;2.0;car;26.0;own;skilled;bad
+9.0;500<=X<1000;>=7;none;4.0;no known property;51.0;for free;unskilled resident;good
+12.0;100<=X<500;4<=X<7;none;1.0;no known property;35.0;own;skilled;good
+18.0;<100;1<=X<4;guarantor;2.0;real estate;25.0;own;unskilled resident;good
+4.0;<100;4<=X<7;none;1.0;real estate;42.0;own;unskilled resident;good
+24.0;<100;unemployed;none;2.0;car;30.0;own;high qualif/self emp/mgmt;bad
+6.0;no known savings;unemployed;none;2.0;life insurance;23.0;own;unemp/unskilled non res;bad
+21.0;100<=X<500;>=7;none;2.0;car;61.0;rent;unskilled resident;bad
+12.0;<100;1<=X<4;none;2.0;life insurance;35.0;own;skilled;good
+30.0;<100;>=7;guarantor;3.0;life insurance;39.0;own;skilled;good
+24.0;no known savings;>=7;none;2.0;car;29.0;own;skilled;bad
+6.0;<100;4<=X<7;none;2.0;life insurance;51.0;own;skilled;good
+48.0;<100;>=7;none;4.0;no known property;24.0;for free;skilled;bad
+12.0;<100;1<=X<4;none;2.0;real estate;27.0;own;skilled;good
+12.0;500<=X<1000;1<=X<4;none;3.0;real estate;35.0;own;unskilled resident;good
+24.0;<100;4<=X<7;none;1.0;real estate;25.0;own;skilled;good
+12.0;<100;>=7;none;4.0;real estate;52.0;own;skilled;good
+6.0;100<=X<500;1<=X<4;none;1.0;no known property;35.0;rent;skilled;good
+24.0;<100;1<=X<4;none;2.0;real estate;26.0;own;skilled;good
+18.0;<100;unemployed;co applicant;4.0;real estate;22.0;rent;skilled;bad
+6.0;>=1000;4<=X<7;none;4.0;real estate;39.0;own;unskilled resident;good
+12.0;<100;1<=X<4;none;2.0;car;46.0;own;unskilled resident;good
+30.0;<100;1<=X<4;guarantor;2.0;no known property;24.0;own;skilled;bad
+24.0;100<=X<500;1<=X<4;none;3.0;life insurance;35.0;own;skilled;good
+9.0;no known savings;4<=X<7;none;1.0;car;24.0;own;skilled;good
+60.0;no known savings;1<=X<4;none;1.0;real estate;27.0;own;unskilled resident;good
+24.0;<100;1<=X<4;none;2.0;real estate;35.0;own;unskilled resident;good
+12.0;<100;1<=X<4;none;1.0;no known property;29.0;for free;skilled;bad
+15.0;100<=X<500;<1;none;4.0;car;23.0;own;skilled;good
+11.0;100<=X<500;unemployed;none;4.0;real estate;57.0;own;unskilled resident;good
+12.0;<100;1<=X<4;none;2.0;real estate;27.0;own;skilled;good
+24.0;<100;>=7;none;4.0;car;55.0;own;skilled;good
+18.0;<100;>=7;none;4.0;no known property;36.0;for free;high qualif/self emp/mgmt;good
+12.0;<100;>=7;none;4.0;no known property;57.0;for free;unskilled resident;good
+10.0;<100;>=7;none;4.0;real estate;32.0;own;unskilled resident;good
+15.0;<100;>=7;none;3.0;car;37.0;own;skilled;bad
+36.0;no known savings;>=7;none;4.0;real estate;36.0;own;skilled;good
+24.0;<100;<1;none;3.0;car;38.0;own;skilled;good
+14.0;<100;>=7;none;4.0;life insurance;45.0;own;high qualif/self emp/mgmt;bad
+24.0;no known savings;>=7;none;2.0;car;25.0;own;skilled;good
+18.0;no known savings;4<=X<7;none;3.0;life insurance;32.0;own;skilled;good
+12.0;500<=X<1000;4<=X<7;none;4.0;car;37.0;rent;skilled;good
+48.0;no known savings;unemployed;co applicant;4.0;no known property;36.0;for free;high qualif/self emp/mgmt;good
+48.0;<100;4<=X<7;none;4.0;real estate;28.0;own;skilled;bad
+30.0;<100;<1;none;1.0;no known property;34.0;own;unskilled resident;bad
+9.0;<100;1<=X<4;none;2.0;real estate;32.0;own;skilled;good
+18.0;<100;1<=X<4;none;2.0;car;26.0;own;skilled;good
+12.0;no known savings;>=7;none;4.0;life insurance;49.0;own;unskilled resident;good
+6.0;<100;<1;none;4.0;life insurance;32.0;own;skilled;bad
+24.0;100<=X<500;1<=X<4;none;4.0;car;29.0;rent;high qualif/self emp/mgmt;good
+15.0;>=1000;>=7;none;4.0;no known property;23.0;rent;skilled;good
+12.0;<100;1<=X<4;none;2.0;real estate;50.0;own;skilled;good
+18.0;no known savings;4<=X<7;none;4.0;car;49.0;own;unskilled resident;good
+15.0;no known savings;>=7;none;4.0;life insurance;63.0;own;skilled;good
+24.0;100<=X<500;<1;none;2.0;car;37.0;own;skilled;good
+47.0;<100;<1;none;1.0;real estate;35.0;own;unskilled resident;good
+48.0;<100;4<=X<7;none;3.0;life insurance;26.0;own;skilled;good
+48.0;100<=X<500;unemployed;none;4.0;no known property;31.0;for free;high qualif/self emp/mgmt;good
+12.0;<100;1<=X<4;guarantor;4.0;real estate;49.0;own;skilled;good
+24.0;<100;<1;none;4.0;real estate;48.0;own;skilled;bad
+12.0;<100;1<=X<4;none;2.0;real estate;26.0;own;skilled;good
+36.0;<100;<1;none;4.0;car;28.0;rent;high qualif/self emp/mgmt;bad
+24.0;<100;>=7;none;4.0;no known property;44.0;for free;high qualif/self emp/mgmt;good
+42.0;<100;>=7;none;4.0;no known property;56.0;for free;skilled;good
+48.0;no known savings;>=7;none;2.0;car;46.0;own;high qualif/self emp/mgmt;good
+48.0;<100;<1;none;2.0;car;26.0;own;skilled;bad
+12.0;no known savings;<1;none;4.0;car;20.0;rent;skilled;good
+10.0;no known savings;>=7;co applicant;2.0;life insurance;45.0;own;unskilled resident;good
+18.0;<100;1<=X<4;none;4.0;real estate;43.0;own;skilled;good
+21.0;>=1000;4<=X<7;none;2.0;car;32.0;own;skilled;good
+6.0;<100;unemployed;none;4.0;real estate;54.0;own;unemp/unskilled non res;good
+36.0;<100;1<=X<4;none;1.0;car;42.0;own;skilled;bad
+24.0;no known savings;4<=X<7;none;2.0;real estate;37.0;own;unskilled resident;bad
+10.0;<100;4<=X<7;co applicant;3.0;life insurance;49.0;own;skilled;good
+48.0;500<=X<1000;1<=X<4;none;2.0;no known property;44.0;for free;skilled;bad
+6.0;>=1000;1<=X<4;none;2.0;real estate;33.0;own;skilled;good
+30.0;no known savings;4<=X<7;none;4.0;life insurance;24.0;rent;unskilled resident;good
+12.0;100<=X<500;<1;none;3.0;no known property;33.0;own;unskilled resident;bad
+8.0;<100;1<=X<4;none;4.0;real estate;24.0;own;skilled;bad
+9.0;<100;1<=X<4;none;4.0;real estate;22.0;rent;unskilled resident;good
+48.0;no known savings;unemployed;none;4.0;no known property;40.0;for free;unemp/unskilled non res;good
+24.0;100<=X<500;1<=X<4;none;1.0;car;25.0;own;skilled;good
+24.0;<100;<1;none;4.0;car;26.0;own;skilled;good
+12.0;<100;4<=X<7;none;3.0;car;25.0;own;unskilled resident;bad
+4.0;no known savings;<1;none;2.0;real estate;29.0;own;unskilled resident;good
+36.0;<100;>=7;none;4.0;car;31.0;own;skilled;bad
+12.0;<100;1<=X<4;guarantor;3.0;life insurance;38.0;own;unskilled resident;good
+24.0;no known savings;1<=X<4;none;4.0;life insurance;48.0;own;unskilled resident;good
+12.0;<100;1<=X<4;none;2.0;car;32.0;own;skilled;good
+15.0;<100;>=7;none;4.0;life insurance;27.0;own;unskilled resident;good
+30.0;<100;unemployed;none;2.0;car;28.0;own;high qualif/self emp/mgmt;bad
+24.0;<100;<1;none;3.0;life insurance;32.0;own;skilled;bad
+24.0;<100;4<=X<7;none;1.0;no known property;34.0;for free;high qualif/self emp/mgmt;good
+18.0;>=1000;1<=X<4;none;2.0;car;28.0;own;skilled;good
+18.0;<100;1<=X<4;none;3.0;real estate;36.0;own;skilled;good
+8.0;<100;4<=X<7;none;4.0;real estate;39.0;own;unskilled resident;good
+12.0;no known savings;>=7;none;4.0;life insurance;49.0;rent;skilled;good
+24.0;>=1000;4<=X<7;none;3.0;car;34.0;own;skilled;good
+36.0;<100;>=7;none;2.0;car;31.0;own;skilled;good
+6.0;<100;>=7;none;4.0;car;28.0;own;skilled;good
+24.0;<100;unemployed;none;4.0;no known property;75.0;for free;high qualif/self emp/mgmt;good
+18.0;100<=X<500;1<=X<4;none;2.0;real estate;30.0;own;skilled;bad
+60.0;100<=X<500;<1;none;2.0;life insurance;24.0;own;high qualif/self emp/mgmt;bad
+48.0;100<=X<500;1<=X<4;none;4.0;car;24.0;rent;unskilled resident;bad
+24.0;<100;>=7;none;4.0;no known property;23.0;rent;skilled;bad
+6.0;<100;1<=X<4;none;4.0;real estate;44.0;rent;high qualif/self emp/mgmt;bad
+13.0;<100;<1;guarantor;4.0;life insurance;23.0;own;unskilled resident;good
+15.0;no known savings;1<=X<4;none;2.0;car;24.0;rent;skilled;bad
+24.0;<100;1<=X<4;none;4.0;life insurance;28.0;own;skilled;good
+10.0;<100;1<=X<4;none;2.0;car;31.0;own;unskilled resident;good
+24.0;<100;<1;none;4.0;no known property;24.0;for free;skilled;good
+21.0;<100;4<=X<7;none;4.0;car;26.0;rent;unskilled resident;good
+18.0;500<=X<1000;<1;none;3.0;real estate;25.0;rent;skilled;good
+18.0;<100;>=7;co applicant;1.0;real estate;33.0;own;high qualif/self emp/mgmt;good
+10.0;<100;<1;guarantor;1.0;life insurance;37.0;own;unskilled resident;good
+15.0;<100;1<=X<4;none;2.0;car;43.0;own;unskilled resident;good
+13.0;<100;<1;guarantor;4.0;real estate;23.0;own;skilled;good
+24.0;500<=X<1000;unemployed;none;4.0;no known property;23.0;rent;unemp/unskilled non res;good
+6.0;100<=X<500;1<=X<4;none;2.0;real estate;34.0;own;unskilled resident;good
+9.0;>=1000;>=7;none;3.0;no known property;32.0;for free;skilled;bad
+9.0;<100;<1;none;4.0;real estate;23.0;rent;skilled;good
+9.0;<100;1<=X<4;none;2.0;car;29.0;own;skilled;bad
+18.0;no known savings;unemployed;none;4.0;no known property;38.0;own;high qualif/self emp/mgmt;good
+12.0;<100;1<=X<4;none;2.0;life insurance;28.0;rent;skilled;bad
+10.0;500<=X<1000;>=7;none;4.0;no known property;46.0;for free;skilled;good
+24.0;<100;<1;none;2.0;real estate;23.0;own;unskilled resident;bad
+12.0;no known savings;>=7;co applicant;4.0;real estate;49.0;own;skilled;good
+36.0;<100;1<=X<4;none;2.0;car;26.0;own;high qualif/self emp/mgmt;bad
+12.0;<100;1<=X<4;none;2.0;real estate;28.0;own;skilled;good
+30.0;<100;4<=X<7;none;4.0;real estate;23.0;rent;skilled;bad
+18.0;no known savings;1<=X<4;none;4.0;no known property;61.0;for free;skilled;good
+12.0;no known savings;>=7;none;3.0;car;37.0;own;high qualif/self emp/mgmt;good
+12.0;<100;1<=X<4;none;2.0;car;36.0;own;skilled;good
+6.0;<100;1<=X<4;none;2.0;life insurance;21.0;rent;skilled;good
+18.0;<100;unemployed;none;1.0;car;25.0;own;unemp/unskilled non res;bad
+12.0;<100;4<=X<7;none;4.0;car;36.0;own;skilled;good
+18.0;<100;4<=X<7;none;1.0;car;27.0;own;skilled;good
+18.0;<100;<1;none;4.0;car;22.0;rent;skilled;good
+36.0;<100;>=7;none;2.0;car;42.0;own;skilled;bad
+18.0;<100;4<=X<7;none;4.0;real estate;40.0;rent;skilled;good
+36.0;no known savings;1<=X<4;none;4.0;real estate;36.0;own;skilled;good
+18.0;<100;>=7;none;4.0;car;33.0;own;skilled;good
+10.0;<100;<1;none;3.0;real estate;23.0;rent;skilled;good
+60.0;no known savings;>=7;none;4.0;no known property;63.0;for free;high qualif/self emp/mgmt;good
+60.0;100<=X<500;>=7;none;4.0;no known property;60.0;for free;high qualif/self emp/mgmt;bad
+48.0;<100;4<=X<7;guarantor;4.0;car;37.0;rent;skilled;bad
+18.0;<100;unemployed;none;3.0;real estate;34.0;own;skilled;good
+7.0;no known savings;>=7;none;4.0;no known property;36.0;for free;skilled;good
+36.0;<100;>=7;none;2.0;no known property;57.0;for free;high qualif/self emp/mgmt;bad
+6.0;100<=X<500;1<=X<4;none;4.0;car;52.0;own;unskilled resident;good
+20.0;no known savings;4<=X<7;none;4.0;car;39.0;own;skilled;good
+18.0;<100;unemployed;none;4.0;no known property;38.0;for free;high qualif/self emp/mgmt;bad
+22.0;no known savings;4<=X<7;none;4.0;life insurance;25.0;rent;skilled;good
+12.0;<100;<1;none;1.0;real estate;26.0;own;skilled;good
+30.0;100<=X<500;1<=X<4;none;2.0;life insurance;26.0;own;unskilled resident;good
+18.0;<100;1<=X<4;none;1.0;car;25.0;own;skilled;good
+18.0;no known savings;<1;none;2.0;real estate;21.0;rent;skilled;good
+18.0;<100;unemployed;none;4.0;life insurance;40.0;own;high qualif/self emp/mgmt;good
+15.0;500<=X<1000;1<=X<4;none;4.0;car;27.0;own;skilled;good
+9.0;<100;4<=X<7;none;2.0;car;27.0;own;skilled;good
+18.0;<100;1<=X<4;none;2.0;life insurance;30.0;own;high qualif/self emp/mgmt;good
+12.0;>=1000;<1;none;4.0;real estate;19.0;rent;unskilled resident;good
+36.0;<100;4<=X<7;none;4.0;no known property;39.0;for free;high qualif/self emp/mgmt;good
+6.0;<100;4<=X<7;none;4.0;car;31.0;own;skilled;good
+9.0;<100;unemployed;none;3.0;car;31.0;own;high qualif/self emp/mgmt;good
+39.0;100<=X<500;4<=X<7;none;3.0;no known property;32.0;rent;skilled;good
+12.0;<100;unemployed;none;4.0;no known property;55.0;for free;high qualif/self emp/mgmt;good
+36.0;<100;1<=X<4;none;2.0;life insurance;46.0;own;skilled;good
+12.0;<100;>=7;none;1.0;real estate;46.0;rent;skilled;bad
+24.0;>=1000;1<=X<4;none;1.0;real estate;43.0;own;unskilled resident;good
+18.0;<100;<1;none;4.0;real estate;39.0;own;skilled;good
+18.0;no known savings;1<=X<4;none;4.0;real estate;28.0;own;skilled;good
+24.0;<100;<1;none;2.0;car;27.0;own;skilled;bad
+14.0;<100;1<=X<4;none;2.0;car;27.0;own;unskilled resident;good
+18.0;no known savings;>=7;none;4.0;car;43.0;own;skilled;good
+24.0;<100;<1;none;1.0;life insurance;22.0;own;skilled;bad
+24.0;no known savings;4<=X<7;none;4.0;car;43.0;own;skilled;good
+15.0;<100;<1;none;2.0;real estate;27.0;own;skilled;good
+24.0;500<=X<1000;>=7;none;2.0;car;26.0;own;high qualif/self emp/mgmt;good
+12.0;500<=X<1000;4<=X<7;none;2.0;real estate;28.0;own;skilled;bad
+24.0;<100;>=7;none;4.0;car;20.0;own;skilled;good
+33.0;<100;4<=X<7;none;2.0;car;35.0;own;high qualif/self emp/mgmt;good
+12.0;<100;unemployed;none;2.0;car;42.0;own;high qualif/self emp/mgmt;bad
+10.0;500<=X<1000;1<=X<4;none;2.0;no known property;40.0;rent;unskilled resident;good
+24.0;no known savings;1<=X<4;none;2.0;life insurance;35.0;own;skilled;bad
+36.0;<100;>=7;none;2.0;life insurance;35.0;own;skilled;good
+12.0;<100;<1;none;1.0;real estate;33.0;own;unskilled resident;bad
+18.0;no known savings;1<=X<4;none;2.0;car;23.0;rent;skilled;good
+21.0;500<=X<1000;4<=X<7;none;2.0;car;31.0;own;high qualif/self emp/mgmt;good
+18.0;no known savings;1<=X<4;none;2.0;life insurance;33.0;own;skilled;bad
+15.0;>=1000;4<=X<7;none;3.0;car;20.0;rent;skilled;good
+12.0;no known savings;1<=X<4;none;2.0;car;30.0;own;skilled;good
+12.0;<100;4<=X<7;none;3.0;real estate;47.0;own;unskilled resident;good
+21.0;100<=X<500;4<=X<7;none;3.0;real estate;34.0;own;high qualif/self emp/mgmt;good
+12.0;no known savings;>=7;none;2.0;life insurance;25.0;own;skilled;bad
+18.0;<100;1<=X<4;none;3.0;car;21.0;rent;skilled;good
+28.0;<100;>=7;none;2.0;car;29.0;own;skilled;good
+18.0;>=1000;1<=X<4;none;3.0;real estate;46.0;own;skilled;good
+9.0;<100;>=7;none;4.0;car;20.0;own;skilled;good
+18.0;<100;unemployed;none;4.0;no known property;55.0;for free;unemp/unskilled non res;bad
+5.0;<100;4<=X<7;none;4.0;real estate;74.0;own;unskilled resident;good
+24.0;<100;1<=X<4;co applicant;3.0;car;29.0;own;high qualif/self emp/mgmt;bad
+6.0;<100;unemployed;none;4.0;no known property;36.0;for free;high qualif/self emp/mgmt;good
+24.0;<100;1<=X<4;none;2.0;real estate;33.0;own;skilled;good
+9.0;<100;1<=X<4;none;2.0;real estate;25.0;own;skilled;good
+12.0;no known savings;1<=X<4;none;1.0;real estate;25.0;own;skilled;bad
+6.0;500<=X<1000;4<=X<7;none;4.0;real estate;23.0;rent;unskilled resident;good
+24.0;>=1000;>=7;none;4.0;real estate;37.0;own;skilled;good
+42.0;<100;unemployed;co applicant;4.0;car;65.0;own;unemp/unskilled non res;good
+12.0;<100;<1;none;1.0;real estate;26.0;own;unemp/unskilled non res;bad
+12.0;<100;>=7;none;4.0;car;39.0;own;high qualif/self emp/mgmt;good
+12.0;<100;1<=X<4;co applicant;3.0;life insurance;30.0;own;skilled;good
+20.0;<100;1<=X<4;none;3.0;car;29.0;own;skilled;good
+12.0;<100;>=7;none;4.0;car;41.0;own;unskilled resident;bad
+48.0;<100;1<=X<4;none;3.0;car;30.0;own;high qualif/self emp/mgmt;bad
+9.0;no known savings;>=7;none;4.0;life insurance;41.0;rent;unskilled resident;good
+36.0;<100;<1;none;4.0;car;34.0;own;skilled;bad
+7.0;<100;1<=X<4;guarantor;2.0;real estate;35.0;own;skilled;good
+12.0;no known savings;>=7;none;4.0;real estate;55.0;own;high qualif/self emp/mgmt;good
+15.0;>=1000;1<=X<4;none;3.0;life insurance;61.0;own;skilled;bad
+36.0;no known savings;1<=X<4;none;2.0;car;30.0;own;high qualif/self emp/mgmt;good
+6.0;<100;1<=X<4;none;1.0;real estate;29.0;own;skilled;good
+12.0;<100;>=7;none;4.0;life insurance;34.0;own;skilled;good
+24.0;<100;>=7;none;4.0;car;35.0;own;high qualif/self emp/mgmt;good
+24.0;<100;4<=X<7;co applicant;3.0;life insurance;31.0;own;skilled;bad
+24.0;<100;<1;none;1.0;no known property;29.0;own;high qualif/self emp/mgmt;good
+11.0;<100;1<=X<4;none;2.0;real estate;36.0;rent;skilled;good
+12.0;<100;>=7;none;4.0;no known property;35.0;for free;skilled;bad
+6.0;<100;<1;none;1.0;real estate;27.0;own;skilled;good
+18.0;<100;<1;none;2.0;car;32.0;own;skilled;good
+36.0;<100;1<=X<4;guarantor;2.0;life insurance;37.0;own;skilled;good
+15.0;<100;<1;none;3.0;real estate;36.0;own;skilled;good
+12.0;<100;<1;none;1.0;real estate;34.0;rent;high qualif/self emp/mgmt;good
+12.0;no known savings;>=7;none;4.0;life insurance;38.0;own;skilled;good
+18.0;<100;4<=X<7;none;1.0;car;34.0;own;skilled;good
+24.0;<100;1<=X<4;guarantor;4.0;no known property;63.0;own;skilled;good
+24.0;<100;<1;none;2.0;car;29.0;rent;unskilled resident;bad
+48.0;no known savings;>=7;none;3.0;car;32.0;own;skilled;good
+33.0;<100;1<=X<4;none;2.0;car;26.0;own;skilled;good
+24.0;<100;4<=X<7;none;3.0;car;35.0;own;unskilled resident;good
+24.0;100<=X<500;<1;none;2.0;car;22.0;rent;skilled;bad
+6.0;<100;<1;none;4.0;life insurance;23.0;own;skilled;bad
+9.0;<100;1<=X<4;none;3.0;car;28.0;own;unskilled resident;bad
+6.0;no known savings;unemployed;none;4.0;life insurance;36.0;own;high qualif/self emp/mgmt;good
+18.0;<100;1<=X<4;none;2.0;car;33.0;own;skilled;bad
+18.0;<100;<1;none;4.0;life insurance;26.0;rent;skilled;bad
+39.0;500<=X<1000;1<=X<4;none;4.0;car;24.0;own;skilled;good
+24.0;<100;4<=X<7;none;2.0;car;25.0;own;skilled;good
+12.0;100<=X<500;4<=X<7;none;4.0;real estate;39.0;own;unskilled resident;good
+15.0;<100;>=7;none;4.0;car;44.0;own;skilled;good
+12.0;<100;1<=X<4;none;1.0;real estate;23.0;own;unskilled resident;good
+24.0;<100;<1;none;1.0;life insurance;26.0;own;skilled;good
+30.0;>=1000;>=7;none;4.0;life insurance;57.0;rent;skilled;good
+15.0;>=1000;4<=X<7;none;2.0;life insurance;30.0;own;skilled;good
+12.0;500<=X<1000;1<=X<4;none;4.0;real estate;44.0;own;skilled;good
+6.0;<100;unemployed;none;4.0;life insurance;47.0;own;high qualif/self emp/mgmt;bad
+12.0;<100;1<=X<4;none;4.0;car;52.0;own;skilled;good
+24.0;<100;>=7;co applicant;4.0;no known property;62.0;for free;skilled;good
+10.0;100<=X<500;1<=X<4;none;2.0;real estate;35.0;rent;unskilled resident;good
+6.0;<100;1<=X<4;guarantor;3.0;life insurance;26.0;rent;skilled;good
+12.0;<100;>=7;none;2.0;no known property;26.0;own;skilled;good
+27.0;<100;>=7;none;4.0;no known property;42.0;for free;high qualif/self emp/mgmt;bad
+6.0;100<=X<500;1<=X<4;none;1.0;life insurance;27.0;own;skilled;good
+6.0;no known savings;>=7;none;4.0;life insurance;38.0;own;skilled;good
+12.0;<100;1<=X<4;none;2.0;real estate;39.0;rent;unskilled resident;good
+24.0;no known savings;1<=X<4;none;4.0;car;20.0;own;skilled;bad
+36.0;100<=X<500;<1;co applicant;1.0;no known property;29.0;rent;high qualif/self emp/mgmt;bad
+24.0;<100;4<=X<7;none;3.0;life insurance;40.0;own;skilled;good
+18.0;<100;>=7;guarantor;2.0;real estate;32.0;own;unskilled resident;good
+6.0;100<=X<500;>=7;none;4.0;car;28.0;own;skilled;good
+24.0;<100;<1;none;1.0;life insurance;27.0;own;skilled;bad
+36.0;<100;>=7;none;4.0;no known property;42.0;for free;skilled;good
+9.0;100<=X<500;>=7;none;4.0;real estate;49.0;own;skilled;good
+24.0;100<=X<500;<1;none;4.0;no known property;38.0;own;skilled;bad
+24.0;<100;<1;none;4.0;life insurance;24.0;rent;skilled;bad
+10.0;no known savings;1<=X<4;guarantor;4.0;life insurance;27.0;own;unskilled resident;bad
+15.0;500<=X<1000;1<=X<4;none;2.0;car;36.0;own;skilled;good
+15.0;100<=X<500;unemployed;none;2.0;life insurance;34.0;own;high qualif/self emp/mgmt;bad
+24.0;<100;1<=X<4;none;2.0;life insurance;28.0;own;skilled;good
+39.0;100<=X<500;>=7;none;2.0;car;45.0;own;high qualif/self emp/mgmt;good
+12.0;<100;4<=X<7;none;2.0;real estate;26.0;own;skilled;bad
+36.0;<100;1<=X<4;none;2.0;no known property;32.0;for free;high qualif/self emp/mgmt;good
+15.0;<100;4<=X<7;none;4.0;life insurance;26.0;rent;skilled;good
+12.0;<100;1<=X<4;co applicant;4.0;real estate;20.0;rent;skilled;good
+24.0;no known savings;<1;none;1.0;life insurance;54.0;own;skilled;good
+6.0;<100;4<=X<7;none;3.0;life insurance;37.0;own;skilled;good
+6.0;<100;<1;none;4.0;real estate;40.0;own;unskilled resident;good
+36.0;<100;<1;none;4.0;life insurance;23.0;rent;skilled;bad
+6.0;100<=X<500;>=7;none;2.0;life insurance;43.0;own;skilled;good
+6.0;no known savings;>=7;none;4.0;no known property;36.0;for free;skilled;good
+24.0;<100;>=7;none;4.0;no known property;44.0;for free;skilled;good
+18.0;<100;1<=X<4;none;2.0;real estate;24.0;own;skilled;bad
+48.0;<100;1<=X<4;none;4.0;no known property;53.0;for free;skilled;bad
+24.0;100<=X<500;4<=X<7;none;4.0;car;23.0;own;skilled;good
+18.0;<100;1<=X<4;guarantor;4.0;real estate;26.0;own;unskilled resident;good
+26.0;<100;<1;none;3.0;car;30.0;own;skilled;good
+15.0;100<=X<500;1<=X<4;none;3.0;car;31.0;own;skilled;good
+4.0;<100;4<=X<7;none;1.0;real estate;42.0;own;unskilled resident;good
+36.0;<100;1<=X<4;none;4.0;car;31.0;rent;skilled;bad
+6.0;<100;<1;none;4.0;real estate;41.0;own;unskilled resident;good
+36.0;<100;4<=X<7;none;1.0;car;32.0;own;skilled;good
+15.0;100<=X<500;1<=X<4;none;4.0;car;28.0;rent;skilled;bad
+12.0;<100;1<=X<4;none;4.0;real estate;41.0;rent;skilled;good
+24.0;100<=X<500;4<=X<7;none;3.0;life insurance;26.0;own;skilled;good
+24.0;no known savings;<1;none;2.0;car;25.0;own;skilled;good
+21.0;<100;<1;none;1.0;car;33.0;rent;skilled;bad
+6.0;no known savings;unemployed;none;3.0;life insurance;75.0;own;high qualif/self emp/mgmt;good
+18.0;<100;>=7;none;4.0;life insurance;37.0;own;skilled;good
+48.0;<100;>=7;none;4.0;no known property;42.0;for free;high qualif/self emp/mgmt;bad
+18.0;<100;<1;none;1.0;life insurance;45.0;own;unskilled resident;good
+12.0;<100;<1;none;1.0;real estate;23.0;rent;skilled;bad
+24.0;<100;>=7;none;4.0;no known property;60.0;for free;skilled;good
+30.0;no known savings;>=7;none;4.0;life insurance;31.0;own;skilled;bad
+18.0;<100;1<=X<4;none;1.0;real estate;34.0;own;unskilled resident;bad
+12.0;<100;>=7;none;4.0;real estate;61.0;own;unskilled resident;good
+24.0;<100;unemployed;none;2.0;real estate;43.0;for free;skilled;bad
+24.0;<100;1<=X<4;none;4.0;car;37.0;own;skilled;good
+24.0;<100;4<=X<7;none;1.0;car;32.0;own;skilled;good
+12.0;<100;1<=X<4;none;4.0;real estate;24.0;own;unskilled resident;bad
+48.0;no known savings;4<=X<7;none;1.0;no known property;35.0;for free;skilled;good
+12.0;no known savings;4<=X<7;none;4.0;real estate;23.0;own;skilled;good
+6.0;500<=X<1000;>=7;none;4.0;life insurance;45.0;own;unskilled resident;good
+48.0;<100;4<=X<7;guarantor;1.0;real estate;34.0;own;skilled;bad
+12.0;100<=X<500;<1;none;1.0;car;27.0;own;skilled;good
+9.0;<100;4<=X<7;none;4.0;life insurance;67.0;own;high qualif/self emp/mgmt;good
+12.0;<100;<1;none;1.0;car;22.0;own;skilled;bad
+18.0;100<=X<500;<1;none;3.0;car;28.0;own;skilled;bad
+21.0;no known savings;1<=X<4;none;4.0;life insurance;29.0;own;skilled;bad
+24.0;<100;4<=X<7;none;4.0;car;27.0;own;skilled;bad
+18.0;<100;<1;none;2.0;real estate;31.0;own;unskilled resident;bad
+24.0;no known savings;>=7;none;4.0;no known property;49.0;for free;skilled;good
+24.0;<100;4<=X<7;guarantor;4.0;car;24.0;rent;unskilled resident;bad
+6.0;<100;<1;none;1.0;life insurance;29.0;own;skilled;good
+36.0;no known savings;1<=X<4;none;4.0;no known property;37.0;for free;skilled;bad
+24.0;no known savings;1<=X<4;none;2.0;life insurance;37.0;own;high qualif/self emp/mgmt;good
+24.0;100<=X<500;4<=X<7;none;2.0;life insurance;23.0;rent;skilled;good
+12.0;<100;4<=X<7;none;3.0;car;36.0;own;skilled;bad
+24.0;>=1000;>=7;none;2.0;car;34.0;own;skilled;good
+48.0;no known savings;4<=X<7;none;1.0;car;41.0;own;skilled;good
+48.0;<100;1<=X<4;none;2.0;car;31.0;own;skilled;bad
+24.0;<100;<1;none;4.0;real estate;23.0;rent;unskilled resident;bad
+30.0;<100;4<=X<7;co applicant;2.0;car;38.0;own;skilled;good
+24.0;no known savings;unemployed;none;4.0;life insurance;26.0;rent;high qualif/self emp/mgmt;good
+15.0;<100;1<=X<4;none;4.0;life insurance;22.0;own;unskilled resident;good
+9.0;<100;>=7;none;4.0;car;27.0;own;unskilled resident;good
+15.0;<100;4<=X<7;co applicant;3.0;car;24.0;own;skilled;good
+12.0;<100;4<=X<7;none;1.0;real estate;27.0;own;skilled;good
+24.0;no known savings;1<=X<4;none;2.0;car;33.0;own;skilled;good
+36.0;<100;<1;none;4.0;car;27.0;own;skilled;bad
+24.0;<100;<1;none;3.0;car;27.0;own;unskilled resident;good
+18.0;<100;>=7;guarantor;3.0;real estate;30.0;own;skilled;bad
+12.0;<100;<1;none;3.0;real estate;49.0;own;unskilled resident;good
+9.0;<100;1<=X<4;none;2.0;real estate;26.0;rent;skilled;good
+36.0;<100;<1;none;1.0;no known property;33.0;rent;unskilled resident;bad
+12.0;no known savings;>=7;none;4.0;no known property;52.0;for free;high qualif/self emp/mgmt;good
+18.0;<100;1<=X<4;none;4.0;real estate;20.0;rent;skilled;bad
+9.0;<100;1<=X<4;none;2.0;real estate;36.0;rent;skilled;good
+12.0;<100;1<=X<4;guarantor;1.0;life insurance;21.0;own;unskilled resident;good
+18.0;<100;1<=X<4;none;3.0;real estate;47.0;own;unskilled resident;bad
+12.0;<100;>=7;none;3.0;life insurance;60.0;own;skilled;bad
+12.0;<100;4<=X<7;none;3.0;real estate;58.0;own;unskilled resident;good
+24.0;no known savings;1<=X<4;none;4.0;car;42.0;rent;skilled;good
+21.0;>=1000;>=7;none;4.0;real estate;36.0;own;unskilled resident;good
+24.0;<100;1<=X<4;none;4.0;life insurance;20.0;rent;unskilled resident;bad
+24.0;no known savings;>=7;none;3.0;car;40.0;own;high qualif/self emp/mgmt;bad
+6.0;100<=X<500;<1;none;1.0;life insurance;32.0;own;unskilled resident;bad
+24.0;<100;4<=X<7;none;4.0;car;23.0;rent;skilled;bad
+24.0;<100;1<=X<4;none;4.0;real estate;36.0;own;unskilled resident;bad
+18.0;<100;4<=X<7;none;2.0;life insurance;31.0;own;skilled;bad
+24.0;<100;1<=X<4;none;2.0;no known property;32.0;for free;skilled;good
+7.0;<100;<1;guarantor;1.0;real estate;45.0;own;skilled;good
+9.0;<100;1<=X<4;none;1.0;life insurance;30.0;own;skilled;bad
+24.0;<100;4<=X<7;none;4.0;no known property;34.0;for free;unskilled resident;bad
+36.0;<100;1<=X<4;none;2.0;car;28.0;own;high qualif/self emp/mgmt;bad
+10.0;<100;<1;none;2.0;life insurance;23.0;own;skilled;good
+24.0;500<=X<1000;1<=X<4;none;4.0;real estate;22.0;own;skilled;good
+24.0;<100;1<=X<4;none;2.0;real estate;74.0;own;high qualif/self emp/mgmt;good
+36.0;100<=X<500;1<=X<4;co applicant;4.0;no known property;50.0;for free;skilled;bad
+18.0;<100;<1;none;1.0;real estate;33.0;own;skilled;good
+15.0;no known savings;>=7;none;4.0;no known property;45.0;for free;skilled;good
+12.0;100<=X<500;unemployed;none;3.0;life insurance;22.0;own;skilled;bad
+10.0;100<=X<500;>=7;none;4.0;no known property;48.0;for free;unskilled resident;bad
+21.0;>=1000;<1;none;2.0;car;29.0;own;skilled;good
+24.0;<100;1<=X<4;guarantor;4.0;car;22.0;rent;skilled;good
+18.0;<100;4<=X<7;none;1.0;real estate;22.0;own;skilled;bad
+48.0;no known savings;1<=X<4;none;2.0;car;48.0;own;high qualif/self emp/mgmt;good
+60.0;no known savings;1<=X<4;none;2.0;no known property;27.0;for free;high qualif/self emp/mgmt;good
+6.0;<100;1<=X<4;none;3.0;real estate;37.0;rent;skilled;good
+30.0;100<=X<500;1<=X<4;co applicant;4.0;car;21.0;rent;skilled;bad
+12.0;<100;1<=X<4;none;2.0;real estate;49.0;own;unskilled resident;good
+21.0;<100;4<=X<7;none;3.0;life insurance;27.0;own;skilled;good
+18.0;<100;1<=X<4;none;2.0;life insurance;32.0;own;skilled;bad
+48.0;no known savings;1<=X<4;none;2.0;real estate;38.0;own;skilled;bad
+12.0;<100;<1;none;1.0;car;22.0;rent;skilled;good
+18.0;<100;1<=X<4;none;4.0;no known property;65.0;for free;skilled;bad
+15.0;no known savings;>=7;none;2.0;car;35.0;own;skilled;good
+6.0;<100;1<=X<4;none;2.0;real estate;41.0;own;skilled;good
+9.0;100<=X<500;4<=X<7;none;3.0;no known property;29.0;own;skilled;bad
+42.0;500<=X<1000;1<=X<4;none;4.0;real estate;36.0;own;skilled;good
+9.0;no known savings;>=7;none;4.0;real estate;64.0;own;unskilled resident;good
+24.0;<100;1<=X<4;none;4.0;car;28.0;own;skilled;good
+18.0;<100;1<=X<4;none;3.0;car;44.0;own;skilled;bad
+15.0;no known savings;<1;none;1.0;life insurance;23.0;own;skilled;good
+9.0;<100;<1;co applicant;2.0;car;19.0;rent;skilled;bad
+24.0;<100;<1;none;4.0;car;25.0;own;unskilled resident;bad
+12.0;<100;>=7;none;4.0;life insurance;47.0;own;skilled;good
+24.0;500<=X<1000;4<=X<7;none;1.0;car;28.0;own;skilled;good
+60.0;<100;4<=X<7;none;4.0;car;21.0;own;skilled;good
+12.0;<100;<1;none;3.0;car;34.0;own;skilled;good
+42.0;<100;4<=X<7;none;2.0;life insurance;26.0;own;skilled;bad
+18.0;<100;unemployed;none;1.0;real estate;27.0;own;unemp/unskilled non res;bad
+15.0;<100;>=7;none;4.0;car;38.0;own;unskilled resident;good
+15.0;100<=X<500;1<=X<4;none;2.0;life insurance;40.0;own;high qualif/self emp/mgmt;bad
+24.0;<100;4<=X<7;guarantor;2.0;car;33.0;own;skilled;good
+18.0;<100;4<=X<7;none;1.0;life insurance;32.0;own;high qualif/self emp/mgmt;good
+36.0;no known savings;<1;none;4.0;car;27.0;rent;skilled;bad
+30.0;<100;1<=X<4;guarantor;2.0;real estate;32.0;own;skilled;good
+12.0;500<=X<1000;1<=X<4;none;2.0;life insurance;26.0;own;skilled;bad
+24.0;<100;4<=X<7;none;3.0;no known property;38.0;for free;skilled;bad
+12.0;<100;1<=X<4;none;4.0;car;40.0;rent;unskilled resident;bad
+48.0;<100;4<=X<7;none;1.0;no known property;50.0;for free;high qualif/self emp/mgmt;good
+12.0;<100;1<=X<4;none;2.0;life insurance;37.0;own;unskilled resident;bad
+24.0;<100;>=7;co applicant;1.0;real estate;45.0;own;skilled;bad
+36.0;100<=X<500;>=7;none;4.0;car;42.0;own;high qualif/self emp/mgmt;bad
+24.0;<100;4<=X<7;none;3.0;car;35.0;own;skilled;good
+14.0;<100;unemployed;none;4.0;no known property;22.0;for free;skilled;good
+12.0;<100;>=7;none;4.0;car;41.0;own;unskilled resident;bad
+48.0;no known savings;4<=X<7;none;3.0;car;37.0;own;skilled;good
+30.0;<100;1<=X<4;none;1.0;car;28.0;own;skilled;good
+18.0;<100;>=7;none;1.0;no known property;41.0;own;skilled;good
+12.0;<100;1<=X<4;none;4.0;real estate;23.0;rent;skilled;good
+12.0;no known savings;1<=X<4;none;2.0;car;23.0;own;skilled;bad
+21.0;<100;>=7;none;2.0;real estate;50.0;own;skilled;good
+6.0;<100;unemployed;none;1.0;life insurance;35.0;own;high qualif/self emp/mgmt;good
+6.0;<100;1<=X<4;none;4.0;life insurance;50.0;own;unskilled resident;good
+24.0;<100;unemployed;co applicant;2.0;no known property;27.0;own;high qualif/self emp/mgmt;good
+30.0;>=1000;1<=X<4;none;2.0;car;34.0;own;skilled;good
+48.0;<100;1<=X<4;none;1.0;real estate;27.0;own;skilled;good
+12.0;<100;>=7;co applicant;4.0;life insurance;43.0;rent;skilled;bad
+30.0;<100;>=7;none;4.0;life insurance;47.0;own;skilled;good
+24.0;100<=X<500;1<=X<4;none;3.0;life insurance;27.0;own;unskilled resident;good
+36.0;100<=X<500;4<=X<7;none;2.0;car;31.0;own;skilled;good
+60.0;<100;>=7;none;4.0;life insurance;42.0;own;high qualif/self emp/mgmt;good
+6.0;500<=X<1000;1<=X<4;none;2.0;car;24.0;own;skilled;good
+21.0;500<=X<1000;<1;none;2.0;real estate;41.0;own;unskilled resident;bad
+30.0;<100;4<=X<7;none;4.0;car;26.0;rent;high qualif/self emp/mgmt;good
+24.0;<100;>=7;none;4.0;car;33.0;own;skilled;good
+72.0;100<=X<500;1<=X<4;none;2.0;car;24.0;own;skilled;bad
+24.0;<100;>=7;none;4.0;real estate;64.0;rent;unskilled resident;good
+18.0;<100;<1;none;1.0;real estate;26.0;own;skilled;good
+6.0;<100;<1;none;2.0;no known property;56.0;own;skilled;good
+12.0;no known savings;1<=X<4;none;4.0;no known property;37.0;for free;skilled;good
+15.0;<100;1<=X<4;none;3.0;real estate;33.0;own;skilled;good
+24.0;<100;<1;none;3.0;no known property;47.0;for free;skilled;good
+36.0;100<=X<500;4<=X<7;none;3.0;life insurance;31.0;own;unskilled resident;good
+60.0;no known savings;1<=X<4;none;4.0;no known property;34.0;for free;skilled;good
+10.0;no known savings;4<=X<7;none;2.0;life insurance;27.0;own;skilled;good
+36.0;100<=X<500;>=7;none;3.0;no known property;30.0;for free;skilled;good
+9.0;100<=X<500;>=7;co applicant;4.0;car;35.0;own;skilled;good
+12.0;>=1000;1<=X<4;none;3.0;life insurance;31.0;own;skilled;good
+15.0;<100;1<=X<4;none;3.0;life insurance;25.0;own;skilled;good
+15.0;100<=X<500;1<=X<4;none;2.0;real estate;25.0;own;unskilled resident;good
+24.0;100<=X<500;<1;none;1.0;car;29.0;own;skilled;good
+6.0;no known savings;<1;none;3.0;real estate;44.0;own;unskilled resident;good
+24.0;<100;4<=X<7;none;2.0;car;28.0;own;skilled;good
+6.0;500<=X<1000;1<=X<4;none;4.0;life insurance;50.0;rent;skilled;good
+12.0;<100;4<=X<7;guarantor;3.0;real estate;29.0;own;skilled;good
+12.0;<100;unemployed;none;2.0;life insurance;38.0;own;unemp/unskilled non res;good
+18.0;<100;1<=X<4;none;2.0;car;24.0;own;skilled;good
+15.0;<100;>=7;none;4.0;car;40.0;rent;high qualif/self emp/mgmt;good
+12.0;500<=X<1000;1<=X<4;none;4.0;car;29.0;rent;unskilled resident;bad
+48.0;<100;>=7;none;4.0;no known property;46.0;for free;skilled;bad
+24.0;100<=X<500;>=7;none;2.0;no known property;47.0;for free;skilled;good
+30.0;100<=X<500;>=7;none;2.0;life insurance;41.0;own;skilled;good
+27.0;<100;<1;none;1.0;life insurance;32.0;own;skilled;good
+15.0;500<=X<1000;>=7;none;4.0;no known property;35.0;for free;skilled;good
+48.0;100<=X<500;4<=X<7;none;2.0;life insurance;24.0;own;skilled;bad
+12.0;<100;<1;none;3.0;life insurance;25.0;rent;skilled;bad
+9.0;<100;>=7;none;4.0;real estate;25.0;own;skilled;good
+9.0;<100;1<=X<4;none;2.0;real estate;37.0;own;unskilled resident;good
+18.0;500<=X<1000;>=7;none;3.0;life insurance;32.0;own;high qualif/self emp/mgmt;good
+6.0;<100;>=7;none;4.0;no known property;35.0;for free;skilled;bad
+21.0;no known savings;>=7;none;4.0;real estate;46.0;own;high qualif/self emp/mgmt;good
+9.0;<100;1<=X<4;none;4.0;real estate;25.0;own;unskilled resident;good
+60.0;<100;4<=X<7;none;2.0;no known property;27.0;own;high qualif/self emp/mgmt;bad
+30.0;no known savings;>=7;none;4.0;car;63.0;own;skilled;good
+30.0;no known savings;>=7;none;2.0;car;40.0;own;skilled;good
+18.0;<100;1<=X<4;none;2.0;no known property;32.0;for free;high qualif/self emp/mgmt;good
+24.0;no known savings;1<=X<4;none;2.0;car;31.0;own;skilled;good
+20.0;100<=X<500;>=7;none;4.0;car;31.0;own;skilled;good
+9.0;<100;<1;none;2.0;car;34.0;own;high qualif/self emp/mgmt;bad
+6.0;>=1000;<1;none;2.0;life insurance;24.0;rent;skilled;bad
+12.0;<100;1<=X<4;none;2.0;real estate;24.0;own;unskilled resident;bad
+9.0;500<=X<1000;1<=X<4;none;3.0;real estate;66.0;own;unskilled resident;good
+27.0;<100;1<=X<4;none;3.0;real estate;21.0;rent;skilled;bad
+6.0;>=1000;1<=X<4;none;2.0;real estate;41.0;own;unskilled resident;good
+15.0;500<=X<1000;1<=X<4;none;2.0;life insurance;47.0;own;unskilled resident;good
+18.0;<100;1<=X<4;none;4.0;car;25.0;rent;skilled;bad
+48.0;<100;>=7;none;3.0;no known property;59.0;rent;skilled;bad
+24.0;>=1000;1<=X<4;none;4.0;real estate;36.0;own;skilled;good
+24.0;<100;<1;none;2.0;car;33.0;own;skilled;good
+24.0;<100;1<=X<4;none;4.0;real estate;21.0;rent;unskilled resident;bad
+8.0;<100;4<=X<7;guarantor;2.0;real estate;44.0;own;unskilled resident;good
+24.0;>=1000;1<=X<4;none;4.0;car;28.0;rent;skilled;good
+4.0;<100;4<=X<7;none;1.0;real estate;37.0;own;skilled;good
+36.0;no known savings;<1;none;2.0;no known property;29.0;own;unemp/unskilled non res;good
+24.0;<100;1<=X<4;none;4.0;car;23.0;rent;high qualif/self emp/mgmt;bad
+18.0;100<=X<500;1<=X<4;none;4.0;car;35.0;own;unskilled resident;good
+6.0;<100;4<=X<7;none;3.0;no known property;45.0;own;high qualif/self emp/mgmt;good
+30.0;100<=X<500;1<=X<4;none;4.0;car;26.0;rent;unskilled resident;bad
+24.0;100<=X<500;4<=X<7;none;3.0;car;32.0;own;skilled;good
+10.0;<100;1<=X<4;none;4.0;real estate;23.0;own;unskilled resident;good
+21.0;no known savings;>=7;none;3.0;life insurance;41.0;own;skilled;good
+24.0;500<=X<1000;1<=X<4;none;4.0;real estate;22.0;own;skilled;good
+39.0;no known savings;4<=X<7;none;4.0;life insurance;30.0;own;high qualif/self emp/mgmt;good
+13.0;<100;<1;none;1.0;life insurance;28.0;own;unskilled resident;good
+15.0;<100;unemployed;none;4.0;car;23.0;rent;skilled;good
+12.0;<100;<1;none;1.0;real estate;37.0;own;unskilled resident;bad
+21.0;no known savings;1<=X<4;none;3.0;car;26.0;own;skilled;good
+15.0;<100;4<=X<7;none;2.0;car;33.0;own;skilled;good
+6.0;<100;>=7;none;1.0;life insurance;49.0;own;skilled;good
+18.0;<100;<1;none;2.0;car;23.0;own;unskilled resident;bad
+12.0;100<=X<500;4<=X<7;none;4.0;real estate;23.0;rent;unskilled resident;good
+30.0;<100;4<=X<7;none;2.0;car;25.0;own;skilled;good
+12.0;>=1000;>=7;none;4.0;no known property;55.0;for free;skilled;bad
+24.0;no known savings;4<=X<7;none;4.0;no known property;32.0;rent;skilled;bad
+6.0;<100;1<=X<4;none;1.0;real estate;74.0;own;unemp/unskilled non res;good
+15.0;no known savings;1<=X<4;none;4.0;no known property;39.0;for free;skilled;bad
+24.0;<100;1<=X<4;guarantor;2.0;real estate;31.0;own;skilled;good
+12.0;<100;>=7;none;3.0;life insurance;35.0;own;skilled;bad
+15.0;no known savings;>=7;none;4.0;car;59.0;own;skilled;good
+18.0;<100;1<=X<4;none;4.0;real estate;24.0;rent;skilled;bad
+12.0;<100;1<=X<4;none;3.0;life insurance;24.0;own;unskilled resident;good
+21.0;no known savings;>=7;none;4.0;no known property;30.0;for free;high qualif/self emp/mgmt;bad
+24.0;100<=X<500;4<=X<7;none;3.0;life insurance;27.0;own;skilled;good
+12.0;<100;>=7;guarantor;3.0;real estate;40.0;own;unskilled resident;good
+30.0;<100;<1;none;4.0;life insurance;31.0;own;unskilled resident;bad
+10.0;no known savings;<1;none;4.0;real estate;31.0;rent;skilled;good
+12.0;<100;>=7;none;4.0;car;28.0;rent;skilled;good
+12.0;<100;>=7;none;4.0;real estate;63.0;own;unskilled resident;good
+24.0;no known savings;>=7;none;4.0;real estate;26.0;rent;skilled;good
+36.0;<100;1<=X<4;none;2.0;no known property;25.0;own;high qualif/self emp/mgmt;bad
+21.0;<100;>=7;none;4.0;car;36.0;own;high qualif/self emp/mgmt;good
+24.0;100<=X<500;>=7;none;4.0;life insurance;52.0;own;skilled;good
+12.0;500<=X<1000;unemployed;none;4.0;no known property;66.0;for free;unemp/unskilled non res;good
+24.0;no known savings;1<=X<4;none;4.0;real estate;25.0;rent;skilled;bad
+36.0;<100;4<=X<7;none;4.0;car;37.0;own;skilled;good
+18.0;<100;4<=X<7;guarantor;1.0;real estate;25.0;own;skilled;good
+36.0;>=1000;>=7;none;2.0;car;38.0;own;high qualif/self emp/mgmt;good
+18.0;<100;unemployed;none;4.0;car;67.0;own;skilled;good
+39.0;<100;4<=X<7;guarantor;2.0;real estate;25.0;own;skilled;bad
+24.0;>=1000;>=7;none;4.0;real estate;60.0;own;skilled;good
+12.0;<100;1<=X<4;none;2.0;real estate;31.0;own;unskilled resident;good
+12.0;100<=X<500;<1;none;2.0;life insurance;23.0;own;unskilled resident;bad
+20.0;no known savings;unemployed;none;4.0;real estate;60.0;own;high qualif/self emp/mgmt;good
+18.0;>=1000;1<=X<4;none;2.0;life insurance;35.0;own;unskilled resident;good
+22.0;500<=X<1000;>=7;none;4.0;car;40.0;own;skilled;good
+48.0;no known savings;>=7;none;3.0;car;38.0;own;skilled;good
+48.0;<100;>=7;none;4.0;no known property;50.0;for free;skilled;bad
+40.0;<100;1<=X<4;none;3.0;no known property;27.0;own;skilled;bad
+21.0;<100;>=7;none;4.0;life insurance;39.0;own;skilled;bad
+24.0;no known savings;>=7;none;4.0;car;41.0;own;high qualif/self emp/mgmt;good
+6.0;no known savings;1<=X<4;none;2.0;life insurance;27.0;own;skilled;good
+24.0;<100;>=7;none;4.0;no known property;51.0;for free;skilled;good
+24.0;500<=X<1000;>=7;none;3.0;no known property;32.0;rent;skilled;good
+9.0;100<=X<500;<1;none;4.0;life insurance;22.0;rent;skilled;good
+18.0;no known savings;>=7;none;4.0;life insurance;51.0;for free;skilled;bad
+12.0;<100;<1;none;4.0;life insurance;22.0;rent;unskilled resident;good
+24.0;no known savings;>=7;none;4.0;car;54.0;own;skilled;good
+9.0;no known savings;<1;none;2.0;real estate;35.0;own;unemp/unskilled non res;good
+24.0;<100;>=7;none;4.0;no known property;54.0;for free;skilled;good
+18.0;<100;>=7;guarantor;4.0;real estate;48.0;rent;unskilled resident;good
+20.0;<100;>=7;none;4.0;life insurance;24.0;own;skilled;good
+12.0;no known savings;>=7;none;4.0;car;35.0;own;skilled;good
+12.0;no known savings;unemployed;none;2.0;real estate;24.0;rent;unemp/unskilled non res;good
+36.0;<100;4<=X<7;none;1.0;car;24.0;own;skilled;bad
+6.0;<100;<1;none;3.0;real estate;26.0;own;unskilled resident;good
+12.0;no known savings;>=7;none;4.0;real estate;65.0;own;skilled;good
+42.0;<100;unemployed;none;2.0;no known property;55.0;for free;high qualif/self emp/mgmt;good
+15.0;<100;<1;none;1.0;real estate;26.0;rent;unemp/unskilled non res;bad
+8.0;<100;<1;none;2.0;real estate;26.0;own;skilled;good
+6.0;<100;4<=X<7;guarantor;3.0;real estate;28.0;own;unskilled resident;good
+36.0;<100;4<=X<7;none;4.0;car;24.0;own;skilled;bad
+48.0;<100;1<=X<4;none;4.0;car;54.0;own;skilled;bad
+48.0;<100;4<=X<7;none;4.0;no known property;46.0;for free;skilled;bad
+36.0;<100;1<=X<4;none;2.0;life insurance;54.0;rent;skilled;good
+6.0;500<=X<1000;1<=X<4;none;4.0;real estate;62.0;own;skilled;good
+6.0;<100;4<=X<7;none;2.0;car;24.0;rent;skilled;good
+36.0;<100;unemployed;co applicant;3.0;car;43.0;own;high qualif/self emp/mgmt;good
+18.0;<100;1<=X<4;none;3.0;real estate;26.0;own;skilled;bad
+12.0;<100;1<=X<4;none;2.0;real estate;27.0;own;skilled;good
+12.0;<100;1<=X<4;none;1.0;car;24.0;own;skilled;good
+36.0;<100;>=7;none;2.0;life insurance;41.0;own;skilled;bad
+8.0;<100;>=7;none;4.0;real estate;47.0;own;unskilled resident;good
+18.0;<100;<1;none;2.0;car;35.0;own;high qualif/self emp/mgmt;good
+21.0;<100;>=7;none;3.0;car;30.0;own;skilled;good
+18.0;<100;>=7;none;4.0;real estate;33.0;rent;skilled;bad
+18.0;<100;1<=X<4;none;2.0;car;36.0;own;skilled;bad
+36.0;no known savings;>=7;none;4.0;no known property;47.0;for free;skilled;bad
+48.0;no known savings;1<=X<4;none;4.0;no known property;38.0;for free;skilled;good
+24.0;500<=X<1000;1<=X<4;none;2.0;car;44.0;own;skilled;good
+18.0;<100;<1;none;3.0;car;23.0;rent;skilled;bad
+45.0;<100;>=7;none;4.0;car;29.0;rent;skilled;bad
+24.0;no known savings;>=7;none;4.0;car;42.0;own;skilled;good
+15.0;<100;<1;none;3.0;real estate;25.0;own;unskilled resident;bad
+12.0;<100;1<=X<4;none;4.0;car;48.0;own;skilled;bad
+12.0;no known savings;1<=X<4;none;2.0;car;21.0;own;skilled;good
+4.0;<100;<1;none;3.0;real estate;23.0;rent;unskilled resident;good
+24.0;<100;>=7;none;4.0;life insurance;63.0;own;skilled;good
+24.0;<100;>=7;co applicant;3.0;real estate;46.0;own;skilled;good
+36.0;<100;4<=X<7;none;2.0;life insurance;29.0;own;skilled;bad
+21.0;<100;1<=X<4;none;2.0;real estate;28.0;own;unskilled resident;good
+18.0;<100;<1;none;4.0;real estate;23.0;own;skilled;bad
+24.0;<100;4<=X<7;none;4.0;car;50.0;own;skilled;good
+18.0;<100;>=7;none;4.0;life insurance;47.0;own;skilled;good
+21.0;no known savings;4<=X<7;none;3.0;car;35.0;own;skilled;good
+18.0;no known savings;1<=X<4;none;4.0;car;68.0;rent;skilled;bad
+24.0;<100;<1;none;2.0;real estate;28.0;own;skilled;good
+9.0;<100;4<=X<7;none;4.0;real estate;59.0;own;skilled;good
+12.0;<100;>=7;none;4.0;real estate;57.0;own;unskilled resident;bad
+20.0;<100;1<=X<4;guarantor;2.0;life insurance;33.0;rent;skilled;bad
+24.0;no known savings;4<=X<7;none;4.0;life insurance;43.0;own;skilled;good
+15.0;<100;1<=X<4;none;4.0;no known property;35.0;for free;skilled;good
+18.0;<100;4<=X<7;none;4.0;no known property;32.0;for free;unskilled resident;bad
+36.0;<100;>=7;none;2.0;car;45.0;own;skilled;good
+24.0;100<=X<500;<1;none;3.0;real estate;33.0;own;skilled;good
+10.0;no known savings;4<=X<7;none;3.0;life insurance;40.0;own;skilled;good
+15.0;<100;1<=X<4;none;2.0;no known property;28.0;for free;skilled;good
+15.0;<100;1<=X<4;none;2.0;life insurance;29.0;own;skilled;bad
+9.0;100<=X<500;1<=X<4;guarantor;2.0;real estate;26.0;rent;skilled;good
+24.0;>=1000;1<=X<4;none;2.0;real estate;27.0;own;skilled;good
+18.0;<100;1<=X<4;none;2.0;car;28.0;own;skilled;bad
+24.0;<100;<1;none;4.0;real estate;35.0;own;skilled;bad
+27.0;>=1000;<1;none;2.0;real estate;32.0;own;unskilled resident;good
+10.0;<100;1<=X<4;none;2.0;real estate;25.0;rent;unskilled resident;bad
+15.0;500<=X<1000;1<=X<4;none;4.0;car;20.0;rent;skilled;good
+18.0;<100;<1;none;1.0;car;27.0;own;skilled;good
+12.0;<100;>=7;none;4.0;life insurance;42.0;own;skilled;good
+36.0;no known savings;>=7;none;2.0;life insurance;37.0;own;skilled;good
+12.0;<100;>=7;none;4.0;life insurance;24.0;rent;skilled;good
+36.0;500<=X<1000;4<=X<7;none;4.0;car;40.0;own;skilled;good
+6.0;<100;>=7;none;4.0;real estate;46.0;own;skilled;good
+24.0;100<=X<500;4<=X<7;none;1.0;real estate;26.0;own;skilled;good
+15.0;no known savings;<1;none;1.0;real estate;24.0;own;skilled;good
+12.0;<100;1<=X<4;co applicant;2.0;life insurance;29.0;own;unskilled resident;good
+11.0;>=1000;1<=X<4;none;4.0;car;40.0;own;skilled;good
+18.0;<100;<1;co applicant;4.0;no known property;36.0;for free;high qualif/self emp/mgmt;good
+36.0;<100;>=7;none;2.0;car;28.0;own;skilled;good
+9.0;<100;<1;none;2.0;no known property;27.0;for free;high qualif/self emp/mgmt;bad
+30.0;no known savings;4<=X<7;none;3.0;life insurance;36.0;own;skilled;good
+24.0;<100;4<=X<7;none;3.0;car;38.0;own;high qualif/self emp/mgmt;good
+24.0;no known savings;1<=X<4;none;4.0;no known property;48.0;for free;skilled;good
+30.0;no known savings;>=7;none;4.0;real estate;36.0;own;skilled;good
+18.0;<100;unemployed;none;4.0;car;65.0;own;unemp/unskilled non res;good
+24.0;<100;4<=X<7;none;3.0;car;43.0;own;skilled;bad
+12.0;<100;<1;none;4.0;life insurance;53.0;own;skilled;bad
+24.0;no known savings;4<=X<7;none;3.0;no known property;34.0;own;skilled;good
+48.0;<100;1<=X<4;none;2.0;car;23.0;own;skilled;bad
+36.0;<100;>=7;none;4.0;car;34.0;own;high qualif/self emp/mgmt;good
+28.0;no known savings;<1;guarantor;4.0;real estate;40.0;rent;skilled;good
+27.0;<100;>=7;none;4.0;car;43.0;own;high qualif/self emp/mgmt;good
+15.0;<100;>=7;none;4.0;car;46.0;own;skilled;good
+12.0;<100;1<=X<4;none;4.0;life insurance;38.0;own;unskilled resident;good
+36.0;<100;1<=X<4;none;4.0;car;34.0;own;skilled;good
+18.0;no known savings;1<=X<4;none;3.0;life insurance;29.0;own;skilled;good
+36.0;no known savings;4<=X<7;none;2.0;car;31.0;own;high qualif/self emp/mgmt;good
+21.0;<100;<1;none;4.0;life insurance;28.0;rent;high qualif/self emp/mgmt;good
+12.0;>=1000;4<=X<7;none;2.0;life insurance;35.0;own;skilled;good
+15.0;no known savings;4<=X<7;none;4.0;real estate;33.0;rent;unskilled resident;good
+18.0;<100;1<=X<4;co applicant;3.0;car;42.0;own;skilled;bad
+16.0;<100;>=7;guarantor;4.0;life insurance;43.0;rent;skilled;bad
+20.0;no known savings;<1;none;4.0;real estate;44.0;own;skilled;good
+36.0;no known savings;>=7;none;4.0;no known property;42.0;for free;skilled;good
+15.0;no known savings;1<=X<4;none;2.0;real estate;40.0;rent;skilled;good
+24.0;<100;>=7;none;1.0;real estate;36.0;own;high qualif/self emp/mgmt;good
+12.0;<100;1<=X<4;none;2.0;real estate;20.0;rent;high qualif/self emp/mgmt;good
+21.0;no known savings;4<=X<7;co applicant;2.0;real estate;24.0;own;unskilled resident;good
+36.0;no known savings;1<=X<4;none;2.0;car;27.0;own;skilled;good
+15.0;<100;<1;none;2.0;life insurance;46.0;own;unskilled resident;good
+9.0;no known savings;1<=X<4;none;2.0;real estate;33.0;own;unskilled resident;good
+36.0;<100;1<=X<4;none;4.0;real estate;34.0;own;skilled;good
+24.0;<100;<1;none;4.0;car;25.0;own;unskilled resident;bad
+30.0;no known savings;>=7;none;4.0;car;25.0;own;skilled;good
+11.0;>=1000;>=7;none;2.0;real estate;28.0;own;skilled;good
+24.0;<100;1<=X<4;none;2.0;life insurance;31.0;rent;skilled;bad
+48.0;<100;1<=X<4;none;2.0;life insurance;32.0;own;high qualif/self emp/mgmt;bad
+10.0;100<=X<500;1<=X<4;co applicant;2.0;real estate;32.0;own;skilled;good
+6.0;<100;>=7;none;4.0;no known property;68.0;own;high qualif/self emp/mgmt;bad
+24.0;100<=X<500;unemployed;none;1.0;life insurance;33.0;own;skilled;bad
+24.0;<100;>=7;none;2.0;life insurance;39.0;rent;high qualif/self emp/mgmt;bad
+18.0;<100;1<=X<4;none;2.0;no known property;28.0;own;skilled;good
+48.0;500<=X<1000;4<=X<7;none;1.0;car;37.0;own;high qualif/self emp/mgmt;good
+9.0;<100;<1;none;4.0;life insurance;22.0;rent;skilled;bad
+12.0;<100;4<=X<7;none;4.0;life insurance;30.0;rent;skilled;good
+24.0;<100;<1;none;1.0;life insurance;55.0;own;skilled;bad
+12.0;<100;<1;none;2.0;car;46.0;own;skilled;bad
+18.0;<100;<1;none;4.0;life insurance;21.0;rent;skilled;good
+48.0;<100;4<=X<7;none;4.0;no known property;39.0;for free;skilled;bad
+30.0;no known savings;>=7;none;4.0;car;58.0;own;skilled;good
+12.0;<100;1<=X<4;none;2.0;real estate;43.0;own;unskilled resident;good
+24.0;<100;<1;co applicant;1.0;life insurance;24.0;own;unskilled resident;good
+9.0;<100;<1;none;2.0;car;22.0;own;skilled;bad
+9.0;<100;1<=X<4;none;1.0;real estate;30.0;own;skilled;good
+12.0;500<=X<1000;>=7;none;4.0;life insurance;42.0;own;skilled;good
+12.0;<100;1<=X<4;none;1.0;car;23.0;own;skilled;good
+30.0;100<=X<500;<1;none;3.0;no known property;30.0;own;high qualif/self emp/mgmt;bad
+9.0;<100;1<=X<4;none;2.0;real estate;28.0;own;unskilled resident;bad
+6.0;<100;<1;none;3.0;car;30.0;rent;high qualif/self emp/mgmt;good
+60.0;<100;1<=X<4;none;4.0;no known property;42.0;for free;skilled;bad
+24.0;no known savings;1<=X<4;none;4.0;life insurance;46.0;own;high qualif/self emp/mgmt;good
+12.0;no known savings;<1;none;3.0;life insurance;45.0;own;high qualif/self emp/mgmt;good
+10.0;<100;1<=X<4;none;2.0;real estate;31.0;own;unskilled resident;good
+24.0;no known savings;4<=X<7;none;2.0;car;31.0;own;skilled;good
+4.0;<100;4<=X<7;none;1.0;real estate;42.0;own;unskilled resident;good
+15.0;<100;<1;guarantor;1.0;life insurance;46.0;rent;skilled;good
+48.0;500<=X<1000;<1;none;1.0;car;30.0;own;skilled;good
+24.0;500<=X<1000;<1;none;4.0;no known property;30.0;for free;skilled;bad
+12.0;no known savings;unemployed;none;4.0;no known property;38.0;own;high qualif/self emp/mgmt;good
+18.0;<100;<1;co applicant;1.0;life insurance;43.0;own;unskilled resident;bad
+24.0;100<=X<500;>=7;none;4.0;car;31.0;own;skilled;bad
+18.0;<100;unemployed;none;3.0;car;40.0;own;unemp/unskilled non res;good
+36.0;<100;4<=X<7;none;1.0;car;24.0;own;skilled;bad
+24.0;500<=X<1000;<1;none;4.0;car;28.0;rent;skilled;bad
+36.0;<100;unemployed;none;2.0;car;26.0;own;high qualif/self emp/mgmt;bad
+12.0;<100;1<=X<4;guarantor;4.0;life insurance;29.0;own;skilled;good
+24.0;>=1000;>=7;none;4.0;life insurance;57.0;rent;high qualif/self emp/mgmt;good
+30.0;no known savings;>=7;none;4.0;life insurance;49.0;own;unskilled resident;good
+9.0;<100;>=7;none;4.0;real estate;37.0;own;unskilled resident;good
+28.0;<100;1<=X<4;none;2.0;car;45.0;own;unskilled resident;bad
+24.0;100<=X<500;>=7;none;4.0;no known property;30.0;for free;skilled;good
+6.0;<100;>=7;none;2.0;real estate;30.0;rent;skilled;good
+21.0;<100;1<=X<4;none;4.0;life insurance;47.0;own;skilled;good
+15.0;no known savings;1<=X<4;none;2.0;no known property;29.0;own;skilled;good
+24.0;500<=X<1000;>=7;none;2.0;car;35.0;own;skilled;bad
+6.0;<100;<1;none;1.0;life insurance;22.0;own;unskilled resident;good
+30.0;no known savings;1<=X<4;none;1.0;car;26.0;own;skilled;good
+27.0;500<=X<1000;1<=X<4;none;2.0;life insurance;23.0;own;unskilled resident;bad
+15.0;<100;>=7;none;2.0;car;54.0;rent;high qualif/self emp/mgmt;good
+42.0;no known savings;4<=X<7;none;4.0;life insurance;29.0;rent;skilled;good
+11.0;<100;1<=X<4;none;2.0;real estate;40.0;own;unskilled resident;good
+15.0;100<=X<500;1<=X<4;guarantor;2.0;real estate;22.0;own;skilled;good
+24.0;<100;1<=X<4;none;4.0;life insurance;43.0;own;unskilled resident;good
+24.0;<100;unemployed;co applicant;4.0;no known property;29.0;rent;unemp/unskilled non res;bad
+60.0;<100;>=7;co applicant;4.0;no known property;36.0;rent;skilled;bad
+30.0;<100;1<=X<4;none;2.0;car;33.0;own;skilled;good
+24.0;500<=X<1000;1<=X<4;none;3.0;car;57.0;own;unskilled resident;good
+6.0;<100;1<=X<4;guarantor;3.0;real estate;64.0;own;skilled;good
+18.0;no known savings;>=7;none;2.0;life insurance;42.0;own;skilled;good
+24.0;<100;>=7;none;4.0;car;47.0;own;unskilled resident;bad
+15.0;100<=X<500;1<=X<4;none;2.0;life insurance;25.0;rent;skilled;bad
+30.0;<100;4<=X<7;none;2.0;life insurance;49.0;own;skilled;bad
+48.0;<100;unemployed;none;2.0;car;33.0;rent;high qualif/self emp/mgmt;bad
+21.0;100<=X<500;1<=X<4;none;1.0;car;28.0;own;high qualif/self emp/mgmt;good
+36.0;<100;1<=X<4;none;2.0;life insurance;26.0;own;skilled;bad
+24.0;<100;4<=X<7;none;2.0;life insurance;30.0;own;unskilled resident;good
+15.0;<100;1<=X<4;none;3.0;life insurance;25.0;rent;skilled;good
+42.0;<100;<1;none;1.0;life insurance;33.0;own;skilled;good
+13.0;100<=X<500;unemployed;none;4.0;real estate;64.0;own;skilled;good
+24.0;<100;unemployed;none;2.0;no known property;29.0;for free;high qualif/self emp/mgmt;good
+24.0;<100;>=7;none;2.0;life insurance;48.0;own;unskilled resident;good
+12.0;no known savings;<1;none;1.0;life insurance;37.0;own;unskilled resident;good
+15.0;100<=X<500;>=7;none;4.0;car;34.0;own;unskilled resident;good
+18.0;no known savings;4<=X<7;none;4.0;car;23.0;rent;unskilled resident;good
+36.0;<100;unemployed;none;3.0;life insurance;30.0;own;high qualif/self emp/mgmt;good
+12.0;no known savings;>=7;none;3.0;car;50.0;own;skilled;good
+12.0;<100;4<=X<7;none;4.0;real estate;31.0;own;unskilled resident;good
+30.0;<100;1<=X<4;none;4.0;life insurance;40.0;own;high qualif/self emp/mgmt;good
+12.0;<100;>=7;none;4.0;car;38.0;own;skilled;good
+45.0;<100;1<=X<4;none;4.0;no known property;23.0;for free;skilled;bad
+45.0;100<=X<500;unemployed;none;4.0;car;27.0;own;skilled;good

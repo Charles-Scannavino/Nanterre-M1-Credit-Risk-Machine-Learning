@@ -1,0 +1,955 @@
+---
+title: "Projet_Machine_Learning"
+author: "Charles Scannavino"
+date: "`r Sys.Date()`"
+output:
+  pdf_document: default
+  html_document: default
+---
+### Partie A : Présentation du sujet
+
+## A.1 Chargement des Bibliothèques
+
+```{r A.1.1 Chargement des librairies}
+# Notes de cours
+# Pour normaliser, on peut utiliser la fonction preProcess() de la librairie (caret).
+# Mettre en commentaires à quoi servent les différentes librairies utilisées.
+
+#install.packages("caret")
+library(caret)
+# Fournit des outils pour la préparation des données, notament pour la modélisation et la validation croisée.
+
+#install.packages("class")
+library(class)
+# Contient des fonctions pour les méthodes de classification, notamment l'algorithme KNN (K plus proches voisins).
+
+#install.packages("ggplot2", dependencies = TRUE)
+library(ggplot2)
+# Permet de générer des graphiques.
+
+#install.packages("GGally", dependencies = TRUE)
+library(GGally)
+# Étend ggplot2 pour des visualisations multivariées, utilisée pour afficher des matrices de paires.
+
+#install.packages("tidyr")
+library(tidyr)
+# Aide à organiser et transformer les données en des formats plus propres et plus faciles à manipuler.
+
+#install.packages("dplyr")
+library(dplyr)
+# Fournit des fonctions qui permettent la manipulation et le filtrage des données.
+
+#install.packages("kableExtra")
+library(kableExtra)
+# Permet d’améliorer la présentation des tableaux. On l'a  utilisé pour générer la matrice des corrélations.
+
+#install.packages("plotROC")
+library(plotROC)
+# Permet de générer des courbes ROC pour évaluer les performances des modèles de classification comme le Knn et la Régression logistique.
+library(party)
+
+#library(lifer)
+library(caTools)
+```
+
+## A.2 Chargement des Données
+```{r}
+setwd("/Users/charles/Desktop/Nanterre/2024-2025/s1/Machine_Learning/Projet")
+data_credit <-read.csv("Csv_nettoye_Mohamed/base_credit_customers.csv", header = TRUE, sep = ";")
+
+str(data_credit)
+head(data_credit)
+summary(data_credit)
+
+# Cette ligne permet de convertir la colonne 'class' en facteur pour les modèles.
+data_credit$class <- as.factor(data_credit$class)
+```
+##A.3 Analyser les données
+```{r}
+#lire les pages 34 et 35 du livre de Oreilly
+# Fonction pour transformer en facteurs les colonnes de type caractère
+transform_to_factors <- function(df) {
+  df[] <- lapply(df, function(x) {
+    if (is.character(x)) {
+      as.factor(x)
+    } else {
+      x
+    }
+  })
+  return(df)
+}
+
+# Appliquer la fonction au DataFrame
+data_credit_factorised <- transform_to_factors(data_credit)
+# tracer un arbre d inférence conditionnel.
+arbre <- ctree(class ~ ., data = data_credit_factorised)
+plot(arbre)
+
+```
+## A.4 Pour modifier le csv depuis R
+```{r}
+# L’algorithme KNN sait faire la différence de lui même entre les valeurs ( même si elles ne sont pas totalement explicites).
+
+head(data_credit)
+
+# Il est possible de supprimer directement une colonne depuis R-Studio.
+# Suppression de colonnes non nécessaires.
+data_credit <- subset(data_credit, select = -c(foreign_worker,credit_history, purpose, credit_amount, installment_commitment, personal_status, other_payment_plans, existing_credits, num_dependents, own_telephone))
+
+# On va créer des nouvelles colonnes qui sont des versions filtrées des variables qu'on a choisies d’utiliser pour notre modèle.
+# ici on le fait pour checking_status :
+# Création de la colonne 'checking_status_New'
+print(unique(data_credit$checking_status))
+nettoyage_checking_status <- function(x) {
+  if(x == "no checking"){
+    return (0)
+  }
+  else if(x == "0"){
+    return(1)
+  }
+  else if(x == "0<=X<200"){
+    return(2)
+  }
+  else{
+    return (3)
+  }
+}
+# Placer la colonne_New après la colonne qui vient d'être modifiée en utilisant un .after dans le code R.
+# Pour replacer une colonne dans l'ordre souhaitée. On peut utiliser un .before dans le code R.
+data_credit$checking_status_New <- sapply(data_credit$checking_status, nettoyage_checking_status)
+data_credit <- data_credit %>% relocate(checking_status_New, .after = checking_status)
+head(data_credit)
+
+
+# ici on le fait pour savings_status :
+# Création de la colonne 'duration_New'
+print(unique(data_credit$duration))
+nettoyage_duration <- function(x) {
+  if (x <= 24) {
+    return (0) # crédits à courts termes (inférieur ou égal à 24 mois), ils sont représentés par un 0.
+  } else {
+    return (1)# crédits à longs termes (supérieur à 24 mois), ils sont représentés par un 1.
+  }
+}
+# Placer la colonne_New après la colonne qui vient d'être modifiée en utilisant un .after dans le code R.
+# Pour replacer une colonne dans l'ordre souhaitée. On peut utiliser un .before dans le code R.
+data_credit$duration_New <- sapply(data_credit$duration, nettoyage_duration)
+data_credit <- data_credit %>% relocate(duration_New, .after = duration)
+head(data_credit)
+
+# Ici on le fait pour savings_status :
+print(unique(data_credit$savings_status))
+nettoyage_savings_status<-function(x){
+  if(x=="no known savings" || x=="<100"){
+    return (0)
+  }
+  else{
+    return (1)
+  }
+}
+data_credit$savings_status_New<-sapply(data_credit$savings_status,nettoyage_savings_status)
+
+data_credit<-data_credit %>% relocate(savings_status_New,.after = savings_status)
+head(data_credit)
+
+# Ici, on le fait pour age :
+# Création de la colonne 'age_New' en tranches d'âge
+#print(unique(data_credit$age))
+
+#nettoyage_age <- function(x) {
+  #if (x <= 30) {
+  #  return(1)  # Tranche d'âge 0-30, représentée par un 1
+  #} else if (x <= 60) {
+  #  return(2)  # Tranche d'âge 30-60, représentée par un 2
+  #} else {
+  #  return(3)  # Tranche d'âge supérieure à 60, représentée par un 3
+  #}
+#}
+
+# Appliquer la fonction pour créer la colonne 'age_New'
+#data_credit$age_New <- sapply(data_credit$age, nettoyage_age)
+
+# Placer 'age_New' après la colonne 'age'
+#data_credit <- data_credit %>% relocate(age_New, .after = age)
+
+# Afficher les premières lignes pour vérifier
+head(data_credit)
+# Ici on le fait pour employment : 
+print(unique(data_credit$employment))
+nettoyage_employment<-function(x){
+  if(x=="unemployed" || x=="<1"||x=="1<=X<4"){
+    return (0)
+  }
+  else{
+    return (1)
+  }
+}
+data_credit$employment_New<-sapply(data_credit$employment,nettoyage_employment)
+data_credit<-data_credit %>% relocate(employment_New,.after = employment)
+head(data_credit)
+
+# Ici on le fait pour other_parties : 
+print(unique(data_credit$other_parties))
+nettoyage_other_parties<-function(x){
+  if(x=="guarantor"){
+    return (2)
+  }
+  else if(x=="co applicant"){
+    return(1)
+  }
+  else{
+    return (0)
+  }
+}
+data_credit$other_parties_New<-sapply(data_credit$other_parties,nettoyage_other_parties)
+data_credit<-data_credit %>% relocate(other_parties_New,.after = other_parties)
+head(data_credit)
+
+
+# Ici on le fait pour property_magnitude : 
+print(unique(data_credit$property_magnitude))
+nettoyage_property_magnitude<-function(x){
+  if(x=="real estate" || x=="life insurance"){
+    return (2)
+  }
+  else if(x=="car"){
+    return (1)
+  }
+  else{
+    return (0)
+  }
+}
+data_credit$property_magnitude_New<-sapply(data_credit$property_magnitude,nettoyage_property_magnitude)
+data_credit<-data_credit %>% relocate(property_magnitude_New,.after = property_magnitude)
+head(data_credit)
+
+
+# Ici on le fait pour housing : 
+print(unique(data_credit$housing))
+nettoyage_housing<-function(x){
+  if(x=="own"){
+    return (1)
+  }
+  else{
+    return (0)
+  }
+}
+data_credit$housing_New<-sapply(data_credit$housing,nettoyage_housing)
+data_credit<-data_credit %>% relocate(housing_New,.after = housing)
+head(data_credit)
+
+
+# Ici on le fait pour job : 
+print(unique(data_credit$job))
+nettoyage_job<-function(x){
+  if(x=="high qualif/self emp/mgmt"){
+    return (2)
+  }
+  else if(x=="skilled"){
+    return (1)
+  }
+  else{
+    return (0)
+  }
+}
+data_credit$job_New<-sapply(data_credit$job,nettoyage_job)
+data_credit<-data_credit %>% relocate(job_New,.after = job)
+head(data_credit)
+
+#####
+# Ici on le fait pour class :
+print(unique(data_credit$class))  # Affiche les valeurs uniques de la variable 'class'
+
+# Transformation de la variable 'class' en variable binaire (0 et 1) avec une fonction de nettoyage
+nettoyage_class <- function(x) {
+  if (x == "good") {
+    return(1)  # 1 pour "bon"
+  } else {
+    return(0)  # 0 pour "mauvais"
+  }
+}
+
+# Application de la fonction pour créer la nouvelle colonne 'class_New'
+data_credit$class_New <- sapply(data_credit$class, nettoyage_class)
+data_credit$class_New <- factor(data_credit$class_New, levels = c(0, 1))  # Définit 0 et 1 comme niveaux de facteurs
+
+# Déplacer la colonne 'class_New' juste après 'class' et supprimer 'class' d'origine
+data_credit <- data_credit %>% relocate(class_New, .after = class)
+data_credit <- subset(data_credit, select = -c(class))
+head(data_credit)
+
+
+# Pour supprimer les colonnes une fois qu'on aura nettoyé
+data_credit<-subset(data_credit,select = -c(checking_status,employment,savings_status,duration,other_parties,
+                                            property_magnitude,housing,job)) 
+
+head(data_credit)
+summary(data_credit)
+
+```
+## A.5 Normaliser les données
+```{r}
+# Pour normaliser les données, on utilise la fonction preProcess() de la librairie caret.
+
+# Sélection des colonnes à normaliser, en excluant 'duration_New' et 'age'
+cols_to_normalize <- setdiff(names(data_credit), c("duration_New", "age"))
+
+# Appliquer la normalisation uniquement sur les colonnes sélectionnées
+preProc <- preProcess(data_credit[cols_to_normalize], method = c("center", "scale"))
+
+# Créer une copie des données pour ne pas affecter 'duration_New' et 'age'
+data_credit_normalized <- data_credit
+data_credit_normalized[cols_to_normalize] <- predict(preProc, data_credit[cols_to_normalize])
+
+head(data_credit_normalized)
+summary(data_credit_normalized)
+
+# Compter le nombre de bons et mauvais crédits
+counts <- table(data_credit_normalized$class_New)
+
+# Afficher les résultats
+print(paste("Pourcentage de mauvais crédits :", round(prop.table(counts)["0"] * 100, 2), "%"))
+print(paste("Pourcentage de bons crédits :", round(prop.table(counts)["1"] * 100, 2), "%"))
+
+
+```
+
+
+## A.6 Matrice de Corrélation
+```{r}
+# Convertir les colonnes non numériques en numériques pour calculer la corrélation.
+# Conversion des facteurs en variables indicatrices (variables dummy)
+data_credit_numeric <- data_credit_normalized %>%
+  mutate_if(is.character, as.factor) %>%
+  mutate_if(is.factor, as.numeric)
+
+cor_matrix <- cor(data_credit_numeric, use = "complete.obs")
+
+# Convertir la matrice en format LaTeX avec kableExtra pour avoir un meilleur rendu.
+cor_matrix %>%
+  kbl(format = "latex", booktabs = TRUE, digits = 2) %>%
+  kable_styling(latex_options = c("hold_position", "scale_down")) %>%
+  row_spec(0, bold = TRUE) # Pour que les noms de lignes et colonnes soient en gras.
+
+```
+
+## A.7 Présenter graphiquement les données.
+```{r}
+# Affichage des paires de toutes les variables numériques dans le jeu de données
+pairs(data_credit_normalized, 
+      lower.panel = NULL, 
+      main = "Paires de toutes les variables")
+
+
+```
+
+## A.8 Visualisation des Variables avec la Variable Cible "class"
+```{r 'A.7.1 Histogrammes pour chaque colonne'}
+# Création des graphiques en barres pour les colonnes numériques
+numeric_data <- data_credit_normalized %>% select(where(is.numeric), class_New)
+
+for (col in names(numeric_data)[-length(names(numeric_data))]) {
+  print(
+    ggplot(numeric_data, aes_string(x = col, fill = "class_New")) +
+      geom_histogram(position = "dodge", bins = 30) +
+      labs(title = paste("Histogramme de", col, "par classe"), x = col, y = "Fréquence") +
+      theme_minimal()
+  )
+}
+
+# Création des graphiques en barres pour les colonnes non numériques
+non_numeric_data <- data_credit_normalized %>% select(where(is.character), class_New)
+
+for (col in names(non_numeric_data)[-length(names(non_numeric_data))]) {
+  print(
+    ggplot(non_numeric_data, aes_string(x = col, fill = "class_New")) +
+      geom_bar(position = "dodge") +
+      labs(title = paste("Distribution de", col, "par classe"), x = col, y = "Fréquence") +
+      theme_minimal()
+  )
+}
+
+# Créer un barplot avec une barre pour chaque observation de class_New
+barplot(as.numeric(data_credit_normalized$class_New),
+        names.arg = seq_along(data_credit_normalized$class_New),
+        col = ifelse(data_credit_normalized$class_New == 1, "blue", "red"),
+        border = NA,
+        xlab = "Index des observations",
+        ylab = "Classe (0 ou 1)",
+        main = "Histogramme de chaque observation de class_New",
+        space = 0.5)
+
+# Créer un barplot avec les barres de 0 allant vers le bas et les 1 vers le haut
+barplot(ifelse(data_credit_normalized$class_New == 1, 1, -1),
+        names.arg = seq_along(data_credit_normalized$class_New),
+        col = ifelse(data_credit_normalized$class_New == 1, "blue", "red"),
+        border = NA,
+        xlab = "Index des observations",
+        ylab = "Classe (0 ou 1)",
+        main = "Histogramme de chaque observation de class_New",
+        space = 0.5,
+        ylim = c(-1.5, 1.5))  # Ajuste l'échelle pour afficher les barres vers le haut et vers le bas
+
+nrow(data_credit_normalized)
+```
+
+```{r 'A.7.2 Nuage de Points pour Chaque Colonne par rapport à la colonne class'}
+
+# Sélection de paires de variables et affichage de nuages de points
+variables <- names(data_credit_normalized)[-ncol(data_credit_normalized)]  # Toutes les variables sauf 'class_New'
+
+# Boucle pour créer des graphiques pour chaque paire de variables
+for (i in 1:(length(variables) - 1)) {
+  for (j in (i + 1):length(variables)) {
+    var_x <- variables[i]
+    var_y <- variables[j]
+    
+    # Tracer le nuage de points avec class_New comme couleur
+    plot <- ggplot(data_credit_normalized, aes_string(x = var_x, y = var_y, color = "class_New")) +
+      geom_jitter(size = 1, width = 0.5, height = 0.5) +
+      labs(title = paste("Nuage de points entre", var_x, "et", var_y, "par classe"),
+           x = var_x, y = var_y) +
+      theme_minimal()
+    
+    print(plot)
+  }
+}
+
+```
+
+### Partie B : Méthode Knn
+## B.1 Division des Données en Ensembles d'Apprentissage et de Test
+
+```{r 'B.1.1 Partagez les données en deux parties (75%/25%):'}
+# Définir les strates en fonction de la colonne catégorielle class
+# avec catools
+split <- sample.split(data_credit_normalized$class_New, SplitRatio = 0.7)
+D_train <- data_credit_normalized[split, ]
+D_test <- data_credit_normalized[!split, ]
+
+# avec lifer
+# Split en échantillons stratifiés
+#train_data <- stratified(data, group = "class", size = 0.7, keep.rownames = TRUE)
+
+# Créer l'ensemble de test avec les lignes restantes
+#test_data <- data[!(rownames(data) %in% rownames(train_data)), ]
+```
+
+```{r 'B.1.2 Tracez le nuage de points des données d apprentissage'}
+
+######
+# Liste des variables dans D_train, en excluant 'class_New'
+variables <- names(D_train)[-which(names(D_train) == "class_New")]
+
+# Boucle pour créer un nuage de points pour chaque paire de variables
+for (i in 1:(length(variables)-1)) {
+  for (j in (i+1):length(variables)) {
+    print(
+      ggplot(D_train, aes_string(x = variables[i], y = variables[j], color = "class_New")) +
+        geom_jitter(size = 1, width = 0.5, height = 0.5) +
+        labs(title = paste("Nuage de points de", variables[i], "et", variables[j], "par classe"),
+             x = variables[i], y = variables[j]) +
+        theme_minimal()
+    )
+  }
+}
+
+```
+
+## B.2 Implémentation de l'Algorithme des K-plus Proches Voisins (KNN)
+```{r 'B.2.1 Creation et Entraînement du Modèle KNN (k = 5)'}
+# En règle général, on ne prend que des valeurs de k impaires.
+
+# L'objectif de l'algorithme est le suivant, il se positionne à un endroit de la grille, en fonction des valeurs des colonnes. Puis il cherche c'est 5 voisins les plus proches, il regarde le nomnbre de good et de bad. En fonction de ça il regarde si le crédit demandé est bon ou mauvais, pour choisir il faut toujours un nombre impair de voisin( car dans un cas pair, s'il y a 2 good et 2 bad ce n'est pas possible de déceler le crédit demandé). Mais si 'est impair : 3 good et 2 bad, c'est possible de tester.
+
+# On va vouloir calculer pour 2 points la distance (euclidienne, manhattan...).
+
+# Avec la 'librairie caret' on ne peut pas chosir la méthode utilisée pour la fonction distance. La méthode KNN utilise automatiquement le distance euclidienne.
+
+
+D_train$class_New <- as.factor(D_train$class_New)
+ctrl <- trainControl(method = "none")
+k_choisi = 5
+fit.knn <- train(class_New ~ ., data = D_train, method = "knn", tuneGrid = data.frame(k = k_choisi), trControl = ctrl)
+
+
+```
+
+```{r 'B.2.2 Prédictions et Matrice de Confusion pour le Modèle KNN'}
+#print("Répartition des classes dans D_train:")
+#print(table(D_train$class_New))
+#print("Répartition des classes dans D_test:")
+#print(table(D_test$class_New))
+
+
+# Si les ensembles contiennent bien les deux classes, continuez avec les prédictions
+if (any(table(D_train$class_New) > 0) && any(table(D_test$class_New) > 0)) {
+    # Entraînement du modèle KNN
+    ctrl <- trainControl(method = "none")
+    k_choisi = 5
+    fit.knn <- train(class_New ~ ., data = D_train, method = "knn", tuneGrid = data.frame(k = k_choisi), trControl = ctrl)
+    
+    # Prédictions sur D_test
+    pred.knn <- predict(fit.knn, newdata = D_test)
+
+    # Création de la matrice de confusion
+    confusion.knn <- confusionMatrix(data = pred.knn, reference = D_test$class_New)
+    confusion_table <- confusion.knn$table
+    rownames(confusion_table) <- c("Prédiction : Mauvais", "Prédiction : Bon")
+    colnames(confusion_table) <- c("Référence : Mauvais", "Référence : Bon")
+    print(confusion_table)
+
+    # Affichage de l'accuracy
+    accuracy_knn <- confusion.knn$overall["Accuracy"]
+    print(paste("Accuracy du modèle KNN:", accuracy_knn))
+} else {
+    print("Erreur : Les ensembles de données de test ou d'entraînement ne contiennent pas assez de classes pour l'analyse.")
+}
+
+```
+
+## B.3 Validation Croisée K-Fold pour Choix Optimal de k
+```{r 'B.3.1 Validation Croisée pour KNN avec K-Fold'}
+# Définir la validation croisée K-fold
+ctrl_kfold <- trainControl(method = "cv", number = 10)
+
+# Ajuster le modèle KNN avec validation croisée pour déterminer le meilleur k
+set.seed(50)
+knnFit <- train(class_New ~ ., data = D_train, method = "knn",
+                trControl = ctrl_kfold, tuneLength = 50,
+                preProcess = c("center", "scale"))
+
+# Visualiser les résultats de la validation croisée
+plot(knnFit)
+knnFit$results
+knnFit$bestTune # Le meilleur k sélectionné
+# Le meilleur k est k=35 avec un Accurancy = 0.6986524				
+```
+
+```{r 'B.3.2 Calcul du Taux d Erreur d Ajustement pour le K Optimal'}
+ctrl <- trainControl(method = "none")
+k_choisi<-17
+# Modèle KNN avec k = 35 pour D_train
+fit.knn <- train(class_New ~ ., data = D_train, method = "knn", tuneGrid = data.frame(k = k_choisi), trControl = ctrl)
+
+# Calculer les prédictions sur l'ensemble D_test avec le meilleur k
+pred_optimal_knn <- predict(knnFit, newdata = D_test)
+
+# Calculer la matrice de confusion et le taux de bonne prédiction
+confusion_optimal_knn <- confusionMatrix(data = pred_optimal_knn, reference = D_test$class_New)
+print(confusion_optimal_knn$table)
+accuracy_optimal_knn <- confusion_optimal_knn$overall["Accuracy"]
+print(paste("Accuracy du modèle KNN avec k optimal:", accuracy_optimal_knn))
+taux_erreur <- 1 - accuracy_optimal_knn
+print(taux_erreur)
+
+```
+
+```{r 'B.3.3 Représentation des Frontières de Décision pour le Meilleur K'}
+# Obtenir le meilleur k pour le modèle KNN
+best_k <- knnFit$bestTune$k
+
+# Liste des variables explicatives dans D_train, en excluant 'class_New'
+variables_explicatives <- names(D_train)[!names(D_train) %in% c("class_New")]
+
+# Boucle pour créer des graphiques pour chaque paire de variables explicatives
+for (i in 1:(length(variables_explicatives)-1)) {
+  for (j in (i+1):length(variables_explicatives)) {
+    
+    # Entraîner le modèle KNN avec les deux variables explicatives actuelles
+    fit_best_knn <- train(
+      class_New ~ ., 
+      data = D_train %>% select(class_New, all_of(variables_explicatives[i]), all_of(variables_explicatives[j])),
+      method = "knn",
+      tuneGrid = data.frame(k = best_k),
+      preProcess = c("center", "scale")
+    )
+    
+    # Créer une grille pour visualiser les frontières de décision
+    x1.points <- seq(min(D_train[[variables_explicatives[i]]], na.rm = TRUE), 
+                     max(D_train[[variables_explicatives[i]]], na.rm = TRUE), length = 100)
+    x2.points <- seq(min(D_train[[variables_explicatives[j]]], na.rm = TRUE), 
+                     max(D_train[[variables_explicatives[j]]], na.rm = TRUE), length = 100)
+    Grid <- expand.grid(
+      x1 = x1.points,
+      x2 = x2.points
+    )
+    colnames(Grid) <- c(variables_explicatives[i], variables_explicatives[j])
+    
+    # Prédire les classes sur la grille
+    predGrid.knn <- predict(fit_best_knn, newdata = Grid)
+    pr <- data.frame(Grid, class_New = as.factor(predGrid.knn))
+    
+    # Visualiser les frontières de décision
+    plot <- ggplot(D_train, aes_string(x = variables_explicatives[i], y = variables_explicatives[j], color = "class_New")) +
+      geom_jitter(width = 0.1, height = 0.1, size = 2) +
+      geom_contour(data = pr, aes_string(x = variables_explicatives[i], y = variables_explicatives[j], z = "as.numeric(class_New)"),
+                   color = "black", linetype = "solid") +
+      labs(
+        title = paste("Frontière de décision du modèle KNN entre", variables_explicatives[i], "et", variables_explicatives[j]),
+        x = variables_explicatives[i],
+        y = variables_explicatives[j]
+      ) +
+      theme_minimal()
+    
+    print(plot)
+  }
+}
+
+```
+
+## B.4 Évaluation de la Performance du Meilleur Classifieur
+```{r}
+## B.4 Évaluation de la Performance du Meilleur Classifieur
+# Assurez-vous que 'duration_New' est de type numérique dans les deux ensembles de données
+D_train$duration_New <- as.numeric(as.character(D_train$duration_New))
+D_test$duration_New <- as.numeric(as.character(D_test$duration_New))
+
+# Utiliser le meilleur k trouvé pour entraîner le modèle
+fit_best_knn <- train(class_New ~ ., data = D_train, method = "knn", tuneGrid = data.frame(k = best_k), preProcess = c("center", "scale"))
+
+# Prédictions sur l'ensemble de test
+pred_best_knn <- predict(fit_best_knn, newdata = D_test)
+
+# Matrice de confusion et accuracy pour le meilleur k
+confusion_best_knn <- confusionMatrix(data = pred_best_knn, reference = D_test$class_New)
+print(confusion_best_knn$table)
+accuracy_best_knn <- confusion_best_knn$overall["Accuracy"]
+print(paste("Accuracy du meilleur classifieur KNN avec k =", best_k, ":", accuracy_best_knn))
+
+
+```
+
+## B.5 Validation Leave-One-Out Cross Validation (LOOCV) pour KNN
+```{r}
+# Définir les paramètres de validation LOOCV
+ctrl_loocv <- trainControl(method = "LOOCV")
+
+# Appliquer le LOOCV sur le KNN
+knnFit_loocv <- train(class_New ~ ., data = D_train, method = "knn", trControl = ctrl_loocv, tuneLength = 50, preProcess = c("center", "scale"))
+
+# Afficher les résultats et le meilleur k
+knnFit_loocv$results
+knnFit_loocv$bestTune
+# On obtient un k optimal égal à 37 avec un Accurancy = 0.6986667	
+```
+## Partie C : Régression logistique
+#C.1 Modélisation par Régression Logistique
+```{r }
+# La régression linéaire cherche à prédire une variable numérique.
+# La régression logistique cherche à prédire une varibale catégorielle,en général c'est une boolean.
+# Définir les paramètres de validation croisée avec sélection automatique de variables
+ctrl_cv <- trainControl(method = "cv", number = 10)
+# Entraîner le modèle de régression logistique avec régularisation Lasso et sélection de variables
+split <- sample.split(data_credit_normalized$class_New, SplitRatio = 0.7)
+D_train <- data_credit_normalized[split, ]
+D_test <- data_credit_normalized[!split, ]
+
+fit.lr <- train(class_New ~ ., data = D_train, method = "glmnet",
+trControl = ctrl_cv,
+tuneGrid = expand.grid(alpha = 1, lambda = seq(0.0001, 0.05, length = 20)))
+summary(fit.lr$finalModel)
+
+```
+
+```{r 'C.1.2 Prédictions et Matrice de Confusion pour le Modèle de Régression Logistique'}
+# Prédictions de probabilité pour les classes sur l'ensemble D_test
+pred_prob <- predict(fit.lr, newdata = D_test, type = "prob")
+
+# Vérifier les colonnes disponibles dans pred_prob
+print("Colonnes disponibles dans pred_prob :")
+print(colnames(pred_prob))
+
+# Ajuster le seuil de décision (ici, seuil de 0.6 pour illustrer)
+optimal_threshold <- 0.6
+pred_adjusted <- ifelse(pred_prob[,"1"] >= optimal_threshold, 1, 0) # Utiliser "1" si les niveaux sont définis comme 0 et 1
+pred_adjusted <- factor(pred_adjusted, levels = c(0, 1))
+
+# Calcul de la matrice de confusion et de l'accuracy pour le modèle ajusté
+confusion.lr <- confusionMatrix(data = pred_adjusted, reference = D_test$class_New)
+print(confusion.lr$table)
+
+accuracy_lr <- confusion.lr$overall["Accuracy"]
+print(paste("Accuracy du modèle de Régression Logistique avec seuil ajusté:", accuracy_lr))
+
+#"Accuracy du modèle de Régression Logistique: 0.704"
+```
+## Partie D Le Bayésien Naïf (NB)
+# D.1 Analyse avec Baysien naïf'
+``` {r}
+
+library(caret)
+library(ggplot2)
+library(dplyr)
+library(FSA)  # Pour le test du chi-carré
+
+
+
+#setwd("/Users/charles/Desktop/Nanterre/2024-2025/s1/Machine_Learning/Projet")
+#data_credit <-read.csv("Csv_nettoye_Mohamed/base_credit_customers.csv", header = TRUE, sep = ";")
+
+
+# Partitionnement des données
+# Définir les strates en fonction de la colonne catégorielle class
+# avec catools
+#split <- sample.split(data_credit_normalized$class_New, SplitRatio = 0.7)
+#D_train <- data_credit_normalized[split, ]
+#D_test <- data_credit_normalized[!split, ]
+split <- sample.split(data_credit_normalized$class_New, SplitRatio = 0.7)
+D_train <- data_credit_normalized[split, ]
+D_test <- data_credit_normalized[!split, ]
+
+# Convertir la variable cible en facteur
+D_train$class_New <- as.factor(D_train$class_New)
+D_test$class_New <- as.factor(D_test$class_New)
+
+# Analyse de l'association pour les variables catégorielles
+categorical_vars <- sapply(D_train, is.factor)
+chi_sq_results <- sapply(names(D_train)[categorical_vars], function(var) {
+  chisq.test(D_train[[var]], D_train$class_New)$p.value
+})
+
+# Calcul de la corrélation pour les variables numériques
+numeric_vars <- sapply(D_train, is.numeric)
+correlations <- sapply(names(D_train)[numeric_vars], function(var) {
+  cor(D_train[[var]], as.numeric(D_train$class_New))
+})
+
+# Combinaison des résultats
+importance <- data.frame(
+  Variable = names(D_train)[-which(names(D_train) == "class_New")],
+  Importance = NA
+)
+
+importance$Importance[categorical_vars[-which(names(D_train) == "class_New")]] <- chi_sq_results
+importance$Importance[numeric_vars[-which(names(D_train) == "class_New")]] <- correlations
+
+# Sélection des deux variables les plus importantes
+top_vars <- importance %>%
+  arrange(Importance) %>%
+  head(2) %>%
+  pull(Variable)
+print(top_vars)
+
+# Entraînement du modèle Naive Bayes avec les deux variables les plus importantes
+fit.nb <- train(as.formula(paste("class_New ~", paste(top_vars, collapse = " + "))), data = D_train, method = "nb", trControl = trainControl(method = "cv", number = 10))
+
+# Prédictions sur les données de test
+pred.nb <- predict(fit.nb, newdata = D_test[, top_vars])
+tab <- table(pred.nb, D_test$class)
+mat <- confusionMatrix(tab)
+print(mat$overall["Accuracy"])
+
+# Création de la grille pour les deux variables les plus importantes
+x1.label <- top_vars[1]
+x2.label <- top_vars[2]
+
+# Vérification des types de variables
+if (!is.numeric(D_train[[x1.label]]) || !is.numeric(D_train[[x2.label]])) {
+  stop("Les variables sélectionnées doivent être numériques pour créer la grille.")
+}
+
+x1.points <- seq(min(D_train[, x1.label]), max(D_train[, x1.label]), length = 500)
+x2.points <- seq(min(D_train[, x2.label]), max(D_train[, x2.label]), length = 500)
+Grid <- expand.grid(x1 = x1.points, x2 = x2.points)
+
+# Renommer les colonnes de la grille pour correspondre aux noms des variables sélectionnées
+colnames(Grid) <- c(x1.label, x2.label)
+
+# Vérification des variables dans la grille
+if (!(x1.label %in% colnames(Grid)) || !(x2.label %in% colnames(Grid))) {
+  stop("Les variables sélectionnées ne sont pas présentes dans la grille.")
+}
+
+# Prédictions sur la grille
+predGrid.nb <- predict(fit.nb, newdata = Grid)
+pr <- data.frame(x = Grid[, x1.label], y = Grid[, x2.label], z = as.numeric(predGrid.nb))
+
+# Vérification des prédictions
+summary(pr$z)
+
+# Tracé du graphique
+ggplot(D_train, aes_string(x = x1.label, y = x2.label)) +
+  geom_point(size = 2, aes(pch = class_New, col = class_New)) +
+  geom_contour(data = pr, aes(x = x, y = y, z = z), breaks = c(0.5, 1.5))  # Ajustez les breaks
+
+
+```
+### Partie E Sirus
+#E.1 ANALYSE AVEC SIRUS
+```{r}
+# Installer et charger la librairie SIRUS si ce n'est pas encore fait
+if (!requireNamespace("sirus", quietly = TRUE)) {
+  install.packages("sirus")
+}
+library(sirus)
+library(caTools)  # Nécessaire pour sample.split
+
+# Chargement des données
+setwd("/Users/charles/Desktop/Nanterre/2024-2025/s1/Machine_Learning/Projet")
+data_credit <- read.csv("Csv_nettoye_Mohamed/base_credit_customers.csv", header = TRUE, sep = ";")
+
+# Nettoyage des données
+# Suppression des colonnes inutiles
+data_credit <- subset(data_credit, select = -c(foreign_worker, credit_history, purpose, credit_amount, 
+                                               installment_commitment, personal_status, 
+                                               other_payment_plans, existing_credits, 
+                                               num_dependents, own_telephone))
+
+# Création des colonnes nettoyées
+nettoyage_checking_status <- function(x) {
+  if (x == "no checking") {
+    return(0)
+  } else if (x == "0<=X<200") {
+    return(2)
+  } else {
+    return(3)
+  }
+}
+data_credit$checking_status_New <- sapply(data_credit$checking_status, nettoyage_checking_status)
+
+nettoyage_duration <- function(x) {
+  if (x <= 24) return(0) else return(1)
+}
+data_credit$duration_New <- sapply(data_credit$duration, nettoyage_duration)
+
+nettoyage_savings_status <- function(x) {
+  if (x == "no known savings" || x == "<100") return(0) else return(1)
+}
+data_credit$savings_status_New <- sapply(data_credit$savings_status, nettoyage_savings_status)
+
+nettoyage_employment <- function(x) {
+  if (x == "unemployed" || x == "<1" || x == "1<=X<4") return(0) else return(1)
+}
+data_credit$employment_New <- sapply(data_credit$employment, nettoyage_employment)
+
+nettoyage_other_parties <- function(x) {
+  if (x == "guarantor") return(2) else if (x == "co applicant") return(1) else return(0)
+}
+data_credit$other_parties_New <- sapply(data_credit$other_parties, nettoyage_other_parties)
+
+nettoyage_property_magnitude <- function(x) {
+  if (x == "real estate" || x == "life insurance") return(2) else if (x == "car") return(1) else return(0)
+}
+data_credit$property_magnitude_New <- sapply(data_credit$property_magnitude, nettoyage_property_magnitude)
+
+nettoyage_housing <- function(x) {
+  if (x == "own") return(1) else return(0)
+}
+data_credit$housing_New <- sapply(data_credit$housing, nettoyage_housing)
+
+nettoyage_job <- function(x) {
+  if (x == "high qualif/self emp/mgmt") return(2) else if (x == "skilled") return(1) else return(0)
+}
+data_credit$job_New <- sapply(data_credit$job, nettoyage_job)
+
+nettoyage_class <- function(x) {
+  if (x == "good") return(1) else return(0)
+}
+data_credit$class_New <- sapply(data_credit$class, nettoyage_class)
+
+# Réorganisation et suppression des colonnes inutiles
+data_credit <- subset(data_credit, select = -c(checking_status, employment, savings_status, 
+                                               duration, other_parties, property_magnitude, 
+                                               housing, job, class))
+
+# Vérification des données nettoyées
+head(data_credit)
+summary(data_credit)
+
+# Normalisation (facultative selon votre projet)
+preProc <- preProcess(data_credit, method = c("center", "scale"))
+data_credit_normalized <- predict(preProc, data_credit)
+
+# Partitionnement des données (utilise sample.split pour cohérence avec les autres méthodes)
+set.seed(123)
+split <- sample.split(data_credit_normalized$class_New, SplitRatio = 0.7)
+D_train <- data_credit_normalized[split, ]
+D_test <- data_credit_normalized[!split, ]
+
+# Entraînement du modèle SIRUS
+fit.sirus <- sirus.fit(data = D_train, y = D_train$class_New)
+
+# Visualisation des règles générées par SIRUS
+for (i in seq_along(fit.sirus$rules)) {
+  cat(sprintf("Règle %d : %s\n", i, fit.sirus$rules[[i]]))
+}
+
+# Prédictions sur l'ensemble de test
+predictions <- sirus.predict(fit.sirus, D_test)
+
+# Conversion des probabilités en classes binaires
+predicted_classes <- ifelse(predictions >= 0.5, 1, 0)
+
+# Évaluation des performances
+accuracy <- mean(predicted_classes == D_test$class_New)
+cat("\nPrécision du modèle :", round(accuracy * 100, 2), "%\n")
+
+# Tableau de confusion
+confusion_table <- table(Actual = D_test$class_New, Predicted = predicted_classes)
+print(confusion_table)
+```
+
+## Partie F Comparaison des modèles 
+## F.1 Courbe ROC et AUC pour Comparer les Modèles
+```{r}
+library(ggplot2)
+library(plotROC)
+
+# Assurez-vous que 'D_test$class_New' est bien en format binaire
+D_test$class_binary <- ifelse(D_test$class_New == 1, 1, 0)
+
+# Prédictions de probabilité pour chaque modèle
+score.knn <- predict(fit_best_knn, newdata = D_test, type = "prob")
+score.lr <- predict(fit.lr, newdata = D_test, type = "prob")
+score.nb <- predict(fit.nb, newdata = D_test, type = "prob")
+score.sirus <- sirus.predict(fit.sirus, D_test)  # Pas d'autres arguments nécessaires pour SIRUS
+
+# Construire le data frame pour les courbes ROC avec les probabilités
+score_data <- data.frame(
+  type = D_test$class_binary, # Classe binaire
+  knn = score.knn[, "1"], # Probabilité pour KNN
+  logit = score.lr[, "1"], # Probabilité pour Régression Logistique
+  nb = score.nb[, "1"], # Probabilité pour Naive Bayes
+  sirus = score.sirus # Probabilité pour SIRUS
+)
+
+# Structurer les données ROC avec melt_roc
+roc_data <- melt_roc(score_data, "type", c("knn", "logit", "nb", "sirus"))
+
+# Tracer les courbes ROC pour tous les modèles
+g_combined <- ggplot(roc_data, aes(m = M, d = D, color = name)) +
+  geom_roc() +
+  coord_equal() +
+  style_roc() +
+  theme_minimal() +
+  theme(legend.position = "bottom") +
+  geom_abline(slope = 1, intercept = 0, color = "black", linetype = "dashed") +
+  labs(title = "Courbes ROC Comparées", x = "Taux de Faux Positifs (FPR)", y = "Taux de Vrai Positifs (TPR)")
+
+# Calcul des AUC pour chaque modèle
+auc_knn <- calc_auc(g_combined %+% roc_data[roc_data$name == "knn", ])
+auc_logit <- calc_auc(g_combined %+% roc_data[roc_data$name == "logit", ])
+auc_nb <- calc_auc(g_combined %+% roc_data[roc_data$name == "nb", ])
+auc_sirus <- calc_auc(g_combined %+% roc_data[roc_data$name == "sirus", ])
+
+# Ajouter les annotations pour les AUC dans le graphique
+g_combined <- g_combined +
+  annotate(
+    "text",
+    x = 0.5,
+    y = 0.2,
+    label = paste(
+      "AUC KNN =", round(auc_knn$AUC, 4),
+      "\nAUC RL =", round(auc_logit$AUC, 4),
+      "\nAUC NB =", round(auc_nb$AUC, 4),
+      "\nAUC SIRUS =", round(auc_sirus$AUC, 4)
+    ),
+    hjust = 0, size = 4
+  )
+
+# Afficher les courbes ROC
+print(g_combined)
+```
+
+

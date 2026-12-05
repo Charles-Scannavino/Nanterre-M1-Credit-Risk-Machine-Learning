@@ -1,0 +1,43 @@
+
+# System files
+.DS_Store
+._*
+Thumbs.db
+__MACOSX/
+
+# R and RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.toc
+*.idx
+*.ilg
+*.ind
+*.synctex*
+*.out
+*.bbl
+*.blg
+
+# Temporary files
+*.tmp
+*.bak
+~$*
+.env
+.env.*
+
+# Redundant archives and drafts
+*.zip
+*.gz
+*.pages
+*.numbers
+
+# Third-party course materials
+Photocopies_Pages_Knn/
+Presentations_eleves_Machine_Learning/
+

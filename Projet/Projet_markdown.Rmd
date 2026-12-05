@@ -1,0 +1,264 @@
+---
+title: "Machine_Learning_Projet"
+author: "Charles Scannavino"
+date: "`r Sys.Date()`"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+### Observations de papa
+1 il faut distinguer les crédits aux particuliers des crédits aux entreprises et même des 
+#crédits aux artisans/profession libérale( les artisans sont à la fois des ménages et des entreprises)
+
+2 regarder le montant du crédit en fonction de quoi : 
+ -des revenus de la famille
+ -du nombre de personne de la famille ayant des revenus après les charges des autres emprunts 
+ -du nombre d'enfants 
+
+3 savoir si kl'emploi est un cdd ou un cdi 
+
+4 l'age du demandeur de crédit
+
+5 le patrimoine du demandeur de crédit (la banque sait toujours que si la personne a un énomre patrimoine, elle pourra se rattraper dessus).
+
+```{r Chargement des library et des données}
+library(ggplot2)
+library(caret)
+library(class)
+# Télécharger les données
+setwd("/Users/charles/Desktop/Nanterre/2024-2025/s1/Machine_Learning/Projet")
+D = read.csv(file="credit_customers.csv",header = TRUE)
+D$distance_montant_age <- D$credit_amount + 100*D$age
+##la moyenne des montant des crédits = 3271 et la moyenne d'age = 35
+# si j'ajoutes 35 à 3271, on arrive à environ 3300. 
+# l'age ne va pas être important par rapoort au montant des crédits ( le montant des ages est très petit par rapport au montant du crédit). Don on multiplie par 100 l'age pour lui donner plus de poids dans l'équation.
+
+# Afficher les données 
+summary(D)
+colnames(D)
+```
+# Analyse des données :
+
+Il y a deux types de données : numériques et catégorielles. Il y a 7 colonnes numériques (on note avec n les variables numériques)
+
+* checking status : vérifier l'état du compte
+
+* n duration : durée du crédit en mois - numérique
+
+*   credit history : l'historique du crédit 
+  
+*   purpose : le but du crédit 
+  
+* n credit amoount : montant du crédit - numérique 
+
+*   saving status : statut du compte d'épargne
+  
+*   employement : nombre d'années 
+  
+* n : valeur entière de revenus 
+
+*   personal status : statut social 
+  
+*   other parties : s'il y a des garants 
+  
+* n residence since : nombre d'années à l'adresse actuelle 
+
+*   property magnitude : de quoi est-il propriétaire
+  
+* n age : age 
+
+*   other payment plans : banque ou autre (peut-être outil en ligne ? )
+  
+*   housing : type de logement (locataire, propriéataire, logeé gratuitement)
+  
+* n existing credits : nombre de crédit existant
+
+*   job : type de travail
+  
+* n num dependants: nombre de personnes à sa charge ( sa famille ...)
+
+*   own telephone : est-ce que la personne possède un télèphone 
+  
+*   foreign worker : est-ce que la personne est une étrangère 
+  
+*   class : classement (on juge si le potentiel empreinteur est à risque ou non)
+  
+Certaines colonnes ne sont pas très intéressantes. 
+
+Les varaibles numériques intéressantes sont : 
+
+montant du crédit , age , durée du crédit , le pourcentage de revenue disponible
+
+
+# Caractéristiques numériques :
+        duration : La durée du crédit en mois.
+        credit_amount : Le montant du crédit.
+        installment_commitment : Le pourcentage du revenu disponible nécessaire pour payer les prêts actuels.
+        residence_since : Le nombre d'années depuis que la personne réside à l'adresse actuelle.
+        age : L'âge de la personne.
+        existing_credits : Le nombre de crédits existants chez cette banque.
+        num_dependents : Le nombre de personnes à charge.
+
+    Caractéristiques catégorielles :
+        checking_status : Le statut du compte courant.
+        credit_history : L'historique de crédit.
+        purpose : Le but du crédit.
+        savings_status : Le statut du compte d'épargne.
+        employment : Le statut de l'emploi.
+        personal_status : Le statut personnel et sexe.
+        other_parties : Les autres débiteurs/garants.
+        property_magnitude : La propriété.
+        other_payment_plans : Les autres plans de paiement.
+        housing : Le type de logement.
+        job : Le type de travail.
+        own_telephone : Si la personne possède un téléphone.
+        foreign_worker : Si la personne est un travailleur étranger.
+
+
+Pour une analyse initiale, il peut être judicieux de commencer avec un sous-ensemble de caractéristiques qui sont susceptibles d'avoir un impact significatif sur la prédiction de la classe. Voici une suggestion de caractéristiques à étudier :
+
+    Caractéristiques numériques :
+        duration
+        credit_amount
+        installment_commitment
+        age
+        existing_credits
+
+    Caractéristiques catégorielles :
+        checking_status
+        credit_history
+        purpose
+        savings_status
+        employment
+        housing
+        job
+        own_telephone
+        foreign_worker
+        
+```{r choix des variables à visualiser}
+x <- list(value="credit_amount", label="montant_crédit", colnum=5)
+x <- list(value="distance_montant_age", label="combinaison des colonnes montant et age", colnum=22)
+y <- list(value="duration", label="durée du prêt en mois ", colnum=2)
+```
+
+```{r visualisation des données}
+ggplot(D,aes_string(y=y$value, x = x$value))+
+  geom_point(size=2, aes(pch=class, col=class))+ 
+  geom_smooth(method = "lm", se = FALSE, col = "blue") + 
+  # Ajouter la courbe de régression linéaire
+  labs(y=y$label,x=x$label, color="Classe",shape="Classe")
+```
+
+
+```{r Création des bases d apprentissage et de test}
+set.seed(300)
+indxTrain = createDataPartition(y = D$class,p = 0.75,list = FALSE)
+Dtrain = D[indxTrain,]
+Dtest = D[-indxTrain,]
+head(Dtrain)
+head(Dtest)
+```
+
+```{r visualisation des données de Dtest}
+ggplot(Dtest,aes_string(y=y$value, x = x$value))+
+  geom_point(size=2, aes(pch=class, col=class))+ 
+  geom_smooth(method = "lm", se = FALSE, col = "blue") + 
+  # Ajouter la courbe de régression linéaire
+  labs(y=y$label,x=x$label, color="Classe",shape="Classe")
+```
+
+
+```{r On implémente la méthode KNN, on fait les prédictions, matrices de confusion}
+ctrl = trainControl(method="none")
+# apprentissage par knn
+fit.5knn = train(class ~ ., data = Dtrain, method="knn",
+tuneGrid=data.frame(k=5), trControl=ctrl)
+pred.5knn = predict(fit.5knn, newdata=Dtest)
+Dtest$class <- as.factor(Dtest$class) 
+# la colonne class de la base Dtest doit-être prise en compte comme un facteur
+
+mat= confusionMatrix(data=pred.5knn,reference=Dtest$class,positive="good")
+print(mat$table)
+mat$overall["Accuracy"]
+```
+## Représentation des frontières de décision 
+
+```{r représentaion des frontières}
+# Convertir les colonnes catégorielles en facteurs dans baseApprentissage
+categorical_cols <- c("checking_status", "credit_history", "purpose", "savings_status", "employment",
+                      "personal_status", "other_parties", "property_magnitude", "other_payment_plans",
+                      "housing", "job", "own_telephone", "foreign_worker")
+
+Dtrain[categorical_cols] <- lapply(Dtrain[categorical_cols], as.factor)
+
+# Apprentissage par knn
+ctrl <- trainControl(method = "cv", number = 10)
+fit.5knn <- train(class ~ ., data = Dtrain, method = "knn",
+                  tuneGrid = data.frame(k = 5), trControl = ctrl)
+
+# Prédire les classes pour les données de test
+pred.5knn <- predict(fit.5knn, newdata = Dtest)
+
+x1.points <- seq(min(Dtrain[, x$col], na.rm = TRUE), max(Dtrain[, x$col], na.rm = TRUE), length = 50)
+x2.points <- seq(min(Dtrain[, y$col], na.rm = TRUE), max(Dtrain[, y$col], na.rm = TRUE), length = 50)
+
+grid <- expand.grid(x1 = x1.points, x2 = x2.points)
+
+# Ajouter les autres colonnes nécessaires à la grille
+# Utiliser les valeurs moyennes ou médianes des colonnes correspondantes dans baseApprentissage
+for (col in setdiff(colnames(Dtrain), c("class", colnames(Dtrain)[x$col], colnames(Dtrain)[y$col]))) {
+  if (col %in% categorical_cols) {
+    # Utiliser le mode pour les colonnes catégorielles
+    mode_value <- names(sort(table(Dtrain[[col]]), decreasing = TRUE)[1])
+    grid[[col]] <- factor(rep(mode_value, nrow(grid)), levels = levels(Dtrain[[col]]))
+  } else {
+    # Utiliser la moyenne pour les colonnes numériques
+    grid[[col]] <- rep(mean(Dtrain[[col]], na.rm = TRUE), nrow(grid))
+  }
+}
+
+# Remplacer les colonnes x1 et x2 par les colonnes correspondantes dans baseApprentissage
+grid[[colnames(Dtrain)[x$col]]] <- grid$x1
+grid[[colnames(Dtrain)[y$col]]] <- grid$x2
+
+# Supprimer les colonnes temporaires x1 et x2
+grid$x1 <- NULL
+grid$x2 <- NULL
+
+# Prédire les classes pour la grille
+grid$class <- predict(fit.5knn, newdata = grid)
+
+# Tracer les frontières de décision
+ggplot(Dtrain, aes(x = Dtrain[, x$col], y = Dtrain[, y$col])) +
+  geom_point(aes(color = class), size = 2) +
+  geom_tile(data = grid, aes(x = grid[, colnames(Dtrain)[x$col]], y = grid[, colnames(Dtrain)[y$col]], fill = class), alpha = 0.3) +
+  scale_fill_manual(values = c("red", "blue")) +
+  scale_color_manual(values = c("red", "blue")) +
+  theme_minimal() +
+  labs(title = "Frontières de décision KNN", x = colnames(Dtrain)[x$col], y = colnames(Dtrain)[y$col])
+
+# Convertir les prédictions et les étiquettes de test en facteurs avec les mêmes niveaux
+pred.5knn <- factor(pred.5knn, levels = levels(Dtest$class))
+Dtest$class <- factor(Dtest$class)
+
+levels(pred.5knn)
+levels(Dtest$class)
+
+
+# Calculer la matrice de confusion
+mat <- confusionMatrix(data = pred.5knn, reference = Dtest$class, positive = "good")
+
+# Afficher la matrice de confusion
+print(mat$table)
+#Taux de bien classés
+mat$overall["Accuracy"]
+
+
+
+```
+
+
+
+
+

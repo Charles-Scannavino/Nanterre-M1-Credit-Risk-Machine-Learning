@@ -1,0 +1,326 @@
+---
+title: "Credit_risk"
+author: "Charles Scannavino"
+date: "`r Sys.Date()`"
+output:
+  pdf_document: default
+  html_document: default
+---
+### Partie A : présentation du sujet
+# Pour normer, on peut utiliser la fonction preProcess() de la librairie caret
+## A.1 Chargement des Bibliothèques
+#mettre en commentaires à quoi servent les différentes librairies
+```{r}
+#install.packages("caret")
+library(caret)
+#install.packages("class")
+library(class)
+#install.packages("ggplot2", dependencies = TRUE)
+library(ggplot2)
+#install.packages("GGally", dependencies = TRUE)
+library(GGally)
+#install.packages("tidyr")
+library(tidyr)
+#install.packages("dplyr")
+library(dplyr)
+#install.packages("kableExtra")
+library(kableExtra)
+#install.packages("plotROC")
+library(plotROC)
+
+```
+
+## A.2 Chargement des Données
+```{r}
+setwd("/Users/charles/Desktop/Nanterre/2024-2025/s1/Machine_Learning/Projet")
+data_credit <-read.csv("Csv_nettoye_Mohamed/Ch_credit_customers.csv", header = TRUE, sep = ";")
+
+str(data_credit)
+head(data_credit)
+summary(data_credit)
+
+# Convertir la colonne 'class' en facteur pour les modèles
+data_credit$class <- as.factor(data_credit$class)
+```
+```{r pour modifier le csv depuis R}
+# on peut directement supprimer une colonne depuis R-Studio
+
+head(data_credit)
+print(unique(data_credit$employment))
+nettoyage_employment<-function(x){
+  if(x=="unemployed" || x=="<1"||x=="1<=X<4"){
+    return ("<4")
+  }
+  else{
+    return (">=4")
+  }
+}
+
+data_credit$employmentNew<-sapply(data_credit$employment,nettoyage_employment)
+#pour replacer une colonne dans l'ordre souhaitée. On peut utiliser un .before aussi
+data_credit<-data_credit %>% relocate(employmentNew,.after = employment)
+head(data_credit)
+
+
+#pour supprimer les colonnes une fois qu'on aura nettoyé
+data_credit<-subset(data_credit,select = -c(savings_status)) 
+
+
+#knn sait faire la différence de lui même entre les valeurs ( même si ça n'est pas totalement explicite)
+```
+
+
+## A.3 Visualisation des Variables avec la Variable Cible "class"
+```{r 'A.3.1 Histogrammes pour chaque colonne '}
+# Création des graphiques en barres pour les colonnes  numériques
+numeric_data <- data_credit %>% select(where(is.numeric), class)
+
+for (col in names(numeric_data)[-length(names(numeric_data))]) {
+  print(
+    ggplot(numeric_data, aes_string(x = col, fill = "class")) +
+      geom_histogram(position = "dodge", bins = 30) +
+      labs(title = paste("Histogramme de", col, "par classe"), x = col, y = "Fréquence") +
+      theme_minimal()
+  )
+}
+
+# Création des graphiques en barres pour les colonnes non numériques
+non_numeric_data <- data_credit %>% select(where(is.character), class)
+
+for (col in names(non_numeric_data)[-length(names(non_numeric_data))]) {
+  print(
+    ggplot(non_numeric_data, aes_string(x = col, fill = "class")) +
+      geom_bar(position = "dodge") +
+      labs(title = paste("Distribution de", col, "par classe"), x = col, y = "Fréquence") +
+      theme_minimal()
+  )
+}
+```
+
+```{r 'A.3.2 Nuage de Points pour Chaque Colonne par rapport à "class'}
+for (col in names(data_credit)[-ncol(data_credit)]) {
+  print(
+    ggplot(data_credit, aes_string(x = col, y = "class", color = "class")) +
+      geom_jitter(size = 2, width = 0.2) +
+      labs(title = paste("Nuage de points de", col, "par classe"), x = col, y = "Classe") +
+      theme_minimal()
+  )
+}
+```
+## A.4 Matrice de Corrélation
+```{r}
+# Convertir les colonnes non numériques en numériques pour calculer la corrélation
+# Conversion des facteurs en indicatrices (variables dummy)
+data_credit_numeric <- data_credit %>%
+  mutate_if(is.character, as.factor) %>%
+  mutate_if(is.factor, as.numeric)
+
+cor_matrix <- cor(data_credit_numeric, use = "complete.obs")
+
+# Convertir la matrice en format LaTeX avec kableExtra
+cor_matrix %>%
+  kbl(format = "latex", booktabs = TRUE, digits = 2) %>%
+  kable_styling(latex_options = c("hold_position", "scale_down")) %>%
+  row_spec(0, bold = TRUE) # pour que les noms de colonnes soient en gras
+
+```
+
+### Partie B : Méthode Knn
+## B.1 Division des Données en Ensembles d'Apprentissage et de Test
+```{r 'B.1.1 Partagez les données en deux parties (75%/25%):'}
+set.seed(300)
+indxTrain <- createDataPartition(y = data_credit$class, p = 0.75, list = FALSE)
+D_train <- data_credit[indxTrain, ]
+D_test <- data_credit[-indxTrain, ]
+```
+
+```{r 'B.1.2 Tracez le nuage de points des données d’apprentissage'}
+ggplot(D_train, aes(x = duration, y = age, color = class)) +
+  geom_point(size = 2) +
+  labs(title = "Nuage de points des données d’apprentissage (durée vs âge)", x = "Durée", y = "Âge") +
+  theme_minimal()
+```
+
+## B.2 Implémentation de l'Algorithme des K-plus Proches Voisins (KNN)
+```{r 'B.2.1 Creation et Entraînement du Modèle KNN (k = 5)'}
+# en règle général, on ne prend que des valeurs de k impaires.
+# l'objectif: l'algorithme, il se positionne à un endroit de la grille, en fonction des valeurs des colonnes; Puis il cherche c'est 5 voisins les plus proches, pui il regarde le nomnbre de good et bad. En fonction de ça il regarde si le crédit demandé est bon ou mauvais( pour choisi il faut toujours un nombre impair de voisin( car s'il y a 2ggod et 2 bad, pas possible de déceler le crédit demandé. Mais si 'est impair : 3good et 2 bad, c'est possible de tester))
+# on regarde avec la distance, euclidienne, manhattan(choisit dans la fonction knn)
+# avec la 'librairie caret' on ne peut pas chosir la méthode utuilisée pour la fonction distance
+# Contrôle du modèle
+ctrl <- trainControl(method = "none")
+k_choisi=5
+#modèle KNN avec k = 5 pour D_train
+fit.knn <- train(class ~ ., data = D_train, method = "knn", tuneGrid = data.frame(k = k_choisi), trControl = ctrl)
+
+```
+
+```{r 'B.2.2 Prédictions et Matrice de Confusion pour le Modèle KNN'}
+pred.knn <- predict(fit.knn, newdata = D_test)
+
+# S'assurer que les niveaux de facteurs sont identiques
+D_test$class <- factor(D_test$class, levels = levels(pred.knn))
+
+# Calcul de la matrice de confusion et affichage
+confusion.knn <- confusionMatrix(data = pred.knn, reference = D_test$class)
+print(confusion.knn$table)
+accuracy_knn <- confusion.knn$overall["Accuracy"]
+print(paste("Accuracy du modèle KNN:", accuracy_knn))
+
+```
+## B.3 Validation Croisée K-Fold pour Choix Optimal de k
+```{r 'B.3.1 Validation Croisée pour KNN avec K-Fold'}
+# Définir la validation croisée K-fold
+ctrl_kfold <- trainControl(method = "cv", number = 10)
+
+# Ajuster le modèle KNN avec validation croisée pour déterminer le meilleur k
+set.seed(50)
+knnFit <- train(class ~ ., data = D_train, method = "knn",
+                trControl = ctrl_kfold, tuneLength = 20,
+                preProcess = c("center", "scale"))
+
+# Visualiser les résultats de la validation croisée
+plot(knnFit)
+knnFit$results
+knnFit$bestTune # Le meilleur k sélectionné
+#le meilleur k est k=13 avec un Accurancy = 0.7093385	
+```
+
+```{r 'B.3.2 Calcul du Taux d Erreur d Ajustement pour le K Optimal'}
+ctrl <- trainControl(method = "none")
+k_choisi<-13
+#modèle KNN avec k = 13 pour D_train
+fit.knn <- train(class ~ ., data = D_train, method = "knn", tuneGrid = data.frame(k = k_choisi), trControl = ctrl)
+
+# Calculer les prédictions sur l'ensemble de test avec le meilleur k
+pred_optimal_knn <- predict(knnFit, newdata = D_test)
+
+# Calculer la matrice de confusion et le taux de bonne prédiction
+confusion_optimal_knn <- confusionMatrix(data = pred_optimal_knn, reference = D_test$class)
+print(confusion_optimal_knn$table)
+accuracy_optimal_knn <- confusion_optimal_knn$overall["Accuracy"]
+print(paste("Accuracy du modèle KNN avec k optimal:", accuracy_optimal_knn))
+
+```
+
+```{r 'B.3.3 Représentation des Frontières de Décision pour le Meilleur K'}
+# Utiliser le meilleur k trouvé dans la validation croisée
+best_k <- knnFit$bestTune$k
+print(best_k)
+fit_best_knn <- train(class ~ duration + age, data = D_train, method = "knn", tuneGrid = data.frame(k = best_k), preProcess = c("center", "scale"))
+
+# Créer un quadrillage pour visualiser les frontières de décision
+x1.points <- seq(min(D_train$duration), max(D_train$duration), length = 50)
+x2.points <- seq(min(D_train$age), max(D_train$age), length = 50)
+Grid <- expand.grid(duration = x1.points, age = x2.points)
+
+# Prédire les classes sur la grille
+predGrid.knn <- predict(fit_best_knn, newdata = Grid)
+pr <- data.frame(duration = Grid$duration, age = Grid$age, class = as.factor(predGrid.knn))
+
+# Visualiser les frontières de décision
+ggplot(D_train, aes(x = duration, y = age, color = class)) +
+  geom_point(size = 2) +
+  geom_contour(data = pr, aes(x = duration, y = age, z = as.numeric(class)), breaks = c(1, 1.9), color = "black") +
+  labs(title = "Frontière de décision du modèle KNN avec le meilleur k") +
+  theme_minimal()
+
+```
+## B.4 Évaluation de la Performance du Meilleur Classifieur
+```{r}
+# Utiliser le meilleur k trouvé
+fit_best_knn <- train(class ~ ., data = D_train, method = "knn", tuneGrid = data.frame(k = best_k), preProcess = c("center", "scale"))
+
+# Prédictions sur l'ensemble de test
+pred_best_knn <- predict(fit_best_knn, newdata = D_test)
+
+# Matrice de confusion et accuracy pour le meilleur k
+confusion_best_knn <- confusionMatrix(data = pred_best_knn, reference = D_test$class)
+print(confusion_best_knn$table)
+accuracy_best_knn <- confusion_best_knn$overall["Accuracy"]
+print(paste("Accuracy du meilleur classifieur KNN avec k =", best_k, ":", accuracy_best_knn))
+
+```
+
+## B.5 Validation Leave-One-Out Cross Validation (LOOCV) pour KNN
+```{r}
+# Définir les paramètres de validation LOOCV
+ctrl_loocv <- trainControl(method = "LOOCV")
+
+# Appliquer le LOOCV sur le KNN
+knnFit_loocv <- train(class ~ ., data = D_train, method = "knn", trControl = ctrl_loocv, tuneLength = 20, preProcess = c("center", "scale"))
+
+# Afficher les résultats et le meilleur k
+knnFit_loocv$results
+knnFit_loocv$bestTune
+#on obtient un k optimal égal à 17 avec un Accurancy = 0.7133333	
+```
+
+### Partie C : Régression logistique 
+## C.1 Modélisation par Régression Logistique
+```{r 'C.1.1 Entraînement du Modèle de Régression Logistique'}
+#la régression linéaire cherche à prédire une variable numérique.
+#la régression logistique cherche à prédire une varibale catégorielle.
+# en général c'est une boolean.
+
+# Définir les paramètres de validation croisée
+ctrl_cv <- trainControl(method = "cv", number = 10)
+
+# Entraîner le modèle de régression logistique avec validation croisée
+fit.lr <- train(class ~ ., data = D_train, method = "glm", trControl = ctrl_cv)
+summary(fit.lr$finalModel)
+```
+
+```{r 'C.1.2 Prédictions et Matrice de Confusion pour le Modèle de Régression Logistique'}
+# Prédictions sur l'ensemble de test
+pred.lr <- predict(fit.lr, newdata = D_test)
+
+# Matrice de confusion et accuracy pour la régression logistique
+confusion.lr <- confusionMatrix(data = pred.lr, reference = D_test$class)
+print(confusion.lr$table)
+accuracy_lr <- confusion.lr$overall["Accuracy"]
+print(paste("Accuracy du modèle de Régression Logistique:", accuracy_lr))
+
+```
+## C.2 Courbe ROC et AUC pour Comparer les Modèles
+```{r}
+# ROC veut dire Receiver Operating Characteristic (caractéristique de fonctionnement
+# Assurez-vous que 'D_test$class' est dans un format binaire pour les calculs AUC
+D_test$class_binary <- ifelse(D_test$class == "good", 1, 0)
+
+# Prédictions de probabilité pour les deux modèles avec la classe binaire
+score.knn <- predict(fit_best_knn, newdata = D_test, type = "prob")
+score.lr <- predict(fit.lr, newdata = D_test, type = "prob")
+
+# Construire le data frame pour les courbes ROC avec la classe binaire
+score_data <- data.frame(
+  type = D_test$class_binary,  # Utiliser la classe binaire ici
+  knn = score.knn[, "good"],
+  logit = score.lr[, "good"]
+)
+
+# Structurer les données ROC avec melt_roc
+roc_data <- melt_roc(score_data, "type", c("knn", "logit"))
+
+# Tracer la courbe ROC pour les deux modèles
+g_combined <- ggplot(roc_data, aes(m = M, d = D, color = name)) + 
+  geom_roc() + 
+  labs(title = "Courbes ROC pour les Modèles KNN et Régression Logistique", color = "Modèle") +
+  coord_equal() +
+  style_roc() +
+  theme_minimal() + 
+  geom_abline(slope = 1, intercept = 0, color = "black", linetype = "dashed")  # Ajouter la diagonale en noir
+
+# Calcul des AUC
+auc_knn <- calc_auc(g_combined + geom_roc(data = roc_data[roc_data$name == "knn", ]))
+auc_logit <- calc_auc(g_combined + geom_roc(data = roc_data[roc_data$name == "logit", ]))
+
+# Ajouter les annotations pour les AUC
+g_combined + annotate("text", x = 0.75, y = 0.25, 
+           label = paste("AUC KNN =", round(auc_knn$AUC, 4), 
+                         "\nAUC Logistique =", round(auc_logit$AUC, 4)))
+
+```
+
+
+

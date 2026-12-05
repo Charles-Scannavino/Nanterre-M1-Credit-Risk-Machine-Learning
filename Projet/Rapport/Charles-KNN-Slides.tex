@@ -1,0 +1,1965 @@
+
+
+
+
+
+
+\documentclass[a4paper, french, 16pt]{article}
+
+\setlength{\textwidth}{15 cm}
+\setlength{\textheight}{23 cm}
+
+\title{{\LARGE Cours ``{\sc Fondamentaux en Machine Learning}"\\
+Enseignante  Mme Mélanie ZETLAOUI}\\
+---------------------
+\\
+	\RED{\Large {\sc  Classifications Automatiques Supervisées et Prévisions}}\\
+	{\large {\sc Méthode KNN} ($k$-Nearest Neighbors)}\\
+	{\large {\sc Méthode de Régression Logistique}} \\
+	\RED{\large Application à des Demandes de Prêts}
+	}
+\author{{\Large Charles SCANNAVINO et Mohamed TRAORE}}
+\date{\today}
+
+\usepackage{ulem}
+
+\usepackage{imakeidx}
+
+\makeindex[name=Themes, title=Index des Thèmes, columns=3]
+
+\makeindex[name=Concepts, title=Index des Concepts, columns=3]
+
+\makeindex[name=Auteurs, title=Index des Auteurs, columns=3]
+
+\usepackage{ulem}
+
+\newcommand{\esp}{\hskip 20 pt}
+
+%\usepackage{tikz}
+\usepackage{latexsym}
+\usepackage{amssymb}
+%\makeindex
+\renewcommand{\baselinestretch}{1.5}
+\usepackage{multirow}
+\usepackage{chngpage}
+
+\usepackage{graphicx}
+\usepackage{epstopdf}
+%\includegraphics[options]
+%\usepackage[francais]{babel}
+\usepackage[french]{babel}
+%\selectlanguage{french}
+%\usepackage{french}
+
+
+%\usepackage{index}
+%\usepackage{imakeidx}
+
+
+
+	% """"* pour les graphiques en TEX
+
+%\begin{center}
+%\fbox{
+	%\begin{picture}(440,150)
+	% on va de 0 à 440 horizontalement  (vers la droite)
+	% on va de 0 à 150 verticalement (vers le haut)
+	
+	%\put(40,130){\shortstack{$V_3 \ni f_3$}}
+	%\put(90,130){\vector(1,0){50}}
+	%\put(90,130){\line(1, -1){53}}
+	
+	%\end{picture}
+	%}
+%\end{center}
+
+% """"*  fin de pour les graphiques
+
+
+
+%---------------------
+%\begin{tikzpicture}
+%	[every node/.style={line width=1pt}]
+	% Le style par défaut pour les n?uds (épaisseur de ligne de 1 pt)
+	
+	% La grille de repérage
+%	\draw[help lines] (-4,-4) grid (10,4);
+	
+	% Sans coordonnée pour la position du noeud, c'est la position par défaut (0,0)
+	
+	% cas du rectangle
+	% Avec xsep et ysep le cercle est circonsrit au rectangle et a pour rayon racine carré de (xsep au carré plus ysep au carré) par Pythagore. Par exemple xsep=3 et ysep=4, donne un rayon de 5.
+	
+%	\node [draw,rectangle,inner xsep=2cm, inner ysep= 3cm,blue]  {};
+%	\node [draw,circle,inner xsep=2cm, inner ysep= 3cm,red]  {};
+	
+	% triangle
+%	\draw[line width=1pt] (0,0) -- (2,0) node [midway,below]{$xsep$}-- (2,3) node [midway,sloped,below]{$ysep$}--cycle node [midway,sloped,above] {$\sqrt{xsep^2+ysep^2 }$};
+	
+	% cas du carré
+	% Avec sep, le cercle est circonscrit au carrée et a pour rayon sep * racine de 2 (même résultat qu'avec deux valeurs identiques pour xsep et ysep, sep=xsep=ysep)
+%	\coordinate (C) at(7,0);
+%	\node [draw,rectangle,inner xsep=2cm, inner ysep= 2cm,blue] at (C) {};
+%	\node [draw,circle,inner xsep=2cm, inner ysep= 2cm,red] at (C) {};
+	
+	% triangle
+%	\draw[line width=1pt] (C) -- (9,0) node [midway,below]{$sep$}-- (9,2) node [midway,sloped,below]{$sep$}--cycle node [midway,sloped,above] {$\sqrt{2 }\times sep$};
+	
+%	\draw[line width=1pt] (4,4) -- (8,4);
+	
+%	%\draw (0,0) -- (4,0) -- (4,4) -- (0,4) -- (0,0);
+	
+%\end{tikzpicture}
+%---------------------
+\usepackage{setspace}
+\onehalfspacing
+
+\def \CU{\mathop{   \stackrel{\hbox{\it \scriptsize uniformément}}{\longrightarrow}   }   \nolimits }
+
+% Pour un graphique :
+%\esp
+
+%\begin{center}
+%	\fbox{
+	%		\begin{picture}(250,200)
+		%		\includegraphics[width=10cm]{trigo2.eps}
+		%		\end{picture}
+	%	}
+%\end{center}
+
+%\esp
+
+
+
+
+
+\usepackage{caption}
+%""""""""""""""""""*
+\usepackage{latexsym}
+%\usepackage[dvips]{graphicx}
+%\usepackage{amsmath}
+%\usepackage{indentfirst}
+%\usepackage{lmodern}
+%\usepackage[francais]{babel}
+%\usepackage{tocvsec2}
+
+%\usepackage[dvips]{color}
+%\usepackage{latexsym}
+%\usepackage{makeidx}
+%\usepackage{caption}
+
+%\makeindex{Auteurs}
+
+\newcommand{\DE}{  \displaystyle   }
+%\usepackage[dvips]{color}
+\usepackage{xcolor}
+\newcommand{\RED}{  \textcolor{red}   }
+\newcommand{\BLUE}{  \textcolor{blue}   }
+\newcommand{\GREEN}{  \textcolor{green}   }
+
+	% pour les guillemets à la française :
+\font \ltx=lasy10
+\def \Gd {\hbox{\ltx \char'050 \kern-0.13em \char'050}}
+\def \Gf  {\hbox{\ltx \char'051 \kern-0.13em \char'051}}
+
+% ------------------------
+\newcommand{\Exemple}{\underline{\bf Exemple}}
+\newcommand{\va}{\mit variable aléatoire }
+\newcommand{\vap}{\mit v.a. }
+\newcommand{\vas}{\mit variables aléatoires }
+\newcommand{\Va}{\mit vecteur aléatoire }
+\newcommand{\Vas}{\mit vecteurs aléatoires }
+\newcommand{\ps}{\mit processus stochastique }
+\newcommand{\pss}{\mit processus stochastiques }
+\newcommand{\PA}{\mit processus aléatoire }
+\newcommand{\PAs}{\mit processus aléatoires }
+\newcommand{\PAis}{\mit processus aléatoire é accroissements indépendants et stationnaires }
+\newcommand{\PAi}{\mit processus aléatoire é accroissements indépendants }
+\newcommand{\PAas}{\mit processus aléatoire é accroissements stationnaires }
+\newcommand{\vab}{\mit variable aléatoire }
+\newcommand{\vasb}{\mit variables aléatoires }
+\newcommand{\psb}{\mit processus stochastique }
+\newcommand{\pssb}{\mit processus stochastiques }
+\newcommand{\fc}{\mit fonction caractéristique }
+\newcommand{\fcs}{\mit fonctions caractéristiques }
+\newcommand{\fgm}{\mit fonction génératrice des moments }
+\newcommand{\fgms}{\mit fonctions génératrices des moments }
+\newcommand{\tcl}{\mit théoréme central-limite }
+\newcommand{\lfgn}{\mit loi faible des grands nombres }
+\newcommand{\lFgn}{\mit loi forte des grands nombres }
+\newcommand{\tp}{\mit théorie des probabilités }
+\newcommand{\tpb}{\mit théorie des probabilités }
+\newcommand{\EspC}{\mit espérance conditionnelle }
+\newcommand{\ev}{\mit espace vectoriel }
+\newcommand{\evs}{\mit espaces vectoriels }
+\newcommand{\sev}{\mit sous-espace vectoriel }
+\newcommand{\sevs}{\mit sous-espaces vectoriels }
+\newcommand{\ol}{\mit opérateur linéaire }
+\newcommand{\ols}{\mit opérateurs linéaires }
+\newcommand{\combl}{\mit combinaison linéaire }
+\newcommand{\combls}{\mit combinaisons linéaires }
+\newcommand{\ep}{\mit espace probabilisé }
+\newcommand{\epb}{\mit espace probabilisé }
+\newcommand{\eps}{\mit espaces probabilisés }
+\newcommand{\epsb}{\mit espaces probabilisés }
+\newcommand{\mpr}{\mit mesure de probabilité }
+\newcommand{\mprb}{\mit mesure de probabilité }
+\newcommand{\mprs}{\mit mesures de probabilité }
+\newcommand{\mprsb}{\mit mesures de probabilité }
+\newcommand{\EP}{\mit \big (\Omega \ec {\cal T}\ec \Proba \big ) }
+\newcommand{\EPR}{\mit \big(\reel \ec {\cal B}(\reel)\big)}
+\newcommand{\espm}{\mit espace métrique }
+\newcommand{\espms}{\mit espaces métriques }
+\newcommand{\en}{\mit espace normé }
+\newcommand{\ens}{\mit espaces normés }
+\newcommand{\ef}{\mit espace filtré }
+\newcommand{\efb}{\mit espace filtré }
+\newcommand{\efs}{\mit espaces filtrés }
+\newcommand{\evsb}{\mit espaces filtrés }
+\newcommand{\EF}{\mit \big (\Omega \ec {\cal T}\ec \big ({\cal T}_t \big ) \ec P \big ) }
+\newcommand{\pou}{\mit processus de Ornstein-Uhlenbeck }
+\newcommand{\mb}{\mit mouvement brownien }
+\newcommand{\mbb}{\mit mouvement brownien }
+\newcommand{\mbs}{\mit mouvements browniens }
+\newcommand{\mbsb}{\mit mouvements browniens }
+\newcommand{\pb}{\mit pont brownien }
+\newcommand{\mbd}{\mit mouvement brownien avec dérive }
+\newcommand{\mbg}{\mit mouvement brownien géométrique }
+\newcommand{\mbgb}{\mit mouvement brownien géométrique }
+\newcommand{\mbgs}{\mit mouvements browniens géométriques }
+\newcommand{\mbgsb}{\mit mouvements browniens géométriques }
+\newcommand{\IID}{\mit indépendants et identiquement distribués }
+\newcommand{\IIDb}{\mit indépendants et identiquement distribués }
+\newcommand{\er}{\mit événement rare }
+\newcommand{\erb}{\mit événement rare }
+\newcommand{\ers}{\mit événements rares }
+\newcommand{\ersb}{\mit événements rares }
+\newcommand{\VaR}{\mit Value-ar-Risk }
+\newcommand{\tj}{\mit théorie des jeux }
+\newcommand{\Ec}{\mit espérance conditionnelle }
+\newcommand{\ar}{\mit anticipation rationnelle }
+\newcommand{\ars}{\mit anticipations rationnelles }
+\newcommand{\memf}{\mit modèle d'efficience des marchés financiers }
+\newcommand{\emf}{\mit efficience des marchés financiers }
+\newcommand{\mac}{\mit macroéconomie }
+\newcommand{\mic}{\mit microéconomie }
+\newcommand{\BS}{\mit modéle de Black-Scholes }
+\newcommand{\BSM}{\mit modéle de Black-Scholes-Merton }
+\newcommand{\gd}{\mit grandes déviations }
+\newcommand{\GD}{\mit grandes déviations }
+\newcommand{\DM}{\mit déviations modérées }
+\newcommand{\ma}{\mit marche aléatoire }
+\newcommand{\mab}{\mit marche aléatoire }
+\newcommand{\mas}{\mit marches aléatoires }
+\newcommand{\masb}{\mit marches aléatoires}
+\newcommand{\maS}{\mit marche aléatoire simple }
+\newcommand{\maSb}{\mit marche aléatoire simple }
+\newcommand{\maSs}{\mit marches aléatoires simples }
+\newcommand{\maSsb}{\mit marches aléatoires simples }
+\newcommand{\maG}{\mit marche aléatoire géométrique }
+\newcommand{\maGb}{\mit marche aléatoire géométrique }
+\newcommand{\maGs}{\mit marches aléatoires géométriques }
+\newcommand{\maGsb}{\mit marches aléatoires géométriques }
+\newcommand{\CS}{\mit calcul stochastique }
+\newcommand{\edo}{\mit équation différentielle ordinaire }
+\newcommand{\eds}{\mit équation différentielle stochastique }
+\newcommand{\edos}{\mit équations différentielles ordinaires }
+\newcommand{\edss}{\mit équations différentielles stochastiques }
+\newcommand{\mce}{\mit modéle é correction d'erreur }
+\newcommand{\mces}{\mit modéles é correction d'erreur }
+\newcommand{\ea}{\mit expérience aléatoire }
+\newcommand{\eas}{\mit expériences aléatoires }
+\newcommand{\ssi}{\mit si et seulement si }
+\newcommand{\ssil}{\mit si et seulement s'il }
+
+%\def{\IDD}{{\mathop{   \stackrel{d}{=}   }\nolimits }
+	\newcommand{\idd}{\mit identiquement distribuées }
+	
+	\newcommand{\FC}{\mit fonction complexe }
+	\newcommand{\FCs}{\mit fonctions complexes }
+	\newcommand{\fna}{\mit fonction non-analytique }
+	\newcommand{\fnas}{\mit fonctions non-analytiques }
+	\newcommand{\fa}{\mit fonction analytique }
+	\newcommand{\fas}{\mit fonctions analytiques }
+	\newcommand{\CCR}{\mit les conditions de Cauchy-Riemann }
+	\newcommand{\SCCR}{\mit satisfait les conditions de Cauchy-Riemann }
+	
+	\newcommand{\MS}{\mit marché à terme (ferme) }
+	\newcommand{\MSs}{\mit marchés à terme (ferme) }
+	\newcommand{\MO}{\mit marché d'option }
+	\newcommand{\MOs}{\mit marchés d'options }
+	\newcommand{\MSW}{\mit marché de swap }
+	\newcommand{\MSWs}{\mit marchés de swaps }
+	
+	% ----------------------
+	
+	
+	\def \ec {\mathop{\; , \;}\nolimits }
+	
+	\setcounter{secnumdepth}{5}
+	\setcounter{tocdepth}{5}
+	
+	
+	
+	% """"* pour les graphiques en TEX
+	
+	%\begin{center}
+	%\fbox{
+		%\begin{picture}(440,150)
+		% on va de 0 à 440 horizontalement  (vers la droite)
+		% on va de 0 à 150 verticalement (vers le haut)
+		
+		%\put(40,130){\shortstack{$V_3 \ni f_3$}}
+		%\put(90,130){\vector(1,0){50}}
+		%\put(90,130){\line(1, -1){53}}
+		
+		%\end{picture}
+		%}
+	%\end{center}
+	
+	% """"*  fin de pour les graphiques MAPLE
+	
+	
+	
+	
+	
+	
+	
+	\pagestyle{headings}
+	
+	
+	
+	
+	
+	
+	
+	
+	\def \n {\mathop{{\cal N}(\mu \ec \sigma^2)}\nolimits }
+	
+	\def \moy {\mathop{moy}\nolimits }
+	
+	\def \dim {\mathop{dim}\nolimits }
+	\def \rang {\mathop{rang}\nolimits }
+	\def \range {\mathop{Range}\nolimits }
+	\def \ker {\mathop{N}\nolimits }
+	\def \noyau {\mathop{N}\nolimits }
+	
+	\newcommand{\sA}{\font \cm=cmsy10 A}
+	\newcommand{\sB}{\font \cm=cmsy10 B}
+	\newcommand{\sC}{\font \cm=cmsy10 C}
+	\newcommand{\sD}{\font \cm=cmsy10 D}
+	\newcommand{\sE}{\font \cm=cmsy10 E}
+	\newcommand{\sF}{\font \cm=cmsy10 F}
+	\newcommand{\sG}{\font \cm=cmsy10 G}
+	\newcommand{\sH}{\font \cm=cmsy10 H}
+	\newcommand{\sI}{\font \cm=cmsy10 I}
+	\newcommand{\sJ}{\font \cm=cmsy10 J}
+	\newcommand{\sK}{\font \cm=cmsy10 K}
+	\newcommand{\sL}{\font \cm=cmsy10 L}
+	\newcommand{\sM}{\font \cm=cmsy10 M}
+	\newcommand{\sN}{\font \cm=cmsy10 N}
+	\newcommand{\sO}{\font \cm=cmsy10 O}
+	\newcommand{\sP}{\font \cm=cmsy10 P}
+	\newcommand{\sQ}{\font \cm=cmsy10 Q}
+	\newcommand{\sR}{\font \cm=cmsy10 R}
+	\newcommand{\sS}{\font \cm=cmsy10 S}
+	\newcommand{\sT}{\font \cm=cmsy10 T}
+	\newcommand{\sU}{\font \cm=cmsy10 U}
+	\newcommand{\sV}{\font \cm=cmsy10 V}
+	\newcommand{\sW}{\font \cm=cmsy10 W}
+	\newcommand{\sX}{\font \cm=cmsy10 X}
+	\newcommand{\sY}{\font \cm=cmsy10 Y}
+	\newcommand{\sZ}{\font \cm=cmsy10 Z}
+	
+	\newcommand{\ssA}{\font \cm=cmtt12 A}
+	\newcommand{\ssB}{\font \cm=cmtt12 B}
+	\newcommand{\ssC}{\font \cm=cmtt12 C}
+	\newcommand{\ssD}{\font \cm=cmtt12 D}
+	\newcommand{\ssE}{\font \cm=cmtt12 E}
+	\newcommand{\ssF}{\font \cm=cmtt12 F}
+	\newcommand{\ssG}{\font \cm=cmtt12 G}
+	\newcommand{\ssH}{\font \cm=cmtt12 H}
+	\newcommand{\ssI}{\font \cm=cmtt12 I}
+	\newcommand{\ssJ}{\font \cm=cmtt12 J}
+	\newcommand{\ssK}{\font \cm=cmtt12 K}
+	\newcommand{\ssL}{\font \cm=cmtt12 L}
+	\newcommand{\ssM}{\font \cm=cmtt12 M}
+	\newcommand{\ssN}{\font \cm=cmtt12 N}
+	\newcommand{\ssO}{\font \cm=cmtt12 O}
+	\newcommand{\ssP}{\font \cm=cmtt12 P}
+	\newcommand{\ssQ}{\font \cm=cmtt12 Q}
+	\newcommand{\ssR}{\font \cm=cmtt12 R}
+	\newcommand{\ssS}{\font \cm=cmtt12 S}
+	\newcommand{\ssT}{\font \cm=cmtt12 T}
+	\newcommand{\ssU}{\font \cm=cmtt12 U}
+	\newcommand{\ssV}{\font \cm=cmtt12 V}
+	\newcommand{\ssW}{\font \cm=cmtt12 W}
+	\newcommand{\ssX}{\font \cm=cmtt12 X}
+	\newcommand{\ssY}{\font \cm=cmtt12 Y}
+	\newcommand{\ssZ}{\font \cm=cmtt12 Z}
+	
+	
+	% pour les guillemets à la française :
+	\font \ltx=lasy10
+	\def \Gd {\hbox{\ltx \char'050 \kern-0.13em \char'050}}
+	\def \Gf  {\hbox{\ltx \char'051 \kern-0.13em \char'051}$\;$}
+	\def \Gff  {\hbox{\ltx \char'051 \kern-0.13em \char'051}}
+	
+	
+	% pour un cercle dans le sens direct ou indirect
+	\font \abfnt=msam10
+	\def \sd{\hbox{\abfnt\char'011}}
+	\def \snd{\hbox{\abfnt\char'010}}
+	
+	% pour un cercle élargi dans le sens direct ou indirect
+	\font \abfnte=msam10 scaled 1250
+	\def \sde{\hbox{\abfnte\char'011}}
+	\def \snde{\hbox{\abfnte\char'010}}
+	
+		\font \bfbb=msbm10 scaled 800
+	\def \rreel{\hbox{\bfbb \char'122}}
+	\def \nnatu{\hbox{\bfbb \char'116}}
+	\def \rrela{\hbox{\bfbb \char'132}}
+	\def \rrati{\hbox{\bfbb \char'121}}
+	\def \ccompl{\hbox{\bfbb \char'103}}
+	\def \ccorps{\hbox{\bfbb \char'113}}
+	\def \ppairs{\hbox{\bfbb \char'120}}
+	
+	\font \bbfnt=msbm10 scaled 1150
+	\def \reel{\hbox{\bbfnt \char'122}}
+	\def \natu{\hbox{\bbfnt \char'116}}
+	\def \rela{\hbox{\bbfnt \char'132}}
+	\def \rati{\hbox{\bbfnt \char'121}}
+	\def \compl{\hbox{\bbfnt \char'103}}
+	\def \pairs{\hbox{\bbfnt \char'120}}
+
+	\def \corps{\hbox{\bbfnt \char'113}}
+	\def \hilbert{\hbox{\bbfnt \char'110}}
+	\def \filt{\hbox{\bbfnt \char'106}}
+	\def \tribu{\hbox{\bbfnt \char'124}}
+	\def \tribuB{\hbox{\bbfnt \char'102}}
+	\def \TB{\hbox{\bbfnt \char'102}}
+	\def \TBR{\hbox{\bbfnt \char'102}(\reel)}
+	\def \TBRn{\hbox{\bbfnt \char'102}(\reel^n)}
+	\def \parties{\hbox{\bbfnt \char'120}}
+	\def \TBT{\hbox{\bbfnt \char'124}}
+	\def \TBF{\hbox{\bbfnt \char'106}}
+	\def \BT{\hbox{\bbfnt \char'102}_{\topo}}
+	\def \famA{\hbox{\bbfnt \char'101}}
+	\def \Filt{\hbox{\bbfnt \char'106}}
+	
+	\font \bbfnu=msbm10 scaled 1400
+	\def \partition{\hbox{\bbfnu \char'120}}
+	\def \EC{\hbox{\bbfnu \char'105}}
+	
+	%\font \aafnt=cmcsc10
+	%\def \part{\hbox{\aafnt \char'120}}
+	
+	\def \topo{\hbox{\bbfnt \char'124}}
+	\def \ferm{\hbox{\bbfnt \char'106}}
+	\def \vois{\hbox{\bbfnt \char'126}}
+	
+	\def \vectV{\hbox{\bbfnt \char'126}}
+	\def \vectW{\hbox{\bbfnt \char'127}}
+	\def \vectL{\hbox{\bbfnt \char'114}}
+	
+	
+	\def \OuvU{\hbox{\bbfnt \char'125}}
+	\def \OuvV{\hbox{\bbfnt \char'126}}
+	\def \OuvW{\hbox{\bbfnt \char'127}}
+		
+	
+	% pour définir de nouveaux opérateurs:
+	
+	
+	\def \var{\mathop{\rm var} \nolimits }
+	
+	\def \cov{\mathop{\rm cov} \nolimits }
+	
+	\def \corr{\mathop{\rm corr} \nolimits }
+	
+	\def \argmax{\mathop{\rm argmax} \nolimits }
+	
+	\def \argmin{\mathop{\rm argmin} \nolimits }
+	
+	\def \ess{\mathop{\rm ess} \nolimits }
+	
+	\def \lsup{\mathop{\lim \sup} \nolimits }
+	
+	\def \linf{\mathop{\lim \inf} \nolimits }
+	
+	\def \ls{\mathop{\overline{\lim}} \nolimits }
+	
+	\def \li{\mathop{\underline{\lim}} \nolimits }
+	
+	\def \ker{\mathop{\rm Ker} \nolimits }
+	
+	\def \image{\mathop{\rm Im} \nolimits }
+	
+	\def \leb{\mathop{\rm leb} \nolimits }
+	
+	\def \det{\mathop{\rm det} \nolimits }
+	
+	\def \cLun{\mathop{   \stackrel{\mit L^1}{\longrightarrow}   }   \nolimits }
+	
+	\def \cLde{\mathop{\stackrel{\mit L^2}{\longrightarrow}}\nolimits }
+	
+	\def \dense{\mathop{   \stackrel{\mit dense}{\subset}   }   \nolimits }
+	
+	\def \pass{\mathop{   \stackrel{\mit passage}{\longrightarrow}   }   \nolimits }
+	
+	\def \VO{\mathop{ \buildrel{\circ}\over{\cal V} }   \nolimits } %pour mettre un cercle au-dessus de V
+	
+	\def \BO{\mathop{ \buildrel{\circ}\over{\cal B} }   \nolimits } %pour mettre un cercle au-dessus de B
+	
+	\def \sev{\mathop{   \stackrel{\mit sev}{\subset}   }   \nolimits }
+	
+	\def \res{\mathop{\rm R\acute es} \nolimits }
+	
+	
+	
+	\def \et {\mathop{\qquad \hbox{et}\qquad }\nolimits }
+	\def \and {\mathop{\qquad \hbox{and}\qquad }\nolimits }
+	\def \ec {\mathop{\; , \;}\nolimits }
+	\def \ecc {\mathop{\; ; \;}\nolimits }
+	\def \ac {\mathop{\quad \hbox{avec}\quad }\nolimits }
+	\def \donc {\mathop{\quad \Rightarrow \quad}\nolimits }
+	\def \soit {\mathop{\quad \Leftrightarrow \quad}\nolimits }
+	\def \ns {\mathop{{\cal N}(0\ec 1)}\nolimits }
+	\def \nss {\mathop{{\cal N}(\mu \ec \sigma^2)}\nolimits }
+	
+	
+	\def \n {\mathop{{\cal N}(\mu \ec \sigma^2)}\nolimits }
+	
+	\def \moy {\mathop{moy}\nolimits }
+	
+	\def \dim {\mathop{dim}\nolimits }
+	\def \rang {\mathop{rang}\nolimits }
+	\def \range {\mathop{Range}\nolimits }
+	\def \ker {\mathop{N}\nolimits }
+	\def \noyau {\mathop{N}\nolimits }
+	
+	%\def \Corps {\mathop{\cal K}\hbox{eel}\nolimits }
+	
+	%\def \Re {\mathop{\cal R}e\nolimits }
+	%\def \Im {\mathop{\cal I}m\nolimits }
+
+	
+	% un huit dans les deux sens
+	\def \huit{\mathop{   \stackrel{\sd}{\snd}   }   \nolimits }
+	\def \huitm{\mathop{   \stackrel{\snd}{\sd}   }   \nolimits }
+	\def \huite{\mathop{   \stackrel{\sde}{\snde}   }   \nolimits }
+	\def \huitme{\mathop{   \stackrel{\snde}{\sde}   }   \nolimits }
+	
+	\def  \cvt {\mathop{\stackrel{\mit VT}{\longrightarrow}}\nolimits }
+	\def  \cpsure {\mathop{\stackrel{\mit cps}{\longrightarrow}}\nolimits }
+	\def  \cproba {\mathop{\stackrel{\mit cp}{\longrightarrow}}\nolimits }
+	\def  \cdist{\mathop{\stackrel{\mit distr}{\longrightarrow}}\nolimits }
+	\def  \cfaible {\mathop{\stackrel{\mit W}{\longrightarrow}}\nolimits }
+	\def  \cLp {\mathop{\stackrel{\mit c L^p}{\longrightarrow}}\nolimits }
+	\def  \cmq {\mathop{\stackrel{\mit mq}{\longrightarrow}}\nolimits }
+	\def  \cEp {\mathop{\stackrel{\mit cEp}{\longrightarrow}}\nolimits }
+	\def  \cEp1 {\mathop{\stackrel{\mit cE(p+1)}{\longrightarrow}}\nolimits }
+	
+	
+	\newcommand{\dfm}{\begin{equation}  \begin{array}{ |  c   |  }  \hline \\}
+			\newcommand{\ffm}{\\ \\  \hline  \end{array}  \end{equation}}
+	
+	% la commande  \boxed{  } devrait encadrer des équations
+	% la commande \smallskip  place un petit intervalle vertical 
+	\newcommand{\dencc}{\begin{tabular}{ |  c   |  }   \hline}
+		\newcommand{\fencc}{\\   \hline   \end{tabular}}
+	
+	\newcommand{\dencl}{\begin{tabular}{ |  l   |  }   \hline}
+		\newcommand{\fencl}{\\   \hline   \end{tabular}}
+	
+	
+	\newlength{\fleche} 
+	\newcounter{FLECHE} \newcommand{\vecteur}[1] {
+		\settowidth{\fleche}{$#1$} 
+		\setcounter{FLECHE}{\fleche} 
+		\setlength{\unitlength}{1sp}
+		\stackrel { \begin{picture}(\value{FLECHE},0) 
+				\put(0,0){\vector(1,0){\value{FLECHE}}}
+		\end{picture} } {#1} 
+		\setlength{\unitlength}{1pt} }
+	
+	
+	
+	\newcommand{\card}[1] {$\overline{\overline{#1}}$}
+	
+	
+	\newcommand{\Interrogation} {$\stackrel{?}{=}$}
+	
+	\newcommand{\Nt} {$\stackrel{not\acute e}{=}$}
+	
+	\newcommand{\Laplace} {$\stackrel{\cal L}{\Longrightarrow}$}
+	
+	\newcommand{\comb}[2] { $ \left( \begin{array}{c} {#1}\\ {#2} \end{array} \right) $ }
+	
+	
+	\newcommand{\Vec}[2]
+	{$({#1}_1,\ldots,{#1}_{#2})$}
+	
+	
+	\newcommand{\fct}[1]
+	{$\stackrel{{#1}}{\longrightarrow}$}
+	
+	\newcommand{\cercle}[1]
+	{$\stackrel{{\circ}}{{#1}}$}
+	
+	
+	\newcommand{\Df}
+	{$\stackrel{Def}{=}$}
+	
+	\newcommand{\D}
+	{$\stackrel{Dist}{=}$}
+	
+	\newcommand{\eh}
+	{$\stackrel{hyp}{=}$}
+	
+	\newcommand{\Ident}
+	{$\stackrel{id}{=}$}
+	
+	
+	\newcommand{\pp}
+	{$\stackrel{\mit p.p}{=}$}
+	
+	% \newcommand{\leb}{${\mit leb}$}
+	
+	% \newcommand{\noyau}{${\mit Ker}$}
+	
+	% \newcommand{\imag}{${\mit Im}$}
+	
+	\newcommand{\iid}{\mit i.i.d. }
+	
+	\newcommand{\cl}
+	{$\stackrel{\mit L}{\longrightarrow}$}
+	
+	
+	\newcommand{\cs}
+	{$\stackrel{\mit c.s}{\longrightarrow}$}
+	
+	\newcommand{\cps}
+	{$\stackrel{\mit c.p.s}{\longrightarrow}$}
+	
+	\newcommand{\cpp}
+	{$\stackrel{\mit c.p.p}{\longrightarrow}$}
+	
+	\newcommand{\cf}
+	{$\stackrel{\mit c.f}{\longrightarrow}$}
+	
+	\newcommand{\cdis}
+	{$\stackrel{\mit c.d}{\longrightarrow}$}
+	
+	\newcommand{\cPP}
+	{$\stackrel{\mit p.p}{\longrightarrow}$}
+	
+	\newcommand{\as}
+	{$\stackrel{\mit a.s}{\longrightarrow}$}
+	
+	\newcommand{\eD}
+	{$\stackrel{\mit D}{=}$}
+	
+	\newcommand{\es}
+	{$\stackrel{\mit st}{=}$}
+	
+	\newcommand{\nes}
+	{$\stackrel{\mit st}{\neq}$}
+	
+	\newcommand{\cp}
+	{$\stackrel{\mit c.p}{\longrightarrow}$}
+	
+	\newcommand{\cP}
+	{$\stackrel{\mit P}{\longrightarrow}$}
+	
+	\newcommand{\cL}
+	{$\stackrel{\mit c.l}{\longrightarrow}$}
+	
+	\newcommand{\cD}
+	{$\stackrel{\mit D}{\longrightarrow}$}
+	
+	\newcommand{\cC}
+	{$\stackrel{\mit C}{\longrightarrow}$}
+	
+	%\newcommand{\cLp}
+	%{$\stackrel{\mit L_p}{\longrightarrow}$}
+	
+	\newcommand{\cF}
+	{$\stackrel{\mit c.f}{\longrightarrow}$}
+	
+	\newcommand{\wc}
+	{$\stackrel{\mit W}{\longrightarrow}$}
+	
+	\newcommand{\cW}
+	{$\stackrel{\mit W}{\longrightarrow}$}
+	
+	\newcommand{\cM}
+	{$\stackrel{d\mu}{\longrightarrow}$}
+	
+	%\newcommand{\cmq}
+	%{$\stackrel{\mit c.m.q}{\longrightarrow}$}
+	
+	
+	\newcommand{\PNM}{\mit processus de naissance et de mort }
+	\newcommand{\CVT}{\mit convergence en variation totale }
+	\newcommand{\CM}{\mit chaîne de Markov }
+	\newcommand{\CMs}{\mit chaînes de Markov }
+	\newcommand{\CMIA}{\mit chaîne de Markov irréductible et apériodique }
+	\newcommand{\DR}{\mit distribution réversible }
+	\newcommand{\CMR}{\mit chaîne de Markov réversible }
+	\newcommand{\CMRs}{\mit chaînes de Markov réversibles }
+	\newcommand{\CMnR}{\mit chaîne de Markov non réversible }
+	\newcommand{\CMnRs}{\mit chaînes de Markov non réversibles }
+	\newcommand{\MT}{\mit matrice de transition }
+	\newcommand{\MTs}{\mit matrices de transition }
+	\newcommand{\PL}{\mit probabilité-limite }
+	\newcommand{\PLs}{\mit probabilités-limite }
+	\newcommand{\DS}{\mit distribution stationnaire }
+	\newcommand{\DSs}{\mit distributions stationnaires }
+	\newcommand{\VA}{\mit variable aléatoire }
+	\newcommand{\VAs}{\mit variables aléatoires }
+	%\newcommand{\PA}{\mit processus aléatoire }
+	%\newcommand{\PAs}{\mit processus aléatoires }
+	\newcommand{\EMath}{\mit espérance mathématique }
+	\newcommand{\MVC}{\mit matrice de variance-covariance }
+	\newcommand{\MA}{\mit marche aléatoire }
+	\newcommand{\MAs}{\mit marches aléatoires }
+	\newcommand{\MB}{\mit mouvement brownien }
+	\newcommand{\MBs}{\mit mouvements browniens }
+	\newcommand{\MBG}{\mit mouvement brownien géométrique }
+	\newcommand{\MBGs}{\mit mouvements browniens géométriques }
+	\newcommand{\MBg}{\mit mouvement brownien généralisé }
+	\newcommand{\MBgs}{\mit mouvements browniens généralisés }
+	\newcommand{\TA}{\mit temps d'arrêt }
+	\newcommand{\TAs}{\mit temps d'arrêt }
+	\newcommand{\DP}{\mit distribution de probabilités }
+	\newcommand{\DPs}{\mit distributions de probabilités }
+	\newcommand{\dP}{\mit densité de probabilité }
+	\newcommand{\dPs}{\mit densités de probabilité }
+	\newcommand{\FR}{\mit fonction de répartition }
+	\newcommand{\FRs}{\mit fonctions de répartition }
+	\newcommand{\PARCH}{\mit processus ARCH }
+	\newcommand{\ARCH}{\mit processus Auto-Régressif Conditionnellement Hétéroscédastique }
+	\newcommand{\GARCH}{\mit processus Auto-Régressif Conditionnellement Hétéroscédastique Généralisé }
+	\newcommand{\PGARCH}{\mit processus GARCH }
+	\newcommand{\PP}{\mit processus de Poisson }
+	\newcommand{\POU}{\mit processus de Ornstein-Uhlenbeck }
+	
+	\newcommand{\cad}{\mit c'est-à-dire }
+	
+	\newcommand{\crm}
+	{$\stackrel{\mit r}{\longrightarrow}$}
+	
+	\newcommand{\dens}
+	{$\stackrel{\mit dense}{\subset}$}
+	
+	
+	\newcommand{\bcadre}
+	{\begin{minipage}{150mm} \begin{tabular}{\vert l\vert } \hline}
+			
+			\newcommand{\ecadre}
+			{\hline \end{tabular} \end{minipage} }
+	
+	
+	
+	
+	\newcommand{\biindice}[3]% 
+	{ 
+		\renewcommand{\arraystretch}{0.5} 
+		\begin{array}[t]{c}{#1}\\ 
+			{\scriptstyle #2}\\ 
+			{\scriptstyle #3} 
+		\end{array}
+		\renewcommand{\arraystretch}{1} 
+	}
+	
+	
+	\newcommand{\tendre}[2] {\biindice{\longrightarrow}{{#1}\rightarrow {#2}}{}}
+	
+	\newcommand{\tend} {\biindice{\longrightarrow}{n\rightarrow \infty}{}}
+	
+	\newcommand{\tendx} {\biindice{\longrightarrow}{dx\rightarrow 0}{}}
+
+	\newcommand{\tende} {\biindice{\longrightarrow}{d\epsilon\rightarrow 0}{}}
+
+
+	\newcommand{\tendnm} {\biindice{\longrightarrow}{n,m\rightarrow \infty}{}}
+	
+	
+	
+	\newcommand{\dessin}[3] { \begin{center} \mbox { \rule{0mm}{#2mm} \special{picture
+					#3} \rule{#1mm}{0mm} } \end{center} }
+	
+	
+	
+	
+	\newcommand{\THE}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\spadesuit$
+		\medbreak%
+		\par%
+	}
+	
+		\newcommand{\RQ}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\spadesuit$
+		\medbreak%
+		\par%
+	}
+
+	
+	\newcommand{\PROPO}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\Diamond$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\PROG}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\triangleright$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\APPR}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\bigcirc$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\CQFD}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\Box$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\DEF}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\triangle$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\EXE}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\clubsuit$
+		\medbreak%
+		\par%
+	}
+	
+	
+	\newcommand{\FINEX}{ 
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$--\hbox{(fin de l'exemple)}------$
+		%$\bullet$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\ILL}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\clubsuit$
+		\medbreak%
+		\par%
+	}
+	
+	
+	\newcommand{\APPL}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\triangle$
+		\medbreak%
+		\par%
+	}
+	
+	
+	
+	\newcommand{\PREC}
+	{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\Box$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\ECO}
+	{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\Box$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\ATT}
+	{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\lhd$
+		\medbreak%
+		\par%
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\newtheorem{Rap}{\bf Rappel \\}[section]
+	\newtheorem{Def}{\bf D\'efinition \\}[section]
+	\newtheorem{Th}{\bf Th\'eor\`eme \\}[section]
+	\newtheorem{Cor}{\bf Corollaire \\}[section]
+	\newtheorem{Ex}{\bf Exemple \\}[section]
+	\newtheorem{Prop}{\bf Propri\'et\'e \\}[section]
+	\newtheorem{Propo}{\bf Proposition \\}[section]
+	\newtheorem{Appl}{\bf Application \\}[section]
+	\newtheorem{Princ}{\bf Principe \\}[section]
+	\newtheorem{Lem}{\bf Lemme \\}[section]
+	\newtheorem{Exer}{\bf Exercice \\}[section]
+	\newtheorem{Prob}{\bf Probl\`eme \\}[section]
+	\newtheorem{Prog}{\bf Programme \\}[section]
+	\newtheorem{Graph}{\bf Graphique \\}[section]
+	\newtheorem{Figure}{\bf Figure \\}[section]
+	\newtheorem{Tabl}{\bf Tableau \\}[section]
+	\newtheorem{Note}{\bf Note \\}[section]
+	\newtheorem{Rem}{\bf Remarque \\}[section]
+	\newtheorem{Prec}{\bf Pr\'ecision \\}[section]
+	\newtheorem{Preuve}{\bf Preuve \\}[section]
+	\newtheorem{Dem}{\bf Démonstration \\}[section]
+	\newtheorem{Eco}{\bf Application \'economique \\}[section]
+	\newtheorem{Att}{\bf Attention \\}[section]
+	\newtheorem{Ill}{\bf Illustration \\}[section]
+	\newtheorem{EA}{\bf Essai d'Analyse \\}[section]
+	\newtheorem{QO}{\bf Question Ouverte \\}[section]
+	\newtheorem{OM}{\bf Observation Majeure \\}[section]
+	\newtheorem{ET}{\bf Exemple-Type \\}[section]
+	
+	\newtheorem{Rq}{\bf Réquisit \\}[section]
+		
+		
+		
+		%\begin{verbatim}{Bureau
+		
+		%Desktop\CameraPapa
+		
+		%MathsPourCharles}
+	%\end{verbatim}
+	
+	
+	%\begin{figure}
+	%	\centering
+	%	\includegraphics[width=10cm]{Image_Test}
+	%	\caption[legende courte]{legende longue}
+	%	\label{fig:imagetest}
+	%\end{figure}
+	
+	%\begin{figure}
+	%	\centering
+	%	\includegraphics[width=10cm]{20190818_Tableau}
+	%	\caption[legende courte]{legende longue}
+	%	\label{fig:imagetest}
+	%\end{figure}
+	
+	\def\NL{hfill\break}
+	%\hyphenation
+	%\pretolerance=2000
+	
+	
+	%\pagestyle{plain}
+	
+%   \fbox{    \begin{minipage}{0.8\textwidth}  {\bf ---}  \end{minipage}}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+%\fancyhead[C]{}
+
+
+
+
+		\begin{document}
+			
+	\maketitle
+
+\clearpage
+
+\begin{center}
+{\Large{\bf INTRODUCTION}} \\
+\RED{\bf Le ``{\it scoring}" de demandes de crédit \\ {\sc Une révélation des préférences de décideurs}}
+\end{center}
+
+\esp
+
+\RED{
+\fbox{    
+\begin{minipage}{1\textwidth}
+{\bf On souhaite classer des demandes de crédit en ``{\it bon dossier}" / ``{\it dossier difficilement acceptable}" par recours à des algorithmes d'I.A.\; }.
+\end{minipage}}
+}
+
+\esp
+
+
+
+On dispose d'une base de données présentant des ``\BLUE{\bf caractéristiques}" de dossiers et leur classification par ``\BLUE{\bf étiquetage}" en ``{\it Bon}" ou ``{\it Mauvais}". 
+
+\esp
+
+\RED{
+\fbox{    
+\begin{minipage}{1\textwidth}{\bf Comme toujours, cette base de données doit être testée. \\
+Des informations complémentaires auraient été souhaitables. Ceci peut compliquer l'identification des frontières de décision.\\
+La base de données a dû être simplifiée, souvent binarisée.\\
+\\
+Nous avons appliqué les algorithmes KNN et de régression logistique pour classer les dossiers et révéler les préférences des décideurs bancaires.\\
+\\
+Pour des raisons techniques, nous avons aussi envisagé de ne travailler que sur les variables quantifiées pour identifier une telle frontière, le couple ``âge du demandeur ; durée du prêt", mais l'influence d'autres caractéristiques n'est pas explicitée}.
+\end{minipage}}
+}
+
+\esp
+
+
+Dans la base de données, les demandes de financement se personnalisent par un ensemble de ``caractéristiques" 
+
+- montant, objet, durée ... du prêt sollicité, 
+
+- âge, situation professionnelle, épargne, garanties ... du demandeur.
+
+
+\esp
+
+\fbox{    
+\begin{minipage}{1\textwidth}
+Chaque dossier de sollicitation d'un financement est un vecteur à multiples dimensions.\\ 
+{\bf L'\BLUE{\underline{\sc analyse humaine}} qui discriminera ces demandes n'en est que plus malaisée, plus longue, plus intuitive donc plus incertaine}.
+\end{minipage}}
+
+\esp
+
+\esp
+
+\RED{
+\fbox{    
+\begin{minipage}{1\textwidth}   
+{\bf 
+Il s'agit de partir du ``scoring" dont on dispose déjà par la base de données et de le rapporter par l'I.A. à un \BLUE{\underline{\sc processus formel de classification}} reflétant les {\sc principes sous-jacents de discrimination} ayant été appliqués {\sc implicitement} par les décideurs de la banque : ils seraient ainsi {\sc explicités}. \\
+On pourrait alors classifier automatiquement de nouveaux dossiers de demande de crédits
+}.
+\end{minipage}}
+}
+
+\esp
+
+\esp
+
+\fbox{  
+\begin{minipage}{1\textwidth}   
+\BLUE{\sc L'I.A. permet une révélation des préférences de décideurs dans un problème multi-critères}.
+\end{minipage}}
+
+\esp
+
+\clearpage
+
+\fbox{    
+\begin{minipage}{0.9\textwidth}
+
+\RED{La {\bf classification automatique supervisée} est une technique d'apprentissage-machine où un modèle est entraîné à partir d'un ensemble de données - distinguées par des ``caractéristiques" - déjà ``étiquetées" en classes.\\
+On fournit au modèle ces exemples et il s'agit qu'il apprenne à associer les caractéristiques des données à ces classes.\\
+Il peut alors servir à examiner de nouvelles données non encore étiquetées.}
+\end{minipage}}
+
+\esp
+
+\esp
+
+\RED{
+\fbox{    
+\begin{minipage}{0.9\textwidth}   
+Deux méthodes de {\bf classification automatique supervisée} vont être appliquées
+\\
++ la {\bf méthode KNN},
+\\
++ la {\bf régression logistique}.
+\\
+Il faudra tester ensuite la qualité de leurs résultats et leur cohérence.
+\end{minipage}}
+}
+
+\esp
+
+\esp
+
+La {\bf méthode KNN} (K-Nearest Neighbors) et la {\bf régression logistique} sont des techniques de {\sc classification automatique supervisée}.
+
+\esp
+
+$\bullet$ La méthode \RED{\bf KNN (K-Nearest Neighbors)} classe un nouvel échantillon en fonction des classes des K échantillons les plus proches dans l'espace des caractéristiques\footnote{Le nombre ``$k$" doit être choisi {\it impair} pour éviter le cas d'un nombre égal de ``Bon" et ``Mauvais" dans le problème traité.}.
+
+Elle ne nécessite pas de phase d'apprentissage explicite, mais elle utilise l'ensemble d'entraînement pour déterminer la proximité des points.
+
+\esp
+
+$\bullet$ La  \RED{\bf Régression logistique} est principalement utilisée pour une classification binaire\footnote{Elle peut aussi traiter des problèmes multi-classes. Toutefois, ici nous sommes dépendants du partage binaire des demandes (Bon/Mauvais) de la base de données.}. Elle modélise la probabilité qu'un échantillon appartienne à une classe donnée en fonction des caractéristiques d'entrée.
+
+Elle produit des résultats compris entre 0 et 1, interprétables en tant que probabilités d'appartenance d'un élément à une classe, permettant ainsi de le ranger dans la classe appropriée.
+
+\esp
+
+Dans les deux cas, un ensemble de données étiquetées (en classes définies a priori) est nécessaire pour entraîner le modèle.
+
+
+
+\clearpage
+
+\esp
+
+\esp
+
+\fbox{    
+\begin{minipage}{0.9\textwidth} 
+Les principales étapes d'une classification automatique supervisée :\\
+\begin{enumerate}
+\item \RED{\bf Collecte de données} : On réunit un ensemble de données étiquetées.
+\item \RED{\bf Prétraitement} : On prépare les données, par exemple en les normalisant ou en gérant les valeurs manquantes.
+\item \RED{\bf Entraînement} : On utilise les données étiquetées pour entraîner un algorithme, tel que la méthode KNN, la régression logistique, les arbres de décision ou les réseaux de neurones.
+\item \RED{\bf Validation} : On évalue la performance du modèle sur un ensemble d'autres données dont la classification est évidente  (souvent en utilisant des métriques comme la précision ou le rappel).
+\item \RED{\bf Prédiction} : Une fois le modèle validé, il peut être utilisé pour classer de nouvelles données non étiquetées.
+\end{enumerate}
+\end{minipage}}
+
+\esp
+
+\esp
+
+Ce type de classification est couramment utilisé dans des domaines tels que le tri de dossiers, la reconnaissance d'images, la détection de spam, des choix sous préférences.
+
+\esp
+
+Dans le problème traité de {\it classification automatique de dossiers de demandes de crédit}, les résultats obtenus par les deux algorithmes doivent être évalués sur la base d'indicateurs de conformité aux étiquettes disponibles dans la base de données.
+
+\esp
+
+\begin{center}
+{\Large{*** {\sc Bilan de l'Analyse} ***}}
+\end{center}
+
+\esp
+
+
+
+\fbox{    
+\begin{minipage}{1\textwidth}
+\BLUE{\bf Pour les deux méthodes, les tests réalisés présentent un degré de confiance plutôt satisfaisant, proche de $70\%$\\
+La régression logistique apparaît légèrement meilleure\\
+\\
+Néanmoins, on peut se demander si l'étiquetage par l'I.A. a correctement reproduit celui des banquiers.\\
+\\
+Par sécurité, on pourrait envisager de se rapporter à d'autres méthodes de classification I.A. 
+}.
+\end{minipage}}
+
+\clearpage
+
+\tableofcontents
+
+\clearpage
+
+\esp
+
+\esp
+
+\section{Bibliographie}
+
+\esp
+
+\esp
+
+\begin{itemize}
+\item \BLUE{\bf {\sc Mélanie Zetlaoui}} :  Notes de Cours et de TD.
+
+\esp
+
+\item  \BLUE{\bf {\sc Scott V. Burger}} (2018) : {\it Machine Learning avec R} - Edition First.
+
+\esp
+
+\item \BLUE{\bf {\sc François Husson}} (éd.) (2018) : {\it R pour la Statistique et la Science des Données} - éd. Presses Universitaires de Rennes.
+
+\esp
+
+\item  \BLUE{\bf {\sc Mark S. Aldenderfer et Roger K. Blashfield}} (1984) : {\it Cluster Analysis} - Sage University Paper.
+
+\esp
+
+\item  \BLUE{\bf {\sc César Perez Lopez}} (1984) : {\it Machine Learning Techniques, Apprentissage Supervisé avec R} - éd. Amazone.
+
+\esp
+
+\item  \BLUE{\bf {\sc Eric Biernat et Michel Lutz}} (2022) : {\it Data Science : Fondamentaux et Etudes de Cas} - éd. Eyrolles.
+
+\esp
+
+\item  \BLUE{\bf {\sc Louis Gacogne}} (2015) : {\it Intelligence Artificielle} - Ellipses.
+
+
+
+\end{itemize}
+
+
+
+
+\clearpage
+
+\section{Le traitement des données}
+
+\RED{\sc Le jeu de données est téléchargé depuis Kaggle et importé sur R-Studio}.
+
+\begin{description}
+\item[$\bullet$] {\bf A - checking status} : 3 cas : $X<0$, $0\leq X < 200$ et $\hbox{no checking}$ (information manquante)
+
+\item[$\bullet$] {\bf B - duration} : durée du crédit en mois de 6 mois à 48 mois
+
+\item[$\bullet$] {\bf C - credit history} : les crédits en cours du demandeur
+
+\item[$\bullet$] {\bf D - purpose} : destination du crédit : radio/tv (achat à crédit d'électroménager), éducation (financement d'études par des crdits), used car (achat à crédit d'une voiture d'occasion), new car (achat à crédit d'une voiture neuve), business credit (crédit à une entreprise)
+
+\item[$\bullet$] {\bf E - credit amount} : montant du crédit
+
+\item[$\bullet$] {\bf F - savings status} : montant de l'épargne de l'emprunteur : $X<100$, $500\leq X < 1000$, $X>1000$ et $\hbox{no known savings}$ (information manquante)
+
+\item[$\bullet$] {\bf G - employment} : ancienneté de l'emploi
+
+\item[$\bullet$] {\bf H - installment commitment} : 1, 2, 3  ou 4  (sens ?)
+
+\item[$\bullet$] {\bf I - personal status} : male sing. (un célibataire), wid (widow, veuve), male mar/wid (homme marié ou veuf), female div/dep/mar (femme divorcée, à charge, mariée)
+
+\item[$\bullet$] {\bf J - other parties} : guarantor (crédit avec un garant), none (pas de garantie)
+
+\item[$\bullet$] {\bf K - residence sinc} : ancienneté dans le logement : en années
+
+
+\item[$\bullet$] {\bf L - property magnitude} : actifs dont dispose l'emprunteur : real estate (bien immobilier), life insurance (plan d'assurance-vie), car (voiture), no known property (information manquante), 
+
+
+\item[$\bullet$] {\bf M - age} : âge de l'emprunteur
+
+
+\item[$\bullet$] {\bf N - other payment plans} : autres engagements de paiements (pension de divorce ?)
+
+
+\item[$\bullet$] {\bf O - housing} : own (propriétaire), for free (logement gratuit), rent (locataire)
+
+
+\item[$\bullet$] {\bf P - existing credits} : nombre d'autres crédits : 1, 2 ou 3
+
+
+\item[$\bullet$] {\bf Q - job} : nature de l'emploi : skilled (travailleur qualifié), unskilled resident (travailleur non qualifié avec statut de résident), high qualif/self emp/mgmt (travailleur à haute qualification/artisan/?)
+
+
+\item[$\bullet$] {\bf R - number dependents} : nombre de personnes dépendantes de l'emprunteur ? : 1 ou 2
+
+
+\item[$\bullet$] {\bf S - own telephone} : yes (possède un téléphone) / none (ne possède pas de téléphone) ; il est curieux qu'autant de personnes soient sans téléphone : d'où vient ce fichier ? quand a-t-il été constitué ?
+
+
+\item[$\bullet$] {\bf T - foreign worker} : yes : tous les clients sont des travailleurs étrangers
+
+
+\item[$\bullet$] {\bf U - class} : good / bad : le scoring a donné bon emprunteur / mauvais emprunteur. 
+
+Il faut convertir bon emprunteur = 1 / mauvais emprunteur = 0
+
+{\bf La variable à expliquer}
+
+\end{description}
+
+\clearpage
+
+\BLUE{\bf Les données retenues}\esp
+
+
+ Après suppression des colonnes de variables explicatives non nécessaires, on a retenu et adapté :
+
+\begin{description}
+
+
+\item[$\bullet$] {\bf duration$\_$New}
+
+
+\item[$\bullet$] {\bf savings$\_$status$\_$New} 
+
+
+\item[$\bullet$] {\bf employment$\_$New} 
+
+
+\item[$\bullet$] {\bf other$\_$parties$\_$New} 
+
+
+\item[$\bullet$] {\bf residence$\_$since} : (non modifié)
+
+
+\item[$\bullet$] {\bf property$\_$magnitude$\_$New} 
+
+
+\item[$\bullet$] {\bf age} : (non modifié)
+
+
+\item[$\bullet$] {\bf housing$\_$New}
+
+
+\item[$\bullet$] {\bf job$\_$New}
+
+
+
+\end{description}
+
+\clearpage 
+
+{\LARGE \RED{\bf L'adaptation des données}} :
+
+\esp
+
+$\bullet$ \BLUE{\sc Supprimer certaines caractéristiques est nécessaire} : par exemple, tout le panel est constitué de demandes de crédits de travailleurs étrangers. Il ne s'agit donc pas d'une ``variable" (toutes les demandes ont cette même caractéristique).
+
+\esp
+
+$\bullet$ \BLUE{\sc Quantifier les variables non-numériques s'impose}.
+
+On peut le faire avec une commande R : ---
+
+Mais on peut le faire comme ont raisonné les banquiers, et il s'agit de leur substituer une I.A. , donc 
+
+Par exemple : un banquier raisonne sur ``crédits court terme", ``crédits moyen terme" et ``crédits long terme" : on peut classifier ainsi.
+
+De même, on peut classifier selon la destination en ``crédits à l'électro-ménager", ``crédits automobiles", ``crédits au logement ou à l'installation d'une profession libérale".
+
+Les deux procédures ont été appliquées avec des résultats très similaires.
+
+\esp
+
+$\bullet$ \BLUE{\sc Normaliser les données pour KNN} : Pour l'application de l'algorithme KNN il semble recommandé\footnote{L'ouvrage de Scott V. Burger donné en bibliographie, recommande très fortement (page 189) de remplacer chaque valeur par sa moyenne dans sa colonne, afin que ``{\it toutes les mesures soient placées sur un pied d'égalité}".
+} de \BLUE{\bf ``normaliser" les chiffres de chaque caractéristique par substitution de leur moyenne de colonne}. La base de données a été adaptée en conséquence pour cet algorithme.
+
+Les tests finaux de validation ont donné un meilleur résultat avec normalisation.
+
+\esp
+
+\esp
+
+$\bullet$ \BLUE{\bf Les données brutes ont été conservées pour l'application de l'algorithme logistique}, donc sans normalisation.
+
+Les tests finaux de validation ont donné un meilleur résultat sans normalisation.
+
+\clearpage
+
+{\LARGE \RED{\sc Les corrélations entre données retenues}}
+
+\esp
+
+Par l'économétrie classique, on pourrait régresser la variable ``{\bf Class}" sur les $k$ variables explicatives afin de pouvoir appliquer la méthode à des nouveaux clients.
+
+Le modèle, trop large, ne donnerait rien.
+
+\esp
+
+Néanmoins, on peut mesurer les corrélations des diverses variables :
+
+- pour cerner les plus importantes, les plus liées à la variable à expliquer ;
+
+- pour négliger éventuellement certaines variables explicatives d'impact insignifiant ;
+
+- pour négliger des variables explicatives trop corrélées entre-elles.
+
+\esp
+
+(naturellement, on obtient la même matrice de corrélations pour les caractéristiques et les caractéristiques normalisées devant servir dans l'algorithme KNN)
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=17cm]{matriceCorr}
+	\caption{Corrélations entre les caractéristiques et avec l'étiquetage}
+	\label{fig:Correlations}
+	\end{figure}
+
+\esp
+
+\BLUE{\bf Cette matrice permet de tester la qualité de la base de données}.
+
+\esp
+
+\BLUE{\bf Que dit la matrice des corrélations entre l'étiquette ``Bon/Mauvais" et les diverses variables explicatives ?}
+
+\begin{enumerate}
+\item La durée du prêt est fortement corrélée à l'étiquette ``Bon/Mauvais" : $- 17\%$.
+
+Il faut interpréter : une demande de crédit à long terme, de montant généralement important, suscite plus d'attention et de réticence.
+
+\item L'importance du patrimoine immobilier est un facteur décisif : $+13\%$.
+
+\item L'importance du patrimoine immobilier/titres/ .. est un facteur de même impact : $+13\%$.
+
+\item L'ancienneté dans l'emploi est aussi un facteur décisif : $+11\%$.
+
+\item L'âge intervient sensiblement : $-9\%$.
+
+\item L'épargne joue un rôle : $7\%$
+
+\esp
+
+\item \RED{La nature de l'emploi ne semblerait pas intervenir : $-2\%$, un résultat très curieux.}
+
+\item \RED{La durée de résidence, pourtant un indicateur de stabilité du demandeur de crédit, n'aurait aucun impact : $0\%$.}
+
+Mais d'autres variables pourraient récupérer ces influences (l'âge ou l'ancienneté dans l'emploi) ?
+\end{enumerate}
+
+\esp
+
+On peut essayer d'affiner ces résultats en tenant compte des \BLUE{\sc inter-corrélations entre variables explicatives} :
+
+\esp
+
+\begin{enumerate}
+\item Forte corrélation entre patrimoine immobilier et patrimoine de toutes natures : $37\%$.
+
+Il serait envisageable de ne retenir qu'une seule de ces variables ; toutefois, on peut estimer que la corrélation demeure modérée.
+
+\item On observe une corrélation positive, significative et logique, entre la nature de l'emploi et la durée de résidence : $24\%$
+
+\item On a une corrélation positive, significative et logique, entre la nature (plus ou moins qualifiée) de l'emploi et l'âge : $25\%$
+
+\item On a une corrélation positive, significative et logique, entre la durée de résidence et la propriété de celle-ci : $30\%$
+
+\item On a une corrélation positive, significative et logique, entre la durée de résidence et l'âge : $27\%$
+
+\item On a une corrélation positive, significative et logique, entre le patrimoine et la propriété immobilière : $37\%$
+
+\esp
+
+Deux corrélations se révèlent problématiques :
+
+\item \RED{On a une corrélation négative, significative, entre le patrimoine et la nature de l'emploi : $-20\%$}
+
+\item \RED{On a une corrélation négative, entre le patrimoine et l'âge : $-11\%$}
+
+\esp
+
+\RED{\sc Sur ces points, la qualité des renseignements de la base de données peut être interrogée}.
+
+Les demandeurs de crédit pourraient avoir fourni des informations ``aménagées" à leur banque.
+
+\esp
+
+{\bf Surtout, il semble que ces demandes de crédit ont été déposées par des ``travailleurs étrangers", ce qui impliquerait un biais de durée de patrimoine et d'âge}
+
+\label{Prob1}
+\end{enumerate}
+
+
+
+
+\clearpage
+\BLUE{\sc Un problème de la base de données : des informations incomplètes}\esp
+
+\esp
+
+\RED{\bf Il semble que des données essentielles font défaut ; elles posent problème pour le {\sc tracé des frontières}}.
+
+\label{Prob2}
+ 
+\begin{enumerate}
+\item \RED{\bf On ignore la période de collecte des données de ces {\bf demandes de crédit} : elle peut être homogène ou non}.
+
+\esp
+
++ Si ces demandes concernent {\bf un laps de temps avec période de taux d'intérêt modérés puis élevés}, les règles de décision bancaires d'octroi de crédit seront nettement différentes, \cad que le banquier pondèrera différemment les variables caractéristiques de la base de données.
+
+\esp
+
++ De même, si ces demandes ont été enregistrées pendant et après le Covid, les taux d'intérêt, l'inflation et le risque de chômage ayant fortement augmenté, les décisions seront différemment pondérées.
+
+\esp
+
+\item L'accord de prêt bancaire dépend d'un couple-clé : \RED{\bf le montant des charges mensuelles ``paiement des intérêts + remboursement" au regard du revenu de l'agent} : on n'a pas ces données dans la base.
+
+Ainsi une demande de prêt de $5000$ sera acceptée par la banque pour un agent ayant un revenu mensuel de $X$ et refusée pour un revenu inférieur que le banquier estimera insuffisant pour faire face aux charges.
+
+\esp
+
+\item Pour une demande de crédit d'un montant inférieur à $5000$ selon la base de données, par exemple, \RED{\bf l'accord de crédit peut être positif pour un montant de $3000$ et négatif au-dessus} ; l'agent acceptera-t-il cette contrainte quantitative de la banque ? 
+
+Or la base de données ne livre pas le montant du crédit accordé, qui est un élément essentiel de la décision. Cet élément fait défaut.
+
+\esp
+
+\item Selon les risques d'une demande de crédit, \RED{\bf la banque proposera un taux d'intérêt incluant sa prime de risque} ; l'agent acceptera-t-il cette contrainte de prix de la banque ? 
+
+Or la base de données ne livre pas le taux du crédit accordé, qui est un élément essentiel de la décision. Cet élément fait défaut.
+
+
+\esp
+
+
+\RED{\sc La décision bancaire ne se réduit pas à ``Bon" ou ``Mauvais", accord ou refus.
+\\
+Elle répond à une \BLUE{\sc demande de financement} en modulant selon le montant du prêt que l'établissement de crédit accepte d'octroyer : le plafond d'\BLUE{\sc offre de crédit}}.
+
+
+\item Les ``garanties" sont essentielles : hypothèque pour les crédit longs et prise d'assurance pour les crédits automobiles. 
+La décision d'octroi de crédit en sera dépendante. La base de données ne les évoque pas.
+
+\end{enumerate}
+
+\clearpage
+
+
+\subsection{L'ensemble des couples de variables explicatives}
+	
+	
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=10cm]{Nall}
+	\caption{L'ensemble des nuages}
+	\label{fig:Nall}
+	\end{figure}
+	
+	
+
+\esp
+
+
+
+Les points bleus sont associés à l'étiquette ``Bon".
+
+\esp
+
+{\Large 
+- \BLUE{On voit que l'ancienneté dans l'emploi est un facteur très important} (un grand nombre de points bleus, peu de points rouges).
+
+\esp
+
+- \BLUE{Moins de points dans la zone d'ancienneté d'emploi élevé et faible ancienneté de résidence}.
+	
+\esp
+	
+- \BLUE{Ces travailleurs étrangers quitteraient le pays à l'âge de la retraite} (peu de points pour un âge élevé)
+}.
+
+\clearpage
+
+\section{Application de l'algorithme KNN}
+
+Répartir les  9  variables explicatives restantes par proximité à la variable à expliquer 
+\begin{center}
+{\bf ``\RED{\bf Class} " \{``{\it good}" / ``{\it bad}"\}} 
+\end{center}
+binarisée par ``bon emprunteur" = ``1" et  ``mauvais emprunteur" = ``0" ;
+
+
+On aura la classe des éléments les plus proches de ``{\it good}" et celle des autres.
+
+\esp
+
+Pour la méthode KNN il faudra sélectionner un nombre $k$ de variables parmi ces 9 variables explicatives, choix à examiner.
+
+\begin{enumerate}
+\item Division des données en ensemble d'apprentissage et ensemble de test
+
+\esp
+
+(a) On commence par partionner les données en 2 ensembles : 
+
+$\bullet$ $\quad$ ``D\_train" : ensemble d'entraînement (d'apprentissage de l'I.A.) pour construire le classifieur  ($75\%$ du data-set)
+
+$\bullet$ $\quad$ ``D\_test" : ensemble de test des capacités prévisionnelles du classifieur ($25\%$ du data-set)
+
+(par construction de l'algorithme, les individus de la base D\_train ne se retrouveront jamais dans D\_test)
+
+
+(b) On trace les nuages de points pour l'entrainement du modèle (le D\_train)
+
+\esp
+
+\item Implementation de l'algorithme pour les $k$ plus proches voisins
+
+On prédit l'étiquetage d'un élément à partir des caractéristiques ; puis on confronte cette prédiction à l'étiquette de la base.
+
+On tient compte des erreurs pour rectifier la classification ...
+
+\esp
+
+(a) {\bf Création et entrainement du classifieur du modèle KNN pour $k=5$}
+
+L'objectif de l'algorithme est le suivant : il se positionne à un endroit de la grille selon les valeurs des colonnes, puis il cherche ses 5 voisins les plus proches.
+
+Il regarde le nombre de ``Bon" et ``Mauvais" parmi les 5 voisins choisis.
+
+Il détermine majoritairement l'étiquette du point.
+
+On teste la qualité de cette prédiction.
+
+\esp
+
+(b) {\bf Prédiction et matrice de confusion pour le modèle KNN}
+
+On introduit successivement de nouvelles données, choisies aléatoirement parmi les éléments de la base n'appartenant pas au D\_train antérieur.
+
+\begin{itemize}
+\item entrainement du modèle KNN pour ``k" choisi ($k=5$)
+\item Prédiction sur D\_test
+\item Création de la matrice de confusion
+
+\clearpage
+
+Pour les données sélectionnées aléatoirement par le modèle, il a été obtenu :
+
+\begin{center}
+$\qquad\qquad\qquad\qquad${\bf Référence}
+\end{center}
+$$
+\bordermatrix{
+&Bad&Good\cr
+\qquad \qquad Bad&24&29\cr
+\mathbf{Prediction}\qquad&&\cr
+\qquad \qquad Good&51&146
+}
+$$
+
+(chaque compilation du modèle modifie ces résultats).
+
+\esp
+
+\BLUE{
+\fbox{    \begin{minipage}{0.8\textwidth} 
++ {\bf Le modèle sur D\_test a prédit correctement 24 demandes de crédit ``Mauvais" ainsi qu'elles l'étaient dans la base ; il en a prédit 29 comme ``Mauvais" tandis que la base les avait portées ``Bon"}.
+\\
+\\
++ {\bf Le modèle sur D\_test a prédit incorrectement 51 demandes de crédit étiquetées ``Bon" dans la base ; il en a prédit 146 comme ``Bon" ainsi qu'elles l'étaient dans la base}.
+ \end{minipage}}
+}
+
+
+\esp
+
+\esp
+
+\item Calcul et affichage de l'accuracy (taux de bonnes prédictions)
+
+\end{itemize}
+
+\esp
+
+\begin{verbatim}
+L'accuracy du modèle KNN est de 0.68
+\end{verbatim}
+
+\esp
+
+Le ``taux d'accurency" (``bonnes prédictions") est défini comme $$ {{24+146}\over{24+29+51+146} } = {170\over 250}=0.68 $$
+
+
+
+\esp
+
+
+
+\item Validation croisée K-Fold pour le $k$ choisi optimal
+
+\esp
+
+(a) Validation croisée pour KNN avec K-Fold
+
+\esp
+
+\begin{itemize}
+\item définir la validation croisée K-Fold
+\item ajuster le modèle KNN avec validation croisée pour déterminer le meilleur $k$
+\item visualiser les résultats de la validation croisée
+\end{itemize}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=15cm]{Acc}
+	\caption{En abscisse, le nombre de voisins ; en ordonnée, l'accuracy (cross-validation)}
+	\label{fig:Acc}
+	\end{figure}
+
+\clearpage
+
+(b) Calcul du taux d'erreur d'ajustement pour le ``k" optimal : 
+
++ Modèle KNN pour le `k" optimal avec D\_train
+
++ Calcul des prédictions sur l'ensemble D\_test avec le meilleur $k$
+
++ Calcul de la matrice de confusion et le taux d'accuracy :
+
+\begin{center}
+$\qquad\qquad\qquad\qquad${\bf Référence}
+\end{center}
+$$
+\bordermatrix{
+&Bad&Good\cr
+\qquad \qquad Bad&6&5\cr
+\mathbf{Prediction}\qquad&&\cr
+\qquad \qquad Good&69&170
+}
+$$
+
+\esp
+
+\esp
+
+\BLUE{
+\fbox{    \begin{minipage}{0.8\textwidth} 
+{\bf + Le modèle sur D\_test a prédit correctement 6 demandes de crédit ``Mauvais" ainsi qu'elles l'étaient dans la base ; il en a prédit 5 comme ``Mauvais" tandis que la base les avait portées ``Bon"}.
+\\
+{\bf + Le modèle sur D\_test a prédit incorrectement 69 demandes de crédit étiquetées ``Bon" dans la base ; il en a prédit 170 comme ``Bon" ainsi qu'elles l'étaient dans la base}.
+ \end{minipage}}
+}
+
+\esp
+
+\esp
+
+\begin{verbatim}
+L'accuracy du modèle KNN avec le ``k" optimal est de 0.704
+\end{verbatim}
+
+La qualité de prédiction s'est améliorée.
+
+Le ``taux d'erreur d'ajustement" est défini comme \RED{$\DE{(1 - \hbox{taux d'accurency})}$}, donc égal à $0.296$.
+
+Il mesure la proportion d'observations mal prédites par le modèle.
+
+
+\esp
+
+
+(c) Représentation des frontières de décision pour le meilleur ``k" :
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=15cm]{FDall2}
+	\caption{Ensemble des graphiques avec les frontières de décision}
+	\label{fig:FDall2}
+	\end{figure}
+
+\clearpage
+
+Un exemple :
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=12cm]{FDpj2}
+	\caption{Frontière de décision pour l'importance du patrimoine et la qualification de l'emploi}
+	\label{fig:FDpj2}
+	\end{figure}
+	Beaucoup de points rouges pour faible patrimoine et faible qualification.
+	
+
+\clearpage
+
+\item Evaluation de la performance du meilleur classifieur
+
+\begin{center}
+$\qquad\qquad\qquad\qquad${\bf Référence}
+\end{center}
+$$
+\bordermatrix{
+&Bad&Good\cr
+\qquad \qquad Bad&6&5\cr
+\mathbf{Prediction}\qquad&&\cr
+\qquad \qquad Good&69&170
+}
+$$
+
+\esp
+
+\begin{verbatim}
+L'accuracy du modèle KNN avec le ``k" optimal (égal à 35) est de 0.704
+\end{verbatim}
+
+\esp
+
+\item Validation Leave-One-Out Cross Validation (LOOCV) pour KNN
+
++ Définir les paramètres de validation LOOCV
+
++ Appliquer le LOOCV sur le KNN
+
++ Afficher les résultats et le meilleur ``k"
+
+\esp
+
+\begin{verbatim}
+Pour le LOOCV le ``k" optimal est k=33 avec un accuracy de 0.7
+\end{verbatim}
+
+\end{enumerate}
+
+\clearpage
+
+\section{Application de l'algorithme de la Régression Logistique}\esp
+
+
+(a) La {\it régression linéaire} cherche à prédire une variable numérique ; la {\it régression logistique} cherche à prédire une variable catégorielle, en général un booléen.
+
+On entraîner le modèle de régression logistique avec régularisation de LASSO et sélection de variables
+
+ On calcule la matrice de confusion et l'accuracy du modèle.
+
+\esp
+
+\begin{center}
+$\qquad\qquad\qquad\qquad${\bf Référence}
+\end{center}
+$$
+\bordermatrix{
+&Bad&Good\cr
+\qquad \qquad Bad&24&20\cr
+\mathbf{Prediction}\qquad&&\cr
+\qquad \qquad Good&51&155
+}
+$$
+
+\esp
+
+\esp
+
+\BLUE{
+\fbox{    \begin{minipage}{0.8\textwidth}   
+{\bf  + Le modèle sur D\_test a prédit correctement 24 demandes de crédit ``Mauvais" ainsi qu'elles l'étaient dans la base ; il en a prédit 20 comme ``Mauvais" tandis que la base les avait portées ``Bon"}.
+\\
+\\
+{\bf + Le modèle sur D\_test a prédit incorrectement 51 demandes de crédit étiquetées ``Bon" dans la base ; il en a prédit 155 comme ``Bon" ainsi qu'elles l'étaient dans la base}.
+ \end{minipage}}
+}
+
+\esp
+
+\begin{verbatim}
+L'accuracy du modèle logistique avec seuil ajusté est de 0.716
+\end{verbatim}
+
+\clearpage
+
+\section{Courbes ROC et taux AUC pour comparer les modèles KNN et logistique}\esp
+
++ Prédiction de probabilités pour les deux modèles avec une classification binaire
+
++ Construction du data frame pour les courbes ROC
+
++ Structuration des données ROC
+
++ Tracé des courbes ROC
+
++ Calcul et affichage des taux AUC
+
+\esp
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=18cm]{ROC}
+	\caption{Courbes ROC pour les deux modèles}
+	\label{fig:ROC}
+	\end{figure}
+
+\esp
+
+\RED{\sc La régression logistique est un meilleur modèle que l'algorithme KNN}
+
+
+\clearpage
+\section{Un essai : Contourner le problème de partionnement pour KNN : travail sur les données quantifiées (non binarisées)}\esp
+\label{Prob4}
+
+On va dépasser les problèmes posés par le partitionnement en ne travaillant que sur les séries quantifiées (âge de l'emprunteur ; durée du prêt).
+
+Naturellement, les autres caractéristiques seront occultées.
+
+\esp
+
+On obtient
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=15cm]{FD-ageduree}
+	\caption[legende courte]{Frontière de décision sur le couple (âge du demandeur , durée du prêt)}
+	\label{fig:FD-ageduree}
+	\end{figure}
+	
+
+	
+\RED{\sc Le schéma semble difficilement interprétable : des dossiers de couples identiques bénéficient l'un d'une acceptation, l'autre d'un refus. Les autres caractéristiques doivent intervenir, mais on ne peut identifier leurs influences}.
+
+
+
+\clearpage
+
+{\LARGE
+
+\begin{center} \BLUE{\bf Conclusion générale} \end{center}
+
+\esp
+
+\RED{\sc Peut-on se satisfaire de ces classifications ?}
+
+\esp
+
+\RED{\sc D'autres méthodes de classification ne pourraient-elles être mises en oeuvre ?
+}
+}
+\end{document}
+
+
